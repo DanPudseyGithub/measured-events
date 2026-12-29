@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "measured/logo-grid",
+  "version": "0.1.0",
+  "title": "Partner logos",
+  "category": "measured",
+  "icon": "grid-view",
+  "description": "A labelled grid of logos between two fine rules. At least 6 logos, in an even number, shown on one or two rows.",
+  "keywords": [
+    "measured",
+    "logos",
+    "partners",
+    "brands",
+    "clients"
+  ],
+  "textdomain": "measured-events",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Past & present partners"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "logos": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "full"
+    ]
+  },
+  "example": {
+    "attributes": {
+      "label": "Past & present partners"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

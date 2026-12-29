@@ -686,13 +686,9 @@ export default function Edit( {
 								>
 									<legend>
 										{ sprintf(
-											/* translators: 1: tile number, 2: tile label. */
-											__(
-												'Tile %1$s %2$s',
-												'measured-events'
-											),
-											number( index ),
-											plainText( tile.label )
+											/* translators: %s: tile number, e.g. 02. */
+											__( 'Tile %s', 'measured-events' ),
+											number( index )
 										) }
 									</legend>
 									<SelectControl

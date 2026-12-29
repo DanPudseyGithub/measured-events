@@ -1,7 +1,8 @@
 /**
  * Post editor only (enqueued from inc/enqueue.php).
  *
- * Registers the "Site theme" document panel (./site-theme-panel.tsx).
+ * Registers the "Site theme" document panel (./site-theme-panel.tsx) and the
+ * page name and slug notes around the title (./title-meta.tsx).
  *
  * Core text blocks are allowed in the post editor (allowed_block_types_all)
  * so they can be used inside Rich text, but they must not be inserted at the
@@ -19,6 +20,7 @@ import type { BlockConfiguration } from '@wordpress/blocks';
  * Internal dependencies
  */
 import './site-theme-panel';
+import './title-meta';
 
 const RICH_TEXT_BLOCK = 'measured/rich-text';
 

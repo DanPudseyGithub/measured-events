@@ -41,15 +41,14 @@
 			position: absolute;
 			inset: 0;
 			content: "";
-			background-image:
-				linear-gradient(
-					180deg,
-					color-mix(in srgb, var(--measured-hero-background) 73%, transparent) 0%,
-					color-mix(in srgb, var(--measured-hero-background) 56%, transparent) 23%,
-					color-mix(in srgb, var(--measured-hero-background) 40%, transparent) 52%,
-					color-mix(in srgb, var(--measured-hero-background) 82%, transparent) 81%,
-					var(--measured-hero-background) 100%
-				);
+			background-image: linear-gradient(
+				180deg,
+				color-mix(in srgb, var(--measured-hero-background) 73%, transparent) 0%,
+				color-mix(in srgb, var(--measured-hero-background) 56%, transparent) 23%,
+				color-mix(in srgb, var(--measured-hero-background) 40%, transparent) 52%,
+				color-mix(in srgb, var(--measured-hero-background) 82%, transparent) 81%,
+				var(--measured-hero-background) 100%
+			);
 		}
 	}
 
@@ -102,7 +101,8 @@
 		align-self: flex-start;
 		max-width: 100%;
 		font-family: $font-sans;
-		font-size: clamp(56px, 6.25vw, 120px);
+		// 148px at 1920 wide, scaling down to 56px.
+		font-size: clamp(56px, 7.71vw, 148px);
 		font-weight: 700;
 		line-height: 1.26;
 		color: inherit;
@@ -205,7 +205,6 @@
 	}
 
 	@include reduced-motion {
-
 		.measured-hero__image,
 		.measured-hero__graphic {
 			transition: none;
@@ -218,7 +217,6 @@
 }
 
 @keyframes measured-hero-graphic-fade {
-
 	from {
 		opacity: 0;
 	}
@@ -227,7 +225,6 @@
 // Uses `translate` (not `transform`) so it never clashes with other
 // transforms on the graphic.
 @keyframes measured-hero-graphic-move {
-
 	from {
 		translate: 30px 30px;
 	}

@@ -28,7 +28,12 @@ export default function Edit( {
 	const blockProps = useBlockProps( { className: 'measured-panel__column' } );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'measured-panel__body' },
-		{ allowedBlocks: ALLOWED_BLOCKS, template: TEMPLATE }
+		{
+			allowedBlocks: ALLOWED_BLOCKS,
+			template: TEMPLATE,
+			// The panel locks its columns; their body text stays editable.
+			templateLock: false,
+		}
 	);
 
 	return (

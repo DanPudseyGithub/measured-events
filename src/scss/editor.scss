@@ -20,3 +20,79 @@
 		content: "Contact form plugin goes here";
 	}
 }
+
+// The post title isn't shown on the front end, so present it as a CMS field
+// rather than a page heading (notes added by src/ts/title-meta.tsx).
+.editor-visual-editor__post-title-wrapper:has(.measured-title-meta) {
+	box-sizing: border-box;
+	max-width: $content-size;
+	margin-inline: auto;
+	padding-block: 20px 16px;
+	border-bottom: 1px dashed color-mix(in srgb, currentcolor 35%, transparent);
+	color: var(--measured-page-text, $color-white);
+
+	.editor-post-title {
+		margin: 0;
+		font-family: $font-sans;
+		font-size: $font-size-heading;
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: $letter-spacing-heading;
+	}
+}
+
+.measured-title-meta {
+	font-family: $font-sans;
+
+	p {
+		margin: 0;
+	}
+
+	.measured-title-meta__label,
+	.measured-title-meta__slug-label {
+		font-size: $font-size-eyebrow;
+		font-weight: 600;
+		letter-spacing: $letter-spacing-eyebrow;
+		text-transform: uppercase;
+		opacity: 0.7;
+	}
+
+	.measured-title-meta__label {
+		margin-bottom: 8px;
+	}
+
+	.measured-title-meta__help {
+		margin-top: 8px;
+		font-size: $font-size-small;
+		opacity: 0.7;
+	}
+
+	.measured-title-meta__slug-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		align-items: baseline;
+		margin-top: 12px;
+	}
+}
+
+.measured-title-meta__slug {
+	padding: 0;
+	font: inherit;
+	font-size: $font-size-small;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	background: none;
+	border: 0;
+
+	&:hover {
+		color: $color-fawn;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $color-fawn;
+		outline-offset: 2px;
+	}
+}

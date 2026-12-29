@@ -1,0 +1,86 @@
+// Partner logos (measured/logo-grid).
+// Figma: Measured - Component - Partner logos (620:18491).
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-logo-grid {
+	color: var(--measured-page-text);
+}
+
+.measured-logo-grid__inner {
+	display: flex;
+	flex-direction: column;
+	// Figma: 23px between the rules, label and rows.
+	gap: 23px;
+	width: 100%;
+	max-width: $wide-size;
+	// Same edges as the Panel block.
+	padding: 24px $space-s 64px;
+	margin-inline: auto;
+
+	@include from(tablet) {
+		padding: 36px 64px 108px;
+	}
+}
+
+// Figma: Fine divider, 1px Dust.
+.measured-logo-grid__rule {
+	width: 100%;
+	height: 1px;
+	margin: 0;
+	background: $color-dust;
+	border: 0;
+}
+
+// Figma: Eyebrow, 11 / 17, 1.5px, uppercase, Dust.
+.measured-logo-grid__label {
+	margin: 0;
+	font-size: $font-size-eyebrow;
+	font-weight: 500;
+	line-height: 17px;
+	color: $color-dust;
+	text-transform: uppercase;
+	letter-spacing: $letter-spacing-eyebrow;
+}
+
+// Equal-width cells; the column count is set inline from the logo count.
+.measured-logo-grid__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--measured-logo-grid-columns-mobile, 2), minmax(0, 1fr));
+	gap: 23px 16px;
+	align-items: center;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+
+	@include from(tablet) {
+		grid-template-columns: repeat(var(--measured-logo-grid-columns-tablet, 4), minmax(0, 1fr));
+	}
+
+	@include from(desktop) {
+		grid-template-columns: repeat(var(--measured-logo-grid-columns, 6), minmax(0, 1fr));
+	}
+}
+
+// Figma: square cells. Every cell fills its column; cells stay square until
+// they reach 140px tall, then keep that height while still filling the
+// width, so fewer logos are shown larger without towering over the section.
+// (The explicit width stops max-height shrinking the width via aspect-ratio.)
+.measured-logo-grid__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-width: 0;
+	max-height: 140px;
+	aspect-ratio: 1;
+	margin: 0;
+}
+
+// The whole logo, scaled to fit the cell: never cropped or stretched.
+.measured-logo-grid__logo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}

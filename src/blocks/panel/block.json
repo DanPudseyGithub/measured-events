@@ -6,7 +6,7 @@
 	"title": "Panel",
 	"category": "measured",
 	"icon": "columns",
-	"description": "Content panel in four layouts: three column, two column, one column and blocks. The layout is chosen when the panel is inserted.",
+	"description": "Content panel in four layouts: Three column; Text, image & quote; Text, 2 images & checklist; and Blocks. The layout is chosen when the panel is inserted.",
 	"keywords": [ "measured", "columns", "feature" ],
 	"textdomain": "measured-events",
 	"attributes": {
@@ -131,7 +131,7 @@
 		},
 		{
 			"name": "two-column",
-			"title": "Panel: Two column",
+			"title": "Panel: Text, image & quote",
 			"description": "Heading and text beside a tall image, with an overlapping quote and a brand graphic.",
 			"attributes": {
 				"variant": "two-column"
@@ -141,7 +141,7 @@
 		},
 		{
 			"name": "one-column",
-			"title": "Panel: One column",
+			"title": "Panel: Text, 2 images & checklist",
 			"description": "Heading, text beside two stacked images, an optional checklist and an optional statement.",
 			"attributes": {
 				"variant": "one-column"
