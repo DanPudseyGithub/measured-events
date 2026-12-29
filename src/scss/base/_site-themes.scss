@@ -1,0 +1,86 @@
+// ---------------------------------------------------------------------------
+// Site themes: colours and fonts for the site header and footer.
+// Figma: "Furniture" variable collection, modes Light / Dark / Custom.
+// Also sets the page (body) background and text colours.
+// The body class comes from inc/site-theme.php: Dark is the default and each
+// page can override it in the editor ("Site theme" panel). :root carries the
+// Dark values too, so the Site Editor (no body class) shows the default.
+// The --measured-footer-form-* properties are for the contact form plugin
+// placed in the footer form slot: the theme does not style the form itself.
+// ---------------------------------------------------------------------------
+@use "../tokens" as *;
+
+:root,
+.site-theme-dark {
+	// Page (body) colours, used by styles.color in theme.json.
+	// Figma: Furniture / Main background colour; Components / Body copy.
+	--measured-page-background: #{$color-black};
+	--measured-page-text: #{$color-white};
+
+	// Site header
+	// Header: no background. Contrast is the toggle's hover icon colour.
+	--measured-header-text: #{$color-white};
+	--measured-header-contrast: #{$color-black};
+	--measured-header-toggle-background: transparent;
+	--measured-header-toggle-border-width: 1px;
+
+	// Site footer
+	--measured-footer-background: #{$color-black};
+	--measured-footer-heading: #{$color-white};
+	--measured-footer-copy: #{$color-white};
+	--measured-footer-label: #{$color-white};
+	--measured-footer-logo: #{$color-white};
+	--measured-footer-heading-font: #{$font-sans};
+	--measured-footer-heading-weight: 700;
+	--measured-footer-heading-letter-spacing: #{$letter-spacing-display};
+	--measured-footer-form-background: #{$color-navy};
+	--measured-footer-form-divider: #{$color-navy-light};
+	--measured-footer-form-field: #{$color-slate};
+	--measured-footer-form-label: #{$color-black};
+	--measured-footer-cta-border: #{$color-white};
+	--measured-footer-cta-text: #{$color-white};
+}
+
+.site-theme-light {
+	--measured-page-background: #{$color-white};
+	--measured-page-text: #{$color-black};
+
+	--measured-header-text: #{$color-black};
+	--measured-header-contrast: #{$color-white};
+
+	--measured-footer-background: #{$color-white};
+	--measured-footer-heading: #{$color-black};
+	--measured-footer-copy: #{$color-black};
+	--measured-footer-label: #{$color-black};
+	--measured-footer-logo: #{$color-black};
+	--measured-footer-form-background: #{$color-white};
+	--measured-footer-form-divider: #{$color-white};
+	--measured-footer-form-field: #{$color-dust};
+	--measured-footer-cta-border: #{$color-black};
+	--measured-footer-cta-text: #{$color-black};
+}
+
+.site-theme-custom {
+	--measured-page-background: #{$color-white};
+	--measured-page-text: #{$color-black};
+
+	--measured-header-text: #{$color-terracotta};
+	--measured-header-contrast: #{$color-white};
+	--measured-header-toggle-background: rgb(255 255 255 / 40%);
+	--measured-header-toggle-border-width: 2px;
+
+	--measured-footer-background: #{$color-white};
+	--measured-footer-heading: #{$color-terracotta};
+	--measured-footer-copy: #{$color-terracotta};
+	--measured-footer-label: #{$color-terracotta};
+	--measured-footer-logo: #{$color-terracotta};
+	--measured-footer-heading-font: #{$font-serif};
+	--measured-footer-heading-weight: 800;
+	// Figma: -4px at 98px.
+	--measured-footer-heading-letter-spacing: -0.0408em;
+	--measured-footer-form-background: #{$color-camel};
+	--measured-footer-form-divider: #{$color-terracotta};
+	--measured-footer-form-field: #{$color-fawn};
+	--measured-footer-cta-border: #{$color-terracotta};
+	--measured-footer-cta-text: #{$color-terracotta};
+}

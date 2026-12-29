@@ -1,0 +1,47 @@
+@use "../tokens" as *;
+@use "../mixins" as *;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: $color-black;
+}
+
+body {
+	margin: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizelegibility;
+}
+
+img,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+:focus-visible {
+	@include focus-ring;
+}
+
+// Body scroll lock while the header menu is open (set by src/ts/header.ts).
+html.has-menu-open {
+	overflow: hidden;
+
+	body {
+		padding-inline-end: var(--measured-scrollbar-width, 0);
+	}
+}
+
+@include reduced-motion {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+	}
+}

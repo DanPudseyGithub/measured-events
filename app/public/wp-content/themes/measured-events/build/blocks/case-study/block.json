@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "measured/case-study",
+  "version": "0.1.0",
+  "title": "Case study",
+  "category": "measured",
+  "icon": "portfolio",
+  "description": "Case study feature. Scaffold only.",
+  "keywords": [
+    "measured"
+  ],
+  "textdomain": "measured-events",
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "weddings"
+      ],
+      "default": "default"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "variations": [
+    {
+      "name": "default",
+      "title": "Case study",
+      "description": "Case study, default variant.",
+      "attributes": {
+        "variant": "default"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter",
+        "transform"
+      ],
+      "isDefault": true
+    },
+    {
+      "name": "weddings",
+      "title": "Case study: Weddings",
+      "description": "Case study, weddings variant.",
+      "attributes": {
+        "variant": "weddings"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter",
+        "transform"
+      ]
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

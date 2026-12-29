@@ -1,0 +1,322 @@
+// ---------------------------------------------------------------------------
+// Site header + full-screen menu
+// Figma: Measured - Furniture - Site Header (361:16353)
+//        Measured - Overlay - Menu navigation (664:5439, open/closed states)
+// Behaviour: src/ts/header.ts toggles .is-menu-open on .site-header.
+// ---------------------------------------------------------------------------
+@use "../tokens" as *;
+@use "../mixins" as *;
+
+// Underlay circle: in Figma it grows from the 52px toggle (opacity 0) to a
+// 2962px circle (opacity 0.92) centred on the toggle.
+$underlay-size: 2962px;
+$underlay-opacity: 0.92;
+
+.site-header {
+	// Fixed to the top of the viewport and taken out of the flow, so it
+	// overlays the page (as in Figma) instead of pushing the hero down.
+	// It has no background. While the menu is open the page scrollbar is
+	// hidden (src/ts/header.ts); the right offset keeps the toggle still.
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	right: var(--measured-scrollbar-width, 0px);
+	left: 0;
+	z-index: 100;
+	// Colours come from the site theme (src/scss/base/_site-themes.scss).
+	color: var(--measured-header-text);
+
+	// Reset flow-layout gaps WordPress adds between grouped blocks.
+	.site-header__bar,
+	.site-header__menu,
+	.site-header__menu-inner,
+	.site-header__menu-column,
+	.site-header__menu-column > * {
+		margin: 0;
+	}
+
+	// -- Bar ------------------------------------------------------------------
+	.site-header__bar {
+		position: relative;
+		z-index: 2;
+		min-height: $header-height;
+		padding: 23px $space-s 12px;
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: $wide-size;
+		margin-inline: auto;
+	}
+
+	.site-header__logo {
+		display: block;
+		width: 59px;
+		height: 50px;
+		color: inherit;
+		transition: color $duration ease;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		&:focus-visible {
+			outline-offset: 6px;
+		}
+	}
+
+	.site-header__toggle {
+		display: grid;
+		place-items: center;
+		width: $toggle-size;
+		height: $toggle-size;
+		padding: 10px;
+		color: var(--measured-header-text);
+		cursor: pointer;
+		background: var(--measured-header-toggle-background);
+		border: var(--measured-header-toggle-border-width) solid var(--measured-header-text);
+		border-radius: 9999px;
+		transition:
+			background-color $duration ease,
+			border-color $duration ease,
+			color $duration ease;
+
+		&:hover {
+			color: var(--measured-header-contrast);
+			background: var(--measured-header-text);
+		}
+	}
+
+	.site-header__icon {
+		grid-area: 1 / 1;
+		width: 30px;
+		height: 30px;
+		transition:
+			opacity $duration ease,
+			transform $duration $ease-out-back;
+	}
+
+	.site-header__icon--close {
+		opacity: 0;
+		transform: rotate(-90deg);
+	}
+
+	// -- Menu overlay ---------------------------------------------------------
+	.site-header__menu {
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+		color: $color-white;
+		pointer-events: none;
+		visibility: hidden;
+		// Stay visible until the close animation has finished.
+		transition: visibility 0s linear $duration;
+	}
+
+	.site-header__underlay {
+		position: fixed;
+		top: var(--measured-menu-origin-y, 49px);
+		left: var(--measured-menu-origin-x, calc(100% - 50px));
+		width: $underlay-size;
+		height: $underlay-size;
+		margin: calc(#{$underlay-size} / -2) 0 0 calc(#{$underlay-size} / -2);
+		pointer-events: none;
+		background: $color-black;
+		border-radius: 50%;
+		opacity: 0;
+		transform: scale(calc(52 / 2962));
+		transition:
+			transform $duration $ease-in-back,
+			opacity $duration $ease-in-back;
+		will-change: transform, opacity;
+	}
+
+	.site-header__menu-inner {
+		position: relative;
+		display: grid;
+		gap: 40px;
+		padding: calc(#{$header-height} + 40px) $space-s $space-xl;
+		opacity: 0;
+		transform: translateY(16px);
+		transition:
+			opacity 200ms ease,
+			transform 200ms ease;
+
+		@include from(tablet) {
+			grid-template-columns: repeat(2, minmax(0, 577px));
+			// Figma: columns start 605px into the 1920px frame (+10px padding).
+			padding-top: calc(#{$header-height} + 96px);
+			padding-inline-start: max(#{$space-s}, calc(50% - 345px));
+		}
+	}
+
+	.site-header__menu-column {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.site-header__menu-heading {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: normal;
+		color: $color-fawn;
+		letter-spacing: $letter-spacing-eyebrow;
+		text-transform: uppercase;
+	}
+
+	// Core Navigation block, always rendered as a plain vertical list.
+	.site-header__nav {
+		font-size: $font-size-heading;
+		font-weight: 600;
+		line-height: $line-height-heading;
+		letter-spacing: $letter-spacing-heading;
+
+		.wp-block-navigation__container {
+			gap: 14px;
+		}
+
+		.wp-block-navigation-item__content {
+			position: relative;
+			display: inline-block;
+			padding: 0;
+			color: inherit;
+			text-decoration: none;
+			transition: color 150ms ease;
+
+			&:hover,
+			&:focus-visible {
+				color: $color-fawn;
+			}
+		}
+
+		// "Coming soon" badge: the link's description in the Navigation editor.
+		// (Core hides descriptions by default.)
+		.wp-block-navigation-item__description {
+			position: absolute;
+			display: block;
+			top: 0;
+			left: calc(100% - 1rem);
+			padding: 6px 12px;
+			font-size: 19px;
+			font-weight: 300;
+			line-height: 27px;
+			color: rgb(0 0 0 / 60%);
+			white-space: nowrap;
+			letter-spacing: 0;
+			background: rgb(255 255 255 / 60%);
+			border-radius: 23px;
+		}
+
+		.is-coming-soon > .wp-block-navigation-item__content {
+			color: rgb(255 255 255 / 20%);
+
+			.wp-block-navigation-item__label {
+				color: inherit;
+			}
+		}
+	}
+
+	// -- Open state -----------------------------------------------------------
+	&.is-menu-open {
+
+		.site-header__logo {
+			color: $color-white;
+		}
+
+		.site-header__toggle {
+			color: $color-black;
+			background: $color-white;
+			border-color: $color-black;
+		}
+
+		.site-header__icon--menu {
+			opacity: 0;
+			transform: rotate(90deg);
+		}
+
+		.site-header__icon--close {
+			opacity: 1;
+			transform: none;
+		}
+
+		.site-header__menu {
+			pointer-events: auto;
+			visibility: visible;
+			transition-delay: 0s;
+		}
+
+		.site-header__underlay {
+			opacity: $underlay-opacity;
+			transform: scale(1);
+			transition-timing-function: $ease-out-back;
+		}
+
+		.site-header__menu-inner {
+			opacity: 1;
+			transform: none;
+			transition-delay: 150ms;
+		}
+	}
+
+	@include reduced-motion {
+
+		.site-header__logo,
+		.site-header__toggle,
+		.site-header__icon,
+		.site-header__underlay,
+		.site-header__menu-inner {
+			transition: none !important;
+		}
+
+		.site-header__menu {
+			transition: none;
+		}
+	}
+}
+
+// Below 600px the admin bar scrolls away with the page, so the header can
+// sit at the very top.
+@media (max-width: 600px) {
+
+	.admin-bar .site-header {
+		top: 0;
+	}
+}
+
+// In-page links (e.g. #contact) land below the sticky header.
+html {
+	scroll-padding-top: calc(#{$header-height} + var(--wp-admin--admin-bar--height, 0px));
+}
+
+// In the Site Editor, show the menu inline so it can be edited.
+.editor-styles-wrapper .site-header {
+	position: relative;
+	inset: auto;
+	// The header has no background on the site; give it one here so the
+	// logo and toggle are visible on the editor canvas.
+	background: var(--measured-header-contrast);
+
+	.site-header__menu {
+		position: relative;
+		color: $color-white;
+		pointer-events: auto;
+		visibility: visible;
+		background: $color-black;
+	}
+
+	.site-header__underlay {
+		display: none;
+	}
+
+	.site-header__menu-inner {
+		padding-top: $space-l;
+		opacity: 1;
+		transform: none;
+	}
+}

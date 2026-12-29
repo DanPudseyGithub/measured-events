@@ -1,0 +1,13 @@
+@use "../tokens" as *;
+@use "../mixins" as *;
+
+.has-eyebrow-style,
+.is-style-eyebrow {
+
+	@include eyebrow;
+}
+
+.has-serif-font {
+	font-family: $font-serif;
+	font-weight: 800; // Platypi is self-hosted in ExtraBold only.
+}

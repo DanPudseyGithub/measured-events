@@ -1,0 +1,102 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/hero",
+	"version": "1.0.0",
+	"title": "Hero",
+	"category": "measured",
+	"icon": "cover-image",
+	"description": "Page hero: title, introduction, optional background image, brand graphic and up to four pillars.",
+	"keywords": [ "measured", "header", "banner" ],
+	"textdomain": "measured-events",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [ "default", "weddings" ],
+			"default": "default"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"graphic": {
+			"type": "string",
+			"enum": [
+				"none",
+				"festivals",
+				"weddings",
+				"brands",
+				"masterclasses",
+				"stadium"
+			],
+			"default": "festivals"
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"focalPoint": {
+			"type": "object",
+			"default": { "x": 0.5, "y": 0.5 }
+		},
+		"pillars": {
+			"type": "array",
+			"default": [
+				{ "label": "", "text": "" },
+				{ "label": "", "text": "" },
+				{ "label": "", "text": "" },
+				{ "label": "", "text": "" }
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ]
+	},
+	"variations": [
+		{
+			"name": "default",
+			"title": "Hero",
+			"description": "Hero on the brand black background.",
+			"attributes": { "variant": "default" },
+			"isActive": [ "variant" ],
+			"scope": [ "inserter", "transform" ],
+			"isDefault": true
+		},
+		{
+			"name": "weddings",
+			"title": "Hero: Weddings",
+			"description": "Hero on the brand terracotta background.",
+			"attributes": { "variant": "weddings" },
+			"isActive": [ "variant" ],
+			"scope": [ "inserter", "transform" ]
+		}
+	],
+	"example": {
+		"attributes": {
+			"title": "Festivals",
+			"intro": "Years spent behind the bars of the UK’s best independent festivals."
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

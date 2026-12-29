@@ -1,0 +1,38 @@
+@use "../tokens" as *;
+
+// Temporary placeholder shown by scaffolded blocks (front end and editor)
+// until each block is designed.
+.measured-placeholder {
+	display: flex;
+	flex-direction: column;
+	gap: $space-2xs;
+	align-items: flex-start;
+	justify-content: center;
+	min-height: 160px;
+	padding: $space-m $space-s;
+	font-family: $font-sans;
+	color: $color-black;
+	background:
+		repeating-linear-gradient(
+			-45deg,
+			transparent 0 12px,
+			rgb(0 0 0 / 4%) 12px 24px
+		),
+		$color-mint;
+	border: 1px dashed $color-grey;
+
+	&__label {
+		margin: 0;
+		font-size: $font-size-subheading;
+		font-weight: 500;
+		line-height: $line-height-subheading;
+	}
+
+	&__meta {
+		margin: 0;
+		font-size: $font-size-legal;
+		font-weight: 400;
+		line-height: $line-height-legal;
+		color: $color-ink;
+	}
+}

@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/divider",
+	"version": "0.1.0",
+	"title": "Divider",
+	"category": "measured",
+	"icon": "minus",
+	"description": "Decorative section divider. Scaffold only.",
+	"keywords": [ "measured" ],
+	"textdomain": "measured-events",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [ "default", "weddings", "simple" ],
+			"default": "default"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": false
+	},
+	"variations": [
+		{
+			"name": "default",
+			"title": "Divider",
+			"description": "Divider, default variant.",
+			"attributes": {
+				"variant": "default"
+			},
+			"isActive": [ "variant" ],
+			"scope": [ "inserter", "transform" ],
+			"isDefault": true
+		},
+		{
+			"name": "weddings",
+			"title": "Divider: Weddings",
+			"description": "Divider, weddings variant.",
+			"attributes": {
+				"variant": "weddings"
+			},
+			"isActive": [ "variant" ],
+			"scope": [ "inserter", "transform" ]
+		},
+		{
+			"name": "simple",
+			"title": "Divider: Simple",
+			"description": "Divider, simple variant.",
+			"attributes": {
+				"variant": "simple"
+			},
+			"isActive": [ "variant" ],
+			"scope": [ "inserter", "transform" ]
+		}
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,10 @@
+// Divider: front-end and editor styles.
+// Scaffold only. Variant modifier classes on the wrapper, ready for styling:
+//   .measured-divider--default
+//   .measured-divider--weddings
+//   .measured-divider--simple
+@use "../../scss/tokens" as *;
+
+.measured-divider {
+	position: relative;
+}

@@ -1,0 +1,82 @@
+// Rich text: theme typography for core text blocks.
+// Headings and links pick up theme.json element styles; this sets rhythm
+// and the bits theme.json can't express.
+@use "../../scss/tokens" as *;
+
+.measured-rich-text {
+	font-size: $font-size-body;
+	font-weight: 300;
+	line-height: $line-height-body;
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-block-start: 1em;
+	}
+
+	> :is(h1, h2, h3, h4, h5, h6) {
+		margin-block-start: 1.5em;
+	}
+
+	> :is(h1, h2, h3, h4, h5, h6) + * {
+		margin-block-start: 0.5em;
+	}
+
+	strong,
+	b {
+		font-weight: 600;
+	}
+
+	ul,
+	ol {
+		padding-inline-start: 1.25em;
+	}
+
+	li + li {
+		margin-block-start: 0.25em;
+	}
+
+	.wp-block-quote {
+		padding-inline-start: $space-s;
+		margin-inline: 0;
+		border-inline-start: 2px solid $color-fawn;
+
+		cite {
+			display: block;
+			margin-block-start: $space-xs;
+			font-size: $font-size-small;
+			font-style: normal;
+		}
+	}
+
+	.wp-block-separator {
+		border: 0;
+		border-block-start: 1px solid currentcolor;
+		opacity: 0.2;
+	}
+
+	.wp-block-table {
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			padding: $space-xs;
+			text-align: start;
+			border-block-end: 1px solid rgb(0 0 0 / 15%);
+		}
+
+		th {
+			font-weight: 500;
+		}
+	}
+
+	.wp-block-image img {
+		display: block;
+	}
+}

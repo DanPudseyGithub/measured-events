@@ -1,0 +1,9 @@
+// Case study: front-end and editor styles.
+// Scaffold only. Variant modifier classes on the wrapper, ready for styling:
+//   .measured-case-study--default
+//   .measured-case-study--weddings
+@use "../../scss/tokens" as *;
+
+.measured-case-study {
+	position: relative;
+}

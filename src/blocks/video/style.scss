@@ -1,0 +1,286 @@
+// ---------------------------------------------------------------------------
+// Video: front-end and editor styles.
+// Figma:
+//   Showreel    – Measured - Component - Video showreel, Default (880:22116)
+//   Simple      – Measured - Component - Video showreel, Variant2 (880:22129)
+//   Mask reveal – Measured - Component - Video with overlay (853:23153)
+// Behaviour: view.ts (.is-playing, .is-waiting / .is-revealed).
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-video {
+	position: relative;
+
+	> * {
+		margin: 0;
+	}
+}
+
+// -- Simple / Showreel ----------------------------------------------------------
+.measured-video--simple,
+.measured-video--showreel {
+	padding: $space-l $space-s;
+
+	@include from(tablet) {
+		// Figma: 64px top and bottom (components/panel/padding-horizontal).
+		padding: 64px 24px;
+	}
+
+	.measured-video__frame {
+		position: relative;
+		// Explicit width: with `auto`, min-height + aspect-ratio would widen
+		// the frame on small screens.
+		width: 100%;
+		max-width: 1392px;
+		min-height: 240px;
+		// Figma: 1392 × 475.
+		aspect-ratio: 1392 / 475;
+		margin-inline: auto;
+		overflow: hidden;
+		background: $color-black;
+	}
+
+	.measured-video__poster,
+	.measured-video__scrim,
+	.measured-video__player {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.measured-video__poster {
+		object-fit: cover;
+	}
+
+	.measured-video__scrim {
+		background: $color-black;
+		opacity: 0.22;
+	}
+
+	// The native player: shown once the visitor presses Play.
+	.measured-video__player {
+		display: none;
+		object-fit: contain;
+		background: $color-black;
+	}
+
+	.measured-video__play {
+		position: absolute;
+		bottom: $space-xs;
+		left: $space-xs;
+		display: inline-flex;
+		gap: 9px;
+		align-items: center;
+		padding: 6px 16px 6px 8px;
+		font-family: $font-sans;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 16px;
+		color: $color-white;
+		cursor: pointer;
+		background: $color-black;
+		border: 1px solid $color-white;
+		border-radius: 99px;
+		transition:
+			background-color $duration ease,
+			color $duration ease;
+
+		@include from(tablet) {
+			bottom: 24px;
+			left: 24px;
+		}
+
+		&:hover {
+			color: $color-black;
+			background: $color-white;
+		}
+
+		&:focus-visible {
+
+			@include focus-ring($color-white);
+		}
+	}
+
+	.measured-video__play-icon {
+		flex: none;
+		width: 36px;
+		height: 36px;
+	}
+
+	// Playing: the player replaces the poster, scrim and button.
+	&.is-playing {
+
+		.measured-video__player {
+			display: block;
+		}
+
+		.measured-video__poster,
+		.measured-video__scrim,
+		.measured-video__play {
+			display: none;
+		}
+	}
+
+	// Without JS, show the native player straight away.
+	@media (scripting: none) {
+
+		.measured-video__player {
+			display: block;
+		}
+
+		.measured-video__play {
+			display: none;
+		}
+	}
+}
+
+.measured-video--simple .measured-video__frame {
+	// Figma: 1080 × 475, centred.
+	max-width: 1080px;
+	aspect-ratio: 1080 / 475;
+}
+
+// -- Mask reveal -----------------------------------------------------------------
+.measured-video--mask-reveal {
+	display: grid;
+	align-items: center;
+	padding: 64px $space-s;
+	overflow: hidden;
+	color: $color-terracotta;
+	background: $color-terracotta;
+
+	@include from(tablet) {
+		// Figma: 447px tall at 1920px wide.
+		min-height: 447px;
+		padding-block: $space-xl;
+	}
+
+	// The video layer, clipped by the reveal.
+	.measured-video__mask {
+		position: absolute;
+		inset: 0;
+	}
+
+	.measured-video__background {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		// Figma: video at 86% over the terracotta fill.
+		opacity: 0.86;
+		pointer-events: none;
+	}
+
+	// Figma: the mask grows from a point at the bottom centre to the full
+	// block over 1s (linear).
+	&.is-waiting .measured-video__mask {
+		clip-path: inset(100% 50% 0 50%);
+	}
+
+	&.is-revealed .measured-video__mask {
+		clip-path: inset(0);
+		transition: clip-path 1s linear;
+	}
+
+	.measured-video__content {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		width: min(1148px, 100%);
+		margin-inline: auto;
+
+		> * {
+			max-width: 576px;
+			margin: 0;
+		}
+	}
+
+	.measured-video__heading {
+		font-family: $font-serif;
+		font-size: clamp(44px, 3.86vw, 74px);
+		font-weight: 800;
+		line-height: normal;
+		color: inherit;
+		// Figma: -3px at 74px.
+		letter-spacing: -0.0405em;
+	}
+
+	.measured-video__text {
+		font-size: clamp(19px, 1.31vw, 25px);
+		font-weight: 300;
+		// Figma: 25 / 34.
+		line-height: 1.36;
+	}
+
+	// No video: the terracotta text would vanish on the terracotta block.
+	&.no-video {
+		color: $color-white;
+	}
+
+	// Pause control for the moving background (WCAG 2.2.2).
+	.measured-video__pause {
+		position: absolute;
+		right: $space-xs;
+		bottom: $space-xs;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		color: $color-terracotta;
+		cursor: pointer;
+		background: rgb(255 255 255 / 40%);
+		border: 1px solid currentcolor;
+		border-radius: 50%;
+		transition:
+			background-color $duration ease,
+			color $duration ease;
+
+		@include from(tablet) {
+			right: 24px;
+			bottom: 24px;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+
+		&:hover {
+			color: $color-white;
+			background: $color-terracotta;
+		}
+
+		&:focus-visible {
+
+			@include focus-ring($color-white);
+		}
+	}
+
+	.measured-video__pause-icon {
+		grid-area: 1 / 1;
+		width: 24px;
+		height: 24px;
+	}
+
+	.measured-video__pause-icon--play,
+	.measured-video__pause[aria-pressed="true"] .measured-video__pause-icon--pause {
+		display: none;
+	}
+
+	.measured-video__pause[aria-pressed="true"] .measured-video__pause-icon--play {
+		display: block;
+	}
+}
+
+@include reduced-motion {
+
+	.measured-video__play,
+	.measured-video__pause,
+	.measured-video--mask-reveal.is-revealed .measured-video__mask {
+		transition: none;
+	}
+}

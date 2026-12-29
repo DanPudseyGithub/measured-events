@@ -1,0 +1,63 @@
+/*!********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/rich-text/style.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************/
+.measured-rich-text {
+  font-size: var(--wp--preset--font-size--medium);
+  font-weight: 300;
+  line-height: var(--wp--custom--line-height--body);
+}
+.measured-rich-text > * {
+  margin-block: 0;
+}
+.measured-rich-text > * + * {
+  margin-block-start: 1em;
+}
+.measured-rich-text > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 1.5em;
+}
+.measured-rich-text > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: 0.5em;
+}
+.measured-rich-text strong,
+.measured-rich-text b {
+  font-weight: 600;
+}
+.measured-rich-text ul,
+.measured-rich-text ol {
+  padding-inline-start: 1.25em;
+}
+.measured-rich-text li + li {
+  margin-block-start: 0.25em;
+}
+.measured-rich-text .wp-block-quote {
+  padding-inline-start: var(--wp--preset--spacing--30);
+  margin-inline: 0;
+  border-inline-start: 2px solid var(--wp--preset--color--fawn);
+}
+.measured-rich-text .wp-block-quote cite {
+  display: block;
+  margin-block-start: var(--wp--preset--spacing--20);
+  font-size: var(--wp--preset--font-size--small);
+  font-style: normal;
+}
+.measured-rich-text .wp-block-separator {
+  border: 0;
+  border-block-start: 1px solid currentcolor;
+  opacity: 0.2;
+}
+.measured-rich-text .wp-block-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.measured-rich-text .wp-block-table th,
+.measured-rich-text .wp-block-table td {
+  padding: var(--wp--preset--spacing--20);
+  text-align: start;
+  border-block-end: 1px solid rgba(0, 0, 0, 0.15);
+}
+.measured-rich-text .wp-block-table th {
+  font-weight: 500;
+}
+.measured-rich-text .wp-block-image img {
+  display: block;
+}

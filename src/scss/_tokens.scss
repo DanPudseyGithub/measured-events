@@ -1,0 +1,84 @@
+// ---------------------------------------------------------------------------
+// Design tokens
+
+// theme.json is the single source of truth. These SCSS variables point at the
+// CSS custom properties WordPress generates from it, so blocks, template
+// parts and the editor all share the same values.
+
+// Breakpoints are the one exception: CSS custom properties cannot be used in
+// media queries, so they are mirrored here as plain values. Keep them in sync
+// with settings.custom.breakpoint in theme.json.
+// ---------------------------------------------------------------------------
+
+// Colour
+$color-black: var(--wp--preset--color--black);
+$color-white: var(--wp--preset--color--white);
+$color-fawn: var(--wp--preset--color--fawn);
+$color-straw: var(--wp--preset--color--straw);
+$color-camel: var(--wp--preset--color--camel);
+$color-dust: var(--wp--preset--color--dust);
+$color-terracotta: var(--wp--preset--color--terracotta);
+$color-navy: var(--wp--preset--color--navy);
+$color-navy-light: var(--wp--preset--color--navy-light);
+$color-slate: var(--wp--preset--color--slate);
+$color-ink: var(--wp--preset--color--ink);
+$color-plum: var(--wp--preset--color--plum);
+$color-wine: var(--wp--preset--color--wine);
+$color-blood: var(--wp--preset--color--blood);
+$color-powder: var(--wp--preset--color--powder);
+$color-mint: var(--wp--preset--color--mint);
+$color-sand: var(--wp--preset--color--sand);
+$color-grey: var(--wp--preset--color--grey);
+
+// Font families
+$font-sans: var(--wp--preset--font-family--outfit);
+$font-serif: var(--wp--preset--font-family--platypi);
+
+// Font sizes
+$font-size-eyebrow: var(--wp--preset--font-size--xx-small);
+$font-size-legal: var(--wp--preset--font-size--x-small);
+$font-size-small: var(--wp--preset--font-size--small);
+$font-size-body: var(--wp--preset--font-size--medium);
+$font-size-subheading: var(--wp--preset--font-size--large);
+$font-size-heading: var(--wp--preset--font-size--x-large);
+$font-size-display: var(--wp--preset--font-size--xx-large);
+$font-size-serif-display: var(--wp--preset--font-size--serif-display);
+
+// Line heights and letter spacing
+$line-height-display: var(--wp--custom--line-height--display);
+$line-height-heading: var(--wp--custom--line-height--heading);
+$line-height-subheading: var(--wp--custom--line-height--subheading);
+$line-height-body: var(--wp--custom--line-height--body);
+$line-height-small: var(--wp--custom--line-height--small);
+$line-height-legal: var(--wp--custom--line-height--legal);
+$letter-spacing-display: var(--wp--custom--letter-spacing--display);
+$letter-spacing-heading: var(--wp--custom--letter-spacing--heading);
+$letter-spacing-eyebrow: var(--wp--custom--letter-spacing--eyebrow);
+
+// Spacing scale
+$space-2xs: var(--wp--preset--spacing--10);
+$space-xs: var(--wp--preset--spacing--20);
+$space-s: var(--wp--preset--spacing--30);
+$space-m: var(--wp--preset--spacing--40);
+$space-l: var(--wp--preset--spacing--50);
+$space-xl: var(--wp--preset--spacing--60);
+$space-2xl: var(--wp--preset--spacing--70);
+
+// Layout
+$content-size: var(--wp--style--global--content-size);
+$wide-size: var(--wp--style--global--wide-size);
+$header-height: var(--wp--custom--header--height);
+$toggle-size: var(--wp--custom--header--toggle-size);
+
+// Motion
+$duration: var(--wp--custom--motion--duration);
+$ease-in-back: var(--wp--custom--motion--ease-in-back);
+$ease-out-back: var(--wp--custom--motion--ease-out-back);
+
+// Breakpoints (mirror of settings.custom.breakpoint)
+$breakpoints: (
+	mobile: 390px,
+	tablet: 782px,
+	desktop: 1024px,
+	wide: 1440px,
+);

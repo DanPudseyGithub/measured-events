@@ -1,0 +1,22 @@
+// Editor-canvas-only styles (loaded with add_editor_style after main.css).
+@use "tokens" as *;
+
+// Mark the empty contact form slot so it's obvious where the plugin goes.
+.site-footer .site-footer__form-slot {
+	position: relative;
+	outline: 1px dashed $color-fawn;
+	outline-offset: -1px;
+
+	&:empty::before,
+	&:not(:has(> :not(.block-list-appender)))::before {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		font-size: $font-size-small;
+		color: $color-fawn;
+		text-align: center;
+		pointer-events: none;
+		content: "Contact form plugin goes here";
+	}
+}

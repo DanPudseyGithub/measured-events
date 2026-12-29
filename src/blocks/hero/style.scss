@@ -1,0 +1,238 @@
+// ---------------------------------------------------------------------------
+// Hero
+// Figma: Measured - Component - Hero (603:1973), 1920 × 996 at desktop.
+// Variants set the brand background colour; the image sits over it.
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-hero {
+	--measured-hero-background: #{$color-black};
+	--measured-hero-gutter: #{$space-s};
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	overflow: clip;
+	color: $color-white;
+	background-color: var(--measured-hero-background);
+
+	&--weddings {
+		--measured-hero-background: #{$color-terracotta};
+	}
+
+	// WordPress adds block gap / margins to direct children; reset them.
+	> *,
+	.measured-hero__grid > *,
+	.measured-hero__body > * {
+		margin: 0;
+	}
+
+	// -- Background image --------------------------------------------------
+	&__media {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+
+		// Figma gradient, tinted with the variant colour so it blends into
+		// the background on both variants.
+		&::after {
+			position: absolute;
+			inset: 0;
+			content: "";
+			background-image:
+				linear-gradient(
+					180deg,
+					color-mix(in srgb, var(--measured-hero-background) 73%, transparent) 0%,
+					color-mix(in srgb, var(--measured-hero-background) 56%, transparent) 23%,
+					color-mix(in srgb, var(--measured-hero-background) 40%, transparent) 52%,
+					color-mix(in srgb, var(--measured-hero-background) 82%, transparent) 81%,
+					var(--measured-hero-background) 100%
+				);
+		}
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 150ms ease;
+
+		&.is-loaded {
+			opacity: 1;
+		}
+
+		// No JavaScript: show the image straight away.
+		@media (scripting: none) {
+			opacity: 1;
+		}
+	}
+
+	// -- Title + graphic ---------------------------------------------------
+	&__header {
+		position: relative;
+		width: 100%;
+	}
+
+	&__grid {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		width: min(#{$wide-size}, 100% - 2 * var(--measured-hero-gutter));
+		min-height: 200px;
+		padding-top: $space-2xl;
+		margin-inline: auto;
+
+		@include from(tablet) {
+			// Figma: 620px at 1920px wide.
+			min-height: clamp(360px, 32.3vw, 620px);
+			padding-top: 0;
+		}
+	}
+
+	&__title {
+		position: relative;
+		z-index: 1;
+		// Only as wide as the text, so it doesn't block hovering the graphic.
+		align-self: flex-start;
+		max-width: 100%;
+		font-family: $font-sans;
+		font-size: clamp(56px, 6.25vw, 120px);
+		font-weight: 700;
+		line-height: 1.26;
+		color: inherit;
+		letter-spacing: -0.042em;
+	}
+
+	&__graphic {
+		display: none;
+
+		@include from(tablet) {
+			position: absolute;
+			top: 46%;
+			left: 77.78%;
+			display: block;
+			// Figma: 533 × 408 at 1920px wide (418 × 320 artboard, scaled).
+			width: clamp(280px, 27.76vw, 533px);
+			color: $color-fawn;
+			transition: color 150ms ease;
+			// Entrance: fade in, then drift 30px up and left into place.
+			animation:
+				measured-hero-graphic-fade 400ms ease both,
+				measured-hero-graphic-move 600ms ease-in 400ms both;
+
+			&:hover {
+				color: $color-straw;
+			}
+
+			svg {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+		}
+	}
+
+	// -- Introduction + pillars --------------------------------------------
+	&__body {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: $space-m;
+		width: min(#{$wide-size}, 100% - 2 * var(--measured-hero-gutter));
+		padding: 22px 0 $space-l;
+
+		@include from(tablet) {
+			gap: 43px;
+			padding: 22px 64px 92px;
+		}
+	}
+
+	&__intro {
+		max-width: 785px;
+		font-size: clamp(19px, 1.3vw, 25px);
+		font-weight: 300;
+		line-height: 1.36;
+	}
+
+	&__pillars {
+		display: flex;
+		flex-direction: column;
+		gap: $space-s;
+		padding: 0;
+		list-style: none;
+
+		@include from(tablet) {
+			flex-direction: row;
+			gap: 24px;
+		}
+	}
+
+	&__pillar {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		padding-top: 9px;
+		margin: 0;
+		border-top: 1px solid $color-dust;
+
+		@include from(tablet) {
+			// Always a quarter of the row, however many pillars there are.
+			flex: 0 0 calc((100% - 3 * 24px) / 4);
+			min-width: 0;
+		}
+	}
+
+	&__pillar-label {
+		display: block;
+		font-size: $font-size-eyebrow;
+		font-weight: 700;
+		line-height: 17px;
+		color: $color-dust;
+		letter-spacing: $letter-spacing-eyebrow;
+	}
+
+	&__pillar-text {
+		margin: 0;
+		font-size: $font-size-body;
+		font-weight: 300;
+		line-height: $line-height-body;
+	}
+
+	@include reduced-motion {
+
+		.measured-hero__image,
+		.measured-hero__graphic {
+			transition: none;
+		}
+
+		.measured-hero__graphic {
+			animation: none;
+		}
+	}
+}
+
+@keyframes measured-hero-graphic-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+// Uses `translate` (not `transform`) so it never clashes with other
+// transforms on the graphic.
+@keyframes measured-hero-graphic-move {
+
+	from {
+		translate: 30px 30px;
+	}
+
+	to {
+		translate: 0 0;
+	}
+}

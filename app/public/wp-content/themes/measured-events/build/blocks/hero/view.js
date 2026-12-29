@@ -1,0 +1,1 @@
+(()=>{"use strict";function e(e){const t=()=>{e.decode().catch(()=>{}).then(()=>function(e){e.classList.add("is-loaded")}(e))};e.complete&&e.naturalWidth>0?t():e.addEventListener("load",t,{once:!0})}function t(){document.querySelectorAll(".measured-hero__image:not(.is-loaded)").forEach(e)}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",t):t()})();

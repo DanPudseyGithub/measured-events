@@ -1,0 +1,222 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "measured/panel",
+  "version": "0.2.0",
+  "title": "Panel",
+  "category": "measured",
+  "icon": "columns",
+  "description": "Content panel in four layouts: three column, two column, one column and blocks. The layout is chosen when the panel is inserted.",
+  "keywords": [
+    "measured",
+    "columns",
+    "feature"
+  ],
+  "textdomain": "measured-events",
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "enum": [
+        "three-column",
+        "two-column",
+        "one-column",
+        "blocks"
+      ],
+      "default": "three-column"
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryMediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "secondaryMediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "quote": {
+      "type": "string",
+      "default": ""
+    },
+    "citation": {
+      "type": "string",
+      "default": ""
+    },
+    "citationDetail": {
+      "type": "string",
+      "default": ""
+    },
+    "graphic": {
+      "type": "string",
+      "enum": [
+        "festivals",
+        "weddings",
+        "brands",
+        "masterclasses",
+        "stadium"
+      ],
+      "default": "festivals"
+    },
+    "showList": {
+      "type": "boolean",
+      "default": false
+    },
+    "listHeading": {
+      "type": "string",
+      "default": ""
+    },
+    "listItems": {
+      "type": "array",
+      "default": [
+        "",
+        "",
+        ""
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "showStatement": {
+      "type": "boolean",
+      "default": false
+    },
+    "statement": {
+      "type": "string",
+      "default": ""
+    },
+    "introHeading": {
+      "type": "string",
+      "default": ""
+    },
+    "introText": {
+      "type": "string",
+      "default": ""
+    },
+    "tiles": {
+      "type": "array",
+      "default": [
+        {
+          "label": "",
+          "icon": "thumb-up",
+          "color": "plum"
+        },
+        {
+          "label": "",
+          "icon": "chart-pin",
+          "color": "wine"
+        },
+        {
+          "label": "",
+          "icon": "file-dock",
+          "color": "plum"
+        },
+        {
+          "label": "",
+          "icon": "calendar",
+          "color": "blood"
+        },
+        {
+          "label": "",
+          "icon": "box",
+          "color": "plum"
+        },
+        {
+          "label": "",
+          "icon": "refresh",
+          "color": "wine"
+        }
+      ],
+      "items": {
+        "type": "object"
+      }
+    },
+    "closingText": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "full"
+    ]
+  },
+  "variations": [
+    {
+      "name": "three-column",
+      "title": "Panel: Three column",
+      "description": "Wide image with an overlapping heading, then three columns of text.",
+      "attributes": {
+        "variant": "three-column"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter"
+      ],
+      "isDefault": true
+    },
+    {
+      "name": "two-column",
+      "title": "Panel: Two column",
+      "description": "Heading and text beside a tall image, with an overlapping quote and a brand graphic.",
+      "attributes": {
+        "variant": "two-column"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter"
+      ]
+    },
+    {
+      "name": "one-column",
+      "title": "Panel: One column",
+      "description": "Heading, text beside two stacked images, an optional checklist and an optional statement.",
+      "attributes": {
+        "variant": "one-column"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter"
+      ]
+    },
+    {
+      "name": "blocks",
+      "title": "Panel: Blocks",
+      "description": "Heading and introduction, a grid of numbered tiles with icons, and closing text.",
+      "attributes": {
+        "variant": "blocks"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter"
+      ]
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

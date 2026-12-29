@@ -1,0 +1,21 @@
+@use "../mixins" as *;
+
+.screen-reader-text {
+
+	@include visually-hidden;
+
+	&:focus {
+		position: fixed !important;
+		top: 8px;
+		left: 8px;
+		z-index: 100000;
+		width: auto;
+		height: auto;
+		padding: 12px 16px;
+		margin: 0;
+		clip-path: none;
+		color: #000;
+		white-space: normal;
+		background: #fff;
+	}
+}

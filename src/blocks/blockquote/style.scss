@@ -1,0 +1,10 @@
+// Blockquote: front-end and editor styles.
+// Scaffold only. Variant modifier classes on the wrapper, ready for styling:
+//   .measured-blockquote--default
+//   .measured-blockquote--weddings
+//   .measured-blockquote--simple
+@use "../../scss/tokens" as *;
+
+.measured-blockquote {
+	position: relative;
+}

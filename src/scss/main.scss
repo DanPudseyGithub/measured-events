@@ -1,0 +1,14 @@
+// Front-end global styles. Also loaded in the editor canvas (add_editor_style).
+@use "base/site-themes";
+@use "base/base";
+@use "base/typography";
+@use "utilities/a11y";
+@use "utilities/spacing";
+@use "components/placeholder";
+@use "layout/header";
+@use "layout/footer";
+
+// Header, main and footer sit flush: no block gap between them.
+.wp-site-blocks > * {
+	margin-block: 0;
+}
