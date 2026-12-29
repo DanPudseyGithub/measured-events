@@ -1,0 +1,88 @@
+# =========================================================
+# Local (by WP Engine) — machine-specific environment files
+# =========================================================
+
+# Local's nginx / PHP / MySQL config templates (generated per machine)
+/conf/
+
+# Server, PHP, MySQL and Mailpit logs
+/logs/
+
+# Database dumps Local writes when exporting / backing up
+/app/sql/
+*.sql
+*.sql.gz
+
+# Auto-generated direnv file with paths to this machine's Local install
+.envrc
+
+# Local's Xdebug helper
+/app/public/local-xdebuginfo.php
+
+# Local SSL certs / runtime files, if present
+/run/
+*.pem
+*.key
+*.crt
+
+# =========================================================
+# WordPress core — not tracked, only wp-content/ is
+# (reinstall core with `wp core download` or a fresh Local site)
+# =========================================================
+/app/public/*
+!/app/public/wp-content/
+
+# =========================================================
+# WordPress — secrets and environment-specific files
+# =========================================================
+
+# Contains DB credentials, auth keys and salts
+/app/public/wp-config.php
+/app/public/wp-config-local.php
+.env
+.env.*
+!.env.example
+
+# Server rewrite rules (differ between local and hosting)
+/app/public/.htaccess
+/app/public/.user.ini
+/app/public/php.ini
+
+# Media uploads (large, user-generated, sync via host instead)
+/app/public/wp-content/uploads/
+
+# Plugins (reinstall from wordpress.org / vendor instead of committing)
+/app/public/wp-content/plugins/
+
+# Language packs (auto-downloaded by WordPress, re-fetched on install)
+/app/public/wp-content/languages/
+
+# Caches, backups, upgrade temp files and logs
+/app/public/wp-content/cache/
+/app/public/wp-content/upgrade/
+/app/public/wp-content/upgrade-temp-backup/
+/app/public/wp-content/backup*/
+/app/public/wp-content/ai1wm-backups/
+/app/public/wp-content/updraft/
+/app/public/wp-content/debug.log
+/app/public/wp-content/advanced-cache.php
+/app/public/wp-content/object-cache.php
+/app/public/wp-content/wp-cache-config.php
+/app/public/wp-content/db.php
+
+# =========================================================
+# Dependencies / build output
+# =========================================================
+node_modules/
+vendor/
+.sass-cache/
+
+# =========================================================
+# OS / editor files
+# =========================================================
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+.idea/
+.vscode/
