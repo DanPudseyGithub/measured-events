@@ -1,4 +1,6 @@
 @use "sass:map";
+@use "sass:math";
+@use "sass:string";
 @use "tokens" as *;
 
 // Mobile-first: styles inside apply from the breakpoint upwards.
@@ -49,4 +51,95 @@
 	line-height: 17px;
 	letter-spacing: $letter-spacing-eyebrow;
 	text-transform: uppercase;
+}
+
+// ---------------------------------------------------------------------------
+// Fluid size for one-off values that aren't theme.json presets. Same formula
+// WordPress uses for the fluid presets: $min at 390px wide, $max at 1440px
+// (settings.typography.fluid), so everything scales at the same rate.
+// ---------------------------------------------------------------------------
+@function fluid($min, $max) {
+	$factor: math.div(math.div($max - $min, 1px), 1440 - 390) * 100;
+	$factor: math.div(math.round($factor * 1000), 1000);
+	$base: math.div(math.round(math.div($min, 16px) * 1000), 1000);
+
+	@return string.unquote("clamp(#{$min}, #{$base}rem + ((1vw - 3.9px) * #{$factor}), #{$max})");
+}
+
+// ---------------------------------------------------------------------------
+// Text styles: one mixin per repeated style in the Figma designs. Blocks set
+// colour (and font family, for serif variants) themselves.
+// ---------------------------------------------------------------------------
+
+// 88px section heading (e.g. "Our previous work", "Let's talk").
+@mixin text-section {
+	font-size: $font-size-section;
+	font-weight: 700;
+	line-height: $line-height-section;
+	letter-spacing: $letter-spacing-section;
+}
+
+// 74px feature heading (sans).
+@mixin text-feature {
+	font-size: $font-size-feature;
+	font-weight: 700;
+	line-height: $line-height-heading;
+	letter-spacing: $letter-spacing-feature;
+}
+
+// 74px feature heading in the Weddings serif (Platypi ExtraBold).
+@mixin text-feature-serif {
+	font-family: $font-serif;
+	font-size: $font-size-feature;
+	font-weight: 800;
+	line-height: normal;
+	letter-spacing: $letter-spacing-feature-serif;
+}
+
+// 25px lead / intro paragraph.
+@mixin text-lead {
+	font-size: $font-size-lead;
+	font-weight: 300;
+	line-height: $line-height-lead;
+}
+
+// 24px quote (testimonials).
+@mixin text-quote {
+	font-size: $font-size-quote;
+	font-weight: 400;
+	line-height: $line-height-small;
+	letter-spacing: $letter-spacing-quote;
+}
+
+// 19px body copy (16px on phones).
+@mixin text-body {
+	font-size: $font-size-body;
+	font-weight: 300;
+	line-height: $line-height-body;
+}
+
+// Quote credit: the person's name, then their company / role.
+@mixin text-caption-name {
+	font-size: $font-size-label;
+	font-weight: 500;
+	line-height: 22px;
+}
+
+@mixin text-caption-detail {
+	font-size: $font-size-caption;
+	font-weight: 400;
+	line-height: 18px;
+}
+
+// ---------------------------------------------------------------------------
+// Section spacing
+// ---------------------------------------------------------------------------
+
+// Space below a content section (Figma: components/panel/padding-bottom).
+@mixin section-space-bottom {
+	padding-bottom: $section-space-bottom;
+
+	@include from(tablet) {
+		padding-bottom: $section-space-bottom-tablet;
+	}
 }

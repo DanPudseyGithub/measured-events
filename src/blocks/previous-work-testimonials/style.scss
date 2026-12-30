@@ -76,12 +76,10 @@
 		p {
 			margin: 0;
 			font-family: $font-sans;
-			font-size: clamp(20px, 1.25rem + ((1vw - 3.9px) * 0.381), 24px);
 			font-style: normal;
-			font-weight: 400;
-			line-height: 1.333;
 			color: $color-white;
-			letter-spacing: -0.0125em;
+
+			@include text-quote;
 		}
 	}
 
@@ -91,6 +89,7 @@
 		align-items: center;
 
 		.measured-previous-work-testimonials__card--end & {
+
 			@include from(desktop) {
 				justify-content: flex-end;
 			}
@@ -116,15 +115,13 @@
 
 	// Branding/Blockquote/Author: 16 / 22, medium.
 	&__name {
-		font-size: 16px;
-		font-weight: 500;
-		line-height: 22px;
+
+		@include text-caption-name;
 	}
 
 	// Branding/Blockquote/Company: 13 / 18.
 	&__company {
-		font-size: 13px;
-		font-weight: 400;
-		line-height: 18px;
+
+		@include text-caption-detail;
 	}
 }

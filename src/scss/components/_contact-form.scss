@@ -33,7 +33,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	--measured-form-padding-y: 15px;
 
 	@include from(tablet) {
-		--measured-form-font-size: 15px;
+		--measured-form-font-size: #{$font-size-small};
 	}
 
 	.screen-reader-response {
@@ -215,7 +215,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	padding: 6px 16px 6px 53px;
 	margin: 0;
 	font-family: $font-sans;
-	font-size: 16px;
+	font-size: $font-size-label;
 	font-weight: 500;
 	line-height: 16px;
 	color: var(--measured-form-cta-text);

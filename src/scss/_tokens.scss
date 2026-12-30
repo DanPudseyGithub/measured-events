@@ -41,11 +41,23 @@ $font-size-small: var(--wp--preset--font-size--small);
 $font-size-body: var(--wp--preset--font-size--medium);
 $font-size-subheading: var(--wp--preset--font-size--large);
 $font-size-heading: var(--wp--preset--font-size--x-large);
+$font-size-quote: var(--wp--preset--font-size--quote);
+$font-size-lead: var(--wp--preset--font-size--lead);
+$font-size-feature: var(--wp--preset--font-size--feature);
+$font-size-section: var(--wp--preset--font-size--section);
 $font-size-display: var(--wp--preset--font-size--xx-large);
-$font-size-serif-display: var(--wp--preset--font-size--serif-display);
+$font-size-hero-serif: var(--wp--preset--font-size--hero-serif);
+$font-size-hero: var(--wp--preset--font-size--hero);
+
+// Small fixed sizes that aren't editor presets: captions and UI labels.
+$font-size-caption: 13px;
+$font-size-label: 16px;
+$font-size-tile-label: 17px;
 
 // Line heights and letter spacing
 $line-height-display: var(--wp--custom--line-height--display);
+$line-height-section: var(--wp--custom--line-height--section);
+$line-height-lead: var(--wp--custom--line-height--lead);
 $line-height-heading: var(--wp--custom--line-height--heading);
 $line-height-subheading: var(--wp--custom--line-height--subheading);
 $line-height-body: var(--wp--custom--line-height--body);
@@ -53,6 +65,10 @@ $line-height-small: var(--wp--custom--line-height--small);
 $line-height-legal: var(--wp--custom--line-height--legal);
 $letter-spacing-display: var(--wp--custom--letter-spacing--display);
 $letter-spacing-heading: var(--wp--custom--letter-spacing--heading);
+$letter-spacing-section: var(--wp--custom--letter-spacing--section);
+$letter-spacing-feature: var(--wp--custom--letter-spacing--feature);
+$letter-spacing-feature-serif: var(--wp--custom--letter-spacing--feature-serif);
+$letter-spacing-quote: var(--wp--custom--letter-spacing--quote);
 $letter-spacing-eyebrow: var(--wp--custom--letter-spacing--eyebrow);
 
 // Spacing scale
@@ -63,6 +79,13 @@ $space-m: var(--wp--preset--spacing--40);
 $space-l: var(--wp--preset--spacing--50);
 $space-xl: var(--wp--preset--spacing--60);
 $space-2xl: var(--wp--preset--spacing--70);
+
+// Section spacing. The side gutter is the --measured-gutter custom property
+// (src/scss/base/_base.scss): 20–24px on phones, 64px from tablet.
+// Space below content sections (Figma: components/panel/padding-bottom).
+$section-space-bottom: 64px;
+$section-space-bottom-tablet: 108px;
+$gutter-tablet: 64px;
 
 // Layout
 $content-size: var(--wp--style--global--content-size);

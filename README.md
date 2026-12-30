@@ -25,6 +25,22 @@ src/blocks/   custom blocks (block.json, edit.tsx, render.php, *.scss, view.ts)
 Run `yarn build` before committing so the theme folder never ships dev output.
 Design tokens live in `theme.json`; `src/scss/_tokens.scss` maps them to SCSS.
 
+## Design tokens and text styles
+
+Values come from `theme.json` (font sizes, line heights, letter spacing, colours) and are mapped to SCSS in `src/scss/_tokens.scss`. In block styles:
+
+- **Text:** use the text-style mixins in `src/scss/_mixins.scss` rather than setting sizes by hand:
+  - `text-section`: the 88px section heading.
+  - `text-feature` and `text-feature-serif`: 74px.
+  - `text-lead`: 25px.
+  - `text-quote`: 24px.
+  - `text-body`: 19px.
+  - `text-caption-name` and `text-caption-detail`: quote credits.
+  - `eyebrow`: small uppercase labels.
+- **Fluid sizes:** every size that scales with the screen reaches its full Figma desktop size at 1440px, starting from its mobile size at 390px. For a one-off size, use `fluid($min, $max)`, which uses the same formula as the theme.json presets.
+- **Side gutter:** `var(--measured-gutter)`, which is 20–24px on phones and 64px from tablet.
+- **Space below a content section:** `@include section-space-bottom`, which is 64px on phones and 108px from tablet.
+
 ## Contact form
 
 The footer form is Contact Form 7 (PHP 8.3+). It sits in the footer's "Contact form" group, added with the Contact Form 7 block in Appearance → Editor → Patterns → Footer.

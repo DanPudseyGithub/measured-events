@@ -7,6 +7,16 @@
 	box-sizing: border-box;
 }
 
+// Side gutter shared by every full-width section: 20–24px on phones, 64px
+// from tablet (Figma: components/panel/padding-horizontal).
+:root {
+	--measured-gutter: #{$space-s};
+
+	@include from(tablet) {
+		--measured-gutter: #{$gutter-tablet};
+	}
+}
+
 // Page background: Dark by default. A page can switch it to Light or
 // Weddings in the editor ("Site theme" panel > Page background,
 // inc/site-theme.php).
@@ -37,6 +47,7 @@ video {
 }
 
 :focus-visible {
+
 	@include focus-ring;
 }
 
@@ -50,6 +61,7 @@ html.has-menu-open {
 }
 
 @include reduced-motion {
+
 	*,
 	*::before,
 	*::after {

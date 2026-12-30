@@ -8,8 +8,6 @@
 @use "../../scss/mixins" as *;
 
 .measured-previous-work {
-	--measured-previous-work-gutter: #{$space-s};
-
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -18,20 +16,14 @@
 	color: $color-white;
 	background-color: $color-black;
 
-	@include from(tablet) {
-		--measured-previous-work-gutter: 64px;
-	}
-
 	&__inner {
 		display: flex;
 		flex-direction: column;
 		gap: 40px;
 		width: min(#{$wide-size}, 100%);
-		padding: 0 var(--measured-previous-work-gutter) $space-xl;
+		padding: 0 var(--measured-gutter);
 
-		@include from(desktop) {
-			padding-bottom: 122px;
-		}
+		@include section-space-bottom;
 	}
 
 	// Component/Hero/Heading 1: 88 / 96, -5px (58px at 390).
@@ -39,11 +31,9 @@
 		padding-bottom: 4px;
 		margin: 0;
 		font-family: $font-sans;
-		font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
-		font-weight: 700;
-		line-height: 1.091;
 		color: $color-white;
-		letter-spacing: -0.057em;
+
+		@include text-section;
 	}
 
 	&__items {

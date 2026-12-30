@@ -11,13 +11,6 @@
 @use "../../scss/tokens" as *;
 @use "../../scss/mixins" as *;
 
-// Figma: Branding / Body copy, 19 / 27 light.
-@mixin body-copy {
-	font-size: $font-size-body;
-	font-weight: 300;
-	line-height: $line-height-body;
-}
-
 .measured-panel {
 	position: relative;
 	// The two-column graphic runs past the content edge.
@@ -36,24 +29,22 @@
 	flex-direction: column;
 	width: 100%;
 	max-width: $wide-size;
-	// Figma: components/panel/padding-top, -bottom and -horizontal.
-	padding: 24px $space-s 64px;
+	// Figma: components/panel/padding-top; sides and bottom are shared.
+	padding: 24px var(--measured-gutter) 0;
 	margin-inline: auto;
 
+	@include section-space-bottom;
+
 	@include from(tablet) {
-		padding: 36px 64px 108px;
+		padding-top: 36px;
 	}
 }
 
 // -- Shared parts --------------------------------------------------------------
 .measured-panel__heading {
-	// 88px from 1440 wide, down to 58px at 390 (the Display preset's curve,
-	// scaled from 98px). Line height and tracking are relative, so they follow.
-	font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
-	font-weight: 700;
-	line-height: $line-height-display;
 	color: inherit;
-	letter-spacing: $letter-spacing-display;
+
+	@include text-section;
 }
 
 .measured-panel__media {
@@ -87,7 +78,7 @@
 
 .measured-panel__body {
 
-	@include body-copy;
+	@include text-body;
 
 	> * + * {
 		margin-top: 16px;
@@ -251,12 +242,10 @@
 	}
 
 	.measured-panel__quote-text {
-		font-size: clamp(19px, 1.67vw, 24px);
-		font-weight: 400;
-		// Figma: Blockquote / Testimonial, 24 / 32, -0.3px.
-		line-height: 1.333;
 		text-align: right;
-		letter-spacing: -0.0125em;
+
+		// Figma: Blockquote / Testimonial, 24 / 32, -0.3px.
+		@include text-quote;
 	}
 
 	.measured-panel__graphic {
@@ -304,16 +293,14 @@
 }
 
 .measured-panel__citation-name {
-	font-size: 16px;
 	font-style: normal;
-	font-weight: 500;
-	line-height: 22px;
+
+	@include text-caption-name;
 }
 
 .measured-panel__citation-detail {
-	font-size: 13px;
-	font-weight: 400;
-	line-height: 18px;
+
+	@include text-caption-detail;
 }
 
 // -- One column ----------------------------------------------------------------
@@ -377,7 +364,7 @@
 }
 
 .measured-panel__list-heading {
-	font-size: clamp(22px, 1.95vw, 28px);
+	font-size: fluid(22px, 28px);
 	font-weight: 500;
 	// Figma: 28 / 31, -0.4px.
 	line-height: 1.107;
@@ -412,7 +399,7 @@
 	padding: 13px 6px 17px 0;
 	border-top: 1px solid currentcolor;
 
-	@include body-copy;
+	@include text-body;
 }
 
 .measured-panel__check-icon {
@@ -434,7 +421,7 @@
 	font-weight: 600;
 	// Figma: Heading 2, 58px, -3%.
 	line-height: normal;
-	letter-spacing: -0.03em;
+	letter-spacing: $letter-spacing-heading;
 }
 
 // -- Blocks --------------------------------------------------------------------
@@ -449,17 +436,16 @@
 }
 
 .measured-panel__intro-heading {
-	font-size: clamp(19px, 1.74vw, 25px);
-	font-weight: 300;
-	// Figma: Heading 3, 25 / 34.
-	line-height: 1.36;
 	color: $color-dust;
+
+	// Figma: Heading 3, 25 / 34.
+	@include text-lead;
 }
 
 .measured-panel__intro-text {
 	max-width: 785px;
 
-	@include body-copy;
+	@include text-body;
 }
 
 .measured-panel__tiles {
@@ -503,11 +489,9 @@
 }
 
 .measured-panel__tile-number {
-	font-size: 11px;
-	font-weight: 500;
-	line-height: 17px;
 	color: $color-dust;
-	letter-spacing: 1.4px;
+
+	@include eyebrow;
 }
 
 .measured-panel__tile-icon {
@@ -516,7 +500,7 @@
 }
 
 .measured-panel__tile-label {
-	font-size: 17px;
+	font-size: $font-size-tile-label;
 	font-weight: 500;
 	line-height: 21px;
 }
@@ -525,14 +509,14 @@
 	max-width: 665px;
 	color: $color-dust;
 
-	@include body-copy;
+	@include text-body;
 }
 
 // -- 4 tiles -------------------------------------------------------------------
 .measured-panel--four-tiles .measured-panel__inner {
 	gap: 40px;
-	// Content no wider than 1148px (the content size), plus the 64px padding.
-	max-width: calc(#{$content-size} + 128px);
+	// Content no wider than 1148px (the content size), plus the gutters.
+	max-width: calc(#{$content-size} + 2 * #{$gutter-tablet});
 }
 
 .measured-panel__image-tiles {
@@ -596,6 +580,8 @@
 
 .measured-panel__image-tile-title {
 	// Figma: 62px bold, -3px, at 448 wide; about 62px on a 562px tile.
+	// Sized to the tile (cqi), not the screen: four tiles share a row on
+	// desktop, so the Feature heading size would overflow them.
 	font-size: clamp(40px, 11cqi, 74px);
 	font-weight: 700;
 	line-height: 1;

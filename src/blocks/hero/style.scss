@@ -9,7 +9,6 @@
 
 .measured-hero {
 	--measured-hero-background: #{$color-black};
-	--measured-hero-gutter: #{$space-s};
 
 	position: relative;
 	display: flex;
@@ -67,7 +66,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
-		width: min(#{$wide-size}, 100% - 2 * var(--measured-hero-gutter));
+		width: min(#{$wide-size}, 100% - 2 * #{$space-s});
 		min-height: 200px;
 		padding-top: $space-2xl;
 		margin-inline: auto;
@@ -86,8 +85,7 @@
 		align-self: flex-start;
 		max-width: 100%;
 		font-family: $font-sans;
-		// 148px from 1440 wide, scaling down to 56px at 390.
-		font-size: clamp(56px, 3.5rem + ((1vw - 3.9px) * 8.762), 148px);
+		font-size: $font-size-hero;
 		font-weight: 700;
 		line-height: 1.26;
 		color: inherit;
@@ -129,20 +127,19 @@
 		display: flex;
 		flex-direction: column;
 		gap: $space-m;
-		width: min(#{$wide-size}, 100% - 2 * var(--measured-hero-gutter));
+		width: min(#{$wide-size}, 100% - 2 * #{$space-s});
 		padding: 22px 0 $space-l;
 
 		@include from(tablet) {
 			gap: 43px;
-			padding: 22px 64px 92px;
+			padding: 22px var(--measured-gutter) 92px;
 		}
 	}
 
 	&__intro {
 		max-width: 785px;
-		font-size: clamp(19px, 1.3vw, 25px);
-		font-weight: 300;
-		line-height: 1.36;
+
+		@include text-lead;
 	}
 
 	&__pillars {
@@ -184,9 +181,8 @@
 
 	&__pillar-text {
 		margin: 0;
-		font-size: $font-size-body;
-		font-weight: 300;
-		line-height: $line-height-body;
+
+		@include text-body;
 	}
 
 	// -- Ribbon (Weddings) -----------------------------------------------------
@@ -225,9 +221,9 @@
 
 	&__ribbon-word {
 		// Figma: 25 / 34 bold.
-		font-size: clamp(20px, 1.74vw, 25px);
+		font-size: $font-size-lead;
 		font-weight: 700;
-		line-height: 1.36;
+		line-height: $line-height-lead;
 		white-space: nowrap;
 	}
 
@@ -309,8 +305,7 @@
 	.measured-hero__title {
 		align-self: center;
 		font-family: $font-serif;
-		// 110px from 1440 wide, scaling down to 48px at 390.
-		font-size: clamp(48px, 3rem + ((1vw - 3.9px) * 5.905), 110px);
+		font-size: $font-size-hero-serif;
 		font-weight: 800;
 		line-height: normal;
 		color: $color-terracotta;

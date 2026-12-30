@@ -31,9 +31,12 @@
 	--measured-footer-copy: #{$color-white};
 	--measured-footer-label: #{$color-white};
 	--measured-footer-logo: #{$color-white};
+	// Footer heading: the 88px section heading (Weddings: 98px serif).
 	--measured-footer-heading-font: #{$font-sans};
+	--measured-footer-heading-size: #{$font-size-section};
 	--measured-footer-heading-weight: 700;
-	--measured-footer-heading-letter-spacing: #{$letter-spacing-display};
+	--measured-footer-heading-line-height: #{$line-height-section};
+	--measured-footer-heading-letter-spacing: #{$letter-spacing-section};
 	--measured-footer-form-background: #{$color-navy};
 	--measured-footer-form-divider: #{$color-navy-light};
 	--measured-footer-form-field: #{$color-slate};
@@ -83,7 +86,9 @@
 	--measured-footer-label: #{$color-terracotta};
 	--measured-footer-logo: #{$color-terracotta};
 	--measured-footer-heading-font: #{$font-serif};
+	--measured-footer-heading-size: #{$font-size-display};
 	--measured-footer-heading-weight: 800;
+	--measured-footer-heading-line-height: #{$line-height-display};
 	// Figma: -4px at 98px.
 	--measured-footer-heading-letter-spacing: -0.0408em;
 	--measured-footer-form-background: #{$color-camel};

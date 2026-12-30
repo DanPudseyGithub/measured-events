@@ -69,14 +69,12 @@
 	&__inner {
 		position: relative;
 		width: 100%;
-		max-width: calc(#{$content-size} + 128px);
-		// Figma: components/panel/padding-top (36) and padding-horizontal (64).
-		padding: 36px $space-s 64px;
+		max-width: calc(#{$content-size} + 2 * #{$gutter-tablet});
+		// Figma: components/panel/padding-top (36).
+		padding: 36px var(--measured-gutter) 0;
 		margin-inline: auto;
 
-		@include from(tablet) {
-			padding-inline: 64px;
-		}
+		@include section-space-bottom;
 	}
 
 	&__content {
@@ -92,10 +90,8 @@
 
 	&__body {
 		max-width: 661px;
-		// Figma: Branding / Body copy, 19 / 27 light.
-		font-size: $font-size-body;
-		font-weight: 300;
-		line-height: $line-height-body;
+
+		@include text-body;
 
 		> * + * {
 			margin-top: 16px;
@@ -132,17 +128,12 @@
 // Default: the Panel heading (.measured-panel__heading).
 .measured-heading-reveal--default .measured-heading-reveal__heading {
 	font-family: $font-sans;
-	font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
-	font-weight: 700;
-	line-height: $line-height-display;
-	letter-spacing: $letter-spacing-display;
+
+	@include text-section;
 }
 
 // Weddings: Figma's Platypi ExtraBold, 74px, -3px.
 .measured-heading-reveal--weddings .measured-heading-reveal__heading {
-	font-family: $font-serif;
-	font-size: clamp(44px, 3.86vw, 74px);
-	font-weight: 800;
-	line-height: normal;
-	letter-spacing: -0.0405em;
+
+	@include text-feature-serif;
 }

@@ -61,11 +61,17 @@
 			"letter-spacing": {
 				"display": "-0.051em",
 				"heading": "-0.03em",
+				"section": "-0.057em",
+				"feature": "-0.04em",
+				"feature-serif": "-0.0405em",
+				"quote": "-0.0125em",
 				"eyebrow": "1.5px"
 			},
 			"line-height": {
 				"display": "0.98",
+				"section": "1.091",
 				"heading": "1.26",
+				"lead": "1.36",
 				"subheading": "1.083",
 				"body": "1.421",
 				"small": "1.333",
@@ -156,9 +162,14 @@
 				{ "slug": "small", "name": "Small", "size": "15px", "fluid": false },
 				{ "slug": "medium", "name": "Body", "size": "19px", "fluid": { "min": "16px", "max": "19px" } },
 				{ "slug": "large", "name": "Subheading", "size": "24px", "fluid": { "min": "18px", "max": "24px" } },
+				{ "slug": "quote", "name": "Quote", "size": "24px", "fluid": { "min": "20px", "max": "24px" } },
+				{ "slug": "lead", "name": "Lead", "size": "25px", "fluid": { "min": "19px", "max": "25px" } },
 				{ "slug": "x-large", "name": "Heading", "size": "58px", "fluid": { "min": "36px", "max": "58px" } },
+				{ "slug": "feature", "name": "Feature heading", "size": "74px", "fluid": { "min": "44px", "max": "74px" } },
+				{ "slug": "section", "name": "Section heading", "size": "88px", "fluid": { "min": "58px", "max": "88px" } },
 				{ "slug": "xx-large", "name": "Display", "size": "98px", "fluid": { "min": "65px", "max": "98px" } },
-				{ "slug": "serif-display", "name": "Serif display", "size": "78px", "fluid": { "min": "48px", "max": "78px" } }
+				{ "slug": "hero-serif", "name": "Hero title (serif)", "size": "110px", "fluid": { "min": "48px", "max": "110px" } },
+				{ "slug": "hero", "name": "Hero title", "size": "148px", "fluid": { "min": "56px", "max": "148px" } }
 			]
 		},
 		"blocks": {

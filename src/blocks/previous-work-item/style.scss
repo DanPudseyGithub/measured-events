@@ -131,19 +131,16 @@
 	// Component/Service Block/Heading: 74, -3px (44px at 390).
 	&__heading {
 		font-family: $font-sans;
-		font-size: clamp(44px, 2.75rem + ((1vw - 3.9px) * 2.857), 74px);
-		font-weight: 700;
-		line-height: 1.26;
 		color: $color-white;
-		letter-spacing: -0.04em;
+
+		@include text-feature;
 	}
 
 	// Branding/Body copy: 19 / 27, light.
 	&__tagline,
 	&__copy {
-		font-size: 19px;
-		font-weight: 300;
-		line-height: 27px;
+
+		@include text-body;
 	}
 
 	&__tagline {
@@ -170,7 +167,7 @@
 	&__tag {
 		padding: 6px 10px;
 		margin: 0;
-		font-size: 13px;
+		font-size: $font-size-caption;
 		line-height: 15px;
 		color: $color-white;
 		white-space: nowrap;

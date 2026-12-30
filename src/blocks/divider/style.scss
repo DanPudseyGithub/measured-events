@@ -13,11 +13,7 @@
 // (components/panel/padding-top), across the 1148px content column. Same
 // edges as the Case study (20px, 64px from tablet), so the lines align.
 .measured-divider--simple {
-	padding: 36px $space-s;
-
-	@include from(tablet) {
-		padding-inline: 64px;
-	}
+	padding: 36px var(--measured-gutter);
 }
 
 .measured-divider__rule {

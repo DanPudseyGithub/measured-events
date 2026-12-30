@@ -15,11 +15,13 @@
 	width: 100%;
 	max-width: $wide-size;
 	// Same edges as the Panel block.
-	padding: 24px $space-s 64px;
+	padding: 24px var(--measured-gutter) 0;
 	margin-inline: auto;
 
+	@include section-space-bottom;
+
 	@include from(tablet) {
-		padding: 36px 64px 108px;
+		padding-top: 36px;
 	}
 }
 
@@ -35,12 +37,9 @@
 // Figma: Eyebrow, 11 / 17, 1.5px, uppercase, Dust.
 .measured-logo-grid__label {
 	margin: 0;
-	font-size: $font-size-eyebrow;
-	font-weight: 500;
-	line-height: 17px;
 	color: $color-dust;
-	text-transform: uppercase;
-	letter-spacing: $letter-spacing-eyebrow;
+
+	@include eyebrow;
 }
 
 // Equal-width cells; the column count is set inline from the logo count.

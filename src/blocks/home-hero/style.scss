@@ -14,20 +14,14 @@
 @use "../../scss/mixins" as *;
 
 .measured-home-hero {
-	--measured-home-hero-gutter: #{$space-s};
-
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: clamp(110px, 7.29vw, 140px) var(--measured-home-hero-gutter) $space-l;
+	padding: clamp(110px, 7.29vw, 140px) var(--measured-gutter) $space-l;
 	overflow: clip;
 	color: $color-white;
 	background-color: $color-black;
-
-	@include from(tablet) {
-		--measured-home-hero-gutter: 64px;
-	}
 
 	@include from(desktop) {
 		padding-bottom: 88px;
@@ -177,11 +171,9 @@
 	// Component/Hero/Heading 1: 88 / 96, -5px (58px at 390).
 	&__heading {
 		font-family: $font-sans;
-		font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
-		font-weight: 700;
-		line-height: 1.091;
 		color: $color-white;
-		letter-spacing: -0.057em;
+
+		@include text-section;
 	}
 
 	&__summary {
@@ -353,12 +345,10 @@
 	}
 
 	&__index {
-		font-size: 12px;
-		font-weight: 500;
-		line-height: 16px;
 		color: var(--tile-accent);
-		letter-spacing: 1.35px;
 		transition: color 220ms ease-out;
+
+		@include eyebrow;
 	}
 
 	// Link affordance: a 43px ring with a north-east arrow.
@@ -397,7 +387,7 @@
 		min-width: 121px;
 		height: 43px;
 		padding: 0 17px;
-		font-size: 15px;
+		font-size: $font-size-small;
 		line-height: 20px;
 		color: var(--tile-detail);
 		white-space: nowrap;
@@ -421,7 +411,7 @@
 	// Component/Hero/Tile/Heading 2: 44 / 69, -3px.
 	&__tile-title {
 		font-family: $font-sans;
-		font-size: clamp(32px, 3.06vw, 44px);
+		font-size: fluid(32px, 44px);
 		font-weight: 700;
 		line-height: 1.15;
 		color: $color-white;
@@ -431,21 +421,20 @@
 			line-height: 69px;
 		}
 
-		// Component/Hero/Tile/Heading 1: 74, -0.8px.
+		// Component/Hero/Tile/Heading 1: the 74px feature heading.
 		.measured-home-hero__tile--feature & {
-			font-size: clamp(52px, 5.14vw, 74px);
-			line-height: 1.26;
-			letter-spacing: -0.011em;
+
+			@include text-feature;
 		}
 	}
 
 	&__tile-detail {
-		font-size: 15px;
+		font-size: $font-size-small;
 		line-height: 20px;
 		color: var(--tile-detail);
 
 		.measured-home-hero__tile--feature & {
-			font-size: 17px;
+			font-size: $font-size-tile-label;
 			line-height: 23px;
 		}
 	}

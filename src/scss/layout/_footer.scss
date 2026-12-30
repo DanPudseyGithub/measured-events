@@ -36,14 +36,15 @@
 		flex-direction: column;
 		gap: 27px;
 		max-width: $wide-size;
-		padding: 39px 20px;
+		padding: 39px var(--measured-gutter);
 		margin-inline: auto;
 		background: var(--measured-footer-form-background);
 		scroll-margin-top: $space-s;
 
 		@include from(tablet) {
 			gap: 53px;
-			padding: 60px 56px;
+			// Figma: 56px sides here, not the 64px gutter.
+		padding: 60px 56px;
 		}
 	}
 
@@ -61,9 +62,9 @@
 
 	.site-footer__heading {
 		font-family: var(--measured-footer-heading-font);
-		font-size: $font-size-display;
+		font-size: var(--measured-footer-heading-size);
 		font-weight: var(--measured-footer-heading-weight);
-		line-height: $line-height-display;
+		line-height: var(--measured-footer-heading-line-height);
 		color: var(--measured-footer-heading);
 		letter-spacing: var(--measured-footer-heading-letter-spacing);
 	}
@@ -151,7 +152,7 @@
 		gap: 18px;
 		align-items: flex-start;
 		max-width: $wide-size;
-		padding: 24px 20px;
+		padding: 24px var(--measured-gutter);
 		margin-inline: auto;
 
 		@include from(tablet) {

@@ -20,11 +20,15 @@
 // -- Simple / Showreel ----------------------------------------------------------
 .measured-video--simple,
 .measured-video--showreel {
-	padding: $space-l $space-s;
+	padding: $space-l var(--measured-gutter) 0;
+
+	@include section-space-bottom;
 
 	@include from(tablet) {
-		// Figma: 64px top and bottom (components/panel/padding-horizontal).
-		padding: 64px 24px;
+		// Figma: 64px top. The sides are 24px, not the 64px gutter: the
+		// video is wider than the content column (1392px max).
+		padding-top: 64px;
+		padding-inline: 24px;
 	}
 
 	.measured-video__frame {
@@ -75,7 +79,7 @@
 		align-items: center;
 		padding: 6px 16px 6px 8px;
 		font-family: $font-sans;
-		font-size: 16px;
+		font-size: $font-size-label;
 		font-weight: 500;
 		line-height: 16px;
 		color: $color-white;
@@ -200,20 +204,14 @@
 	}
 
 	.measured-video__heading {
-		font-family: $font-serif;
-		font-size: clamp(44px, 3.86vw, 74px);
-		font-weight: 800;
-		line-height: normal;
 		color: inherit;
-		// Figma: -3px at 74px.
-		letter-spacing: -0.0405em;
+
+		@include text-feature-serif;
 	}
 
 	.measured-video__text {
-		font-size: clamp(19px, 1.31vw, 25px);
-		font-weight: 300;
-		// Figma: 25 / 34.
-		line-height: 1.36;
+
+		@include text-lead;
 	}
 
 	// No video: the terracotta text would vanish on the terracotta block.
