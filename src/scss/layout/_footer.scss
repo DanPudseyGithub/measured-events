@@ -2,7 +2,7 @@
 // Site footer
 // Figma: Measured - Furniture - Site Footer (537:10875)
 //        Mobile: Measured - Component - Contact / Homepage Footer (Viewport=Mobile)
-// The contact form itself comes from a plugin: only its slot is styled here.
+// The contact form is styled in src/scss/components/_contact-form.scss.
 // ---------------------------------------------------------------------------
 @use "../tokens" as *;
 @use "../mixins" as *;
@@ -135,15 +135,12 @@
 		margin-top: 0;
 	}
 
-	// Empty slot for the contact form plugin. Sized to the Figma form
-	// (3 fields + button: 52 + 52 + 142 + 50px, 15px gaps).
+	// Holds the contact form (src/scss/components/_contact-form.scss).
 	.site-footer__form-slot {
-		min-height: 305px;
 
 		@include from(desktop) {
 			flex: 1 1 0;
 			min-width: 0;
-			min-height: 341px;
 		}
 	}
 

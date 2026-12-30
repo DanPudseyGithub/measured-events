@@ -18,3 +18,4 @@ require_once MEASURED_EVENTS_DIR . '/inc/navigation.php';
 require_once MEASURED_EVENTS_DIR . '/inc/site-theme.php';
 require_once MEASURED_EVENTS_DIR . '/inc/blocks.php';
 require_once MEASURED_EVENTS_DIR . '/inc/patterns.php';
+require_once MEASURED_EVENTS_DIR . '/inc/contact-form.php';

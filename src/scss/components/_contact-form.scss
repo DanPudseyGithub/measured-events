@@ -1,0 +1,302 @@
+// ---------------------------------------------------------------------------
+// Contact form (Contact Form 7)
+// Figma: Measured - Furniture - Site Footer (537:10875), "Enquiry form".
+// Fields follow the Material "outlined" pattern: the label sits inside the
+// field until it's focused or filled, then moves up onto the field's top edge.
+// Needs the form markup from the README (Contact form): each field is a
+// <label class="measured-form__field"> holding a .measured-form__label span
+// and the CF7 field tag, with the label text repeated as the placeholder
+// (the placeholder is hidden: it only tells CSS whether the field is empty).
+// Messages animate in and out with src/ts/contact-form.ts.
+// CF7's own stylesheet is switched off (inc/contact-form.php), so the CF7
+// rules the form still needs (hidden fields, spinner, messages) are here.
+// Colours come from the site theme (src/scss/base/_site-themes.scss).
+// ---------------------------------------------------------------------------
+@use "../tokens" as *;
+@use "../mixins" as *;
+
+// Figma "Icon - Send" (491:9066), used as a mask so it takes the text colour.
+$send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M26.2 7.26c1.66-.55 2.49-.83 2.93-.39.43.44.16 1.27-.39 2.92l-5.84 17.52c-.78 2.35-1.18 3.53-1.9 3.53-.72 0-1.11-1.18-1.9-3.53l-2.25-6.75 6.36-6.35a1 1 0 0 0-1.42-1.42l-6.35 6.36-6.75-2.25c-2.35-.78-3.53-1.18-3.53-1.9 0-.72 1.18-1.11 3.53-1.9L26.2 7.26Z'/%3E%3C/svg%3E");
+
+.wpcf7 {
+	--measured-form-background: var(--measured-footer-form-background);
+	--measured-form-field: var(--measured-footer-form-field);
+	--measured-form-label: var(--measured-footer-form-label);
+	--measured-form-text: var(--measured-footer-form-text);
+	--measured-form-error: var(--measured-footer-form-error);
+	--measured-form-cta-border: var(--measured-footer-cta-border);
+	--measured-form-cta-text: var(--measured-footer-cta-text);
+	// 16px on phones stops iOS zooming in on focus; Figma's 15px from tablet.
+	--measured-form-font-size: 16px;
+	// Field padding: the label lines up with the typed text.
+	--measured-form-padding-x: 15px;
+	--measured-form-padding-y: 15px;
+
+	@include from(tablet) {
+		--measured-form-font-size: 15px;
+	}
+
+	.screen-reader-response {
+
+		@include visually-hidden;
+	}
+
+	.hidden-fields-container {
+		display: none;
+	}
+}
+
+.wpcf7-form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin: 0;
+}
+
+// -- Fields -------------------------------------------------------------------
+.measured-form__field {
+	position: relative;
+	display: block;
+
+	.wpcf7-form-control-wrap {
+		display: block;
+	}
+
+	.wpcf7-form-control {
+		box-sizing: border-box;
+		display: block;
+		width: 100%;
+		height: 52px;
+		padding: var(--measured-form-padding-y) var(--measured-form-padding-x);
+		margin: 0;
+		font-family: $font-sans;
+		font-size: var(--measured-form-font-size);
+		font-weight: 400;
+		line-height: 20px;
+		color: var(--measured-form-text);
+		background: var(--measured-form-field);
+		border: 1px solid transparent;
+		border-radius: 0;
+		transition: border-color $duration ease;
+		appearance: none;
+
+		// The label shows the text instead.
+		&::placeholder {
+			color: transparent;
+			opacity: 0;
+		}
+
+		&:hover {
+			border-color: color-mix(in srgb, var(--measured-form-text) 50%, transparent);
+		}
+
+		// Inside the border, so the floated label's notch can cut through it.
+		&:focus {
+			outline: 2px solid var(--measured-form-text);
+			outline-offset: -2px;
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--measured-form-error);
+
+			&:focus {
+				outline-color: var(--measured-form-error);
+			}
+		}
+
+		// Keep the field colours when the browser autofills.
+		&:-webkit-autofill {
+			-webkit-text-fill-color: var(--measured-form-text);
+			box-shadow: inset 0 0 0 100px var(--measured-form-field);
+			caret-color: var(--measured-form-text);
+		}
+	}
+
+	textarea.wpcf7-form-control {
+		height: 142px;
+		min-height: 52px;
+		resize: vertical;
+	}
+}
+
+// The label: inside the field at rest, on the top edge when floated.
+.measured-form__label {
+	position: absolute;
+	top: var(--measured-form-padding-y);
+	left: calc(var(--measured-form-padding-x) - 4px);
+	z-index: 1;
+	max-width: calc(100% - 2 * var(--measured-form-padding-x));
+	padding-inline: 4px;
+	overflow: hidden;
+	font-size: var(--measured-form-font-size);
+	font-weight: 400;
+	line-height: 20px;
+	color: var(--measured-form-label);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+	transform-origin: left top;
+	transition:
+		transform $duration ease,
+		color $duration ease;
+
+	// The notch: matches the form background above the field's top edge and
+	// the field below it, so it only shows where it cuts the border.
+	&::before {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		content: "";
+		background: linear-gradient(var(--measured-form-background) 50%, var(--measured-form-field) 50%);
+		opacity: 0;
+		transition: opacity $duration ease;
+	}
+}
+
+.measured-form__field:has(.wpcf7-form-control:focus, .wpcf7-form-control:not(:placeholder-shown)) .measured-form__label {
+	// Centre the 80% size label (16px tall) on the field's top edge.
+	transform: translateY(calc(-1 * var(--measured-form-padding-y) - 8px)) scale(0.8);
+
+	&::before {
+		opacity: 1;
+	}
+}
+
+.measured-form__field:has(.wpcf7-form-control:focus) .measured-form__label {
+	color: var(--measured-form-text);
+}
+
+.measured-form__field:has([aria-invalid="true"]) .measured-form__label {
+	color: var(--measured-form-error);
+}
+
+// Ghosts: copies left behind while a message animates away
+// (src/ts/contact-form.ts).
+.wpcf7-not-valid-tip,
+.measured-form__tip-ghost {
+	display: block;
+	margin-top: 6px;
+	font-size: $font-size-legal;
+	line-height: $line-height-legal;
+	color: var(--measured-form-error);
+}
+
+// -- Send button --------------------------------------------------------------
+// Matches the video "Play" pill (src/blocks/video/style.scss). The icon is on
+// the wrapper because a submit <input> can't hold one.
+.measured-form__actions {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	align-self: flex-start;
+
+	&::before {
+		position: absolute;
+		top: 50%;
+		left: 8px;
+		width: 36px;
+		height: 36px;
+		content: "";
+		background: var(--measured-form-cta-text);
+		pointer-events: none;
+		transition: background-color $duration ease;
+		mask: $send-icon center / contain no-repeat;
+		translate: 0 -50%;
+	}
+
+	&:has(.measured-form__submit:hover)::before {
+		background: var(--measured-form-background);
+	}
+}
+
+.measured-form__submit {
+	height: 50px;
+	padding: 6px 16px 6px 53px;
+	margin: 0;
+	font-family: $font-sans;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 16px;
+	color: var(--measured-form-cta-text);
+	cursor: pointer;
+	background: transparent;
+	border: 1px solid var(--measured-form-cta-border);
+	border-radius: 99px;
+	transition:
+		background-color $duration ease,
+		color $duration ease;
+	appearance: none;
+
+	&:hover {
+		color: var(--measured-form-background);
+		background: var(--measured-form-cta-text);
+	}
+
+	&:focus-visible {
+
+		@include focus-ring(var(--measured-form-cta-border));
+	}
+
+	&:disabled {
+		cursor: wait;
+	}
+}
+
+// CF7 adds this after the button; it shows while the form is sending.
+.wpcf7-spinner {
+	position: relative;
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	visibility: hidden;
+	border: 2px solid color-mix(in srgb, var(--measured-form-text) 30%, transparent);
+	border-top-color: var(--measured-form-text);
+	border-radius: 50%;
+	animation: measured-form-spin 0.8s linear infinite;
+
+	.submitting & {
+		visibility: visible;
+	}
+
+	@include reduced-motion {
+		animation-duration: 2.4s;
+	}
+}
+
+@keyframes measured-form-spin {
+
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+// -- Form message (sent, or what went wrong) ----------------------------------
+.wpcf7-response-output,
+.measured-form__message-ghost {
+	padding: 12px var(--measured-form-padding-x);
+	margin: 0;
+	font-size: $font-size-small;
+	line-height: 20px;
+	color: var(--measured-form-text);
+	border: 1px solid var(--measured-form-text);
+
+	&:where(.wpcf7-response-output) {
+
+		&:empty,
+		.init &,
+		.submitting &,
+		.resetting & {
+			display: none;
+		}
+	}
+
+	.invalid &,
+	.unaccepted &,
+	.payment-required &,
+	.failed &,
+	.aborted &,
+	.spam & {
+		border-color: var(--measured-form-error);
+	}
+}

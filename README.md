@@ -24,3 +24,32 @@ src/blocks/   custom blocks (block.json, edit.tsx, render.php, *.scss, view.ts)
 
 Run `yarn build` before committing so the theme folder never ships dev output.
 Design tokens live in `theme.json`; `src/scss/_tokens.scss` maps them to SCSS.
+
+## Contact form
+
+The footer form is Contact Form 7 (PHP 8.3+). It sits in the footer's "Contact form" group, added with the Contact Form 7 block in Appearance → Editor → Patterns → Footer.
+
+Write each field in the form editor (Contact → Contact Forms) like this, so it gets the floating label. Repeat the label text as the placeholder: the placeholder is hidden, but CSS uses it to tell whether the field is empty.
+
+```
+<label class="measured-form__field">
+	<span class="measured-form__label">Your name</span>
+	[text* your-name autocomplete:name placeholder "Your name"]
+</label>
+
+<label class="measured-form__field">
+	<span class="measured-form__label">Email address</span>
+	[email* your-email autocomplete:email placeholder "Email address"]
+</label>
+
+<label class="measured-form__field">
+	<span class="measured-form__label">Your message</span>
+	[textarea your-message placeholder "Your message"]
+</label>
+
+<div class="measured-form__actions">
+	[submit class:measured-form__submit "Send message"]
+</div>
+```
+
+Styles: `src/scss/components/_contact-form.scss`. The theme turns off CF7's own stylesheet and its automatic `<p>`/`<br>` tags (`inc/contact-form.php`).
