@@ -1,10 +1,31 @@
 // Divider: front-end and editor styles.
-// Scaffold only. Variant modifier classes on the wrapper, ready for styling:
-//   .measured-divider--default
-//   .measured-divider--weddings
-//   .measured-divider--simple
+//   .measured-divider--simple    Figma: Divider: Simple (880:6397)
+//   .measured-divider--default   placeholder until its design lands
+//   .measured-divider--weddings  placeholder until its design lands
 @use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
 
 .measured-divider {
 	position: relative;
+}
+
+// Figma: Fine divider, 1px Dust, 36px above and below
+// (components/panel/padding-top), across the 1148px content column. Same
+// edges as the Case study (20px, 64px from tablet), so the lines align.
+.measured-divider--simple {
+	padding: 36px $space-s;
+
+	@include from(tablet) {
+		padding-inline: 64px;
+	}
+}
+
+.measured-divider__rule {
+	display: block;
+	width: 100%;
+	max-width: $content-size;
+	height: 1px;
+	margin: 0 auto;
+	background: $color-dust;
+	border: 0;
 }

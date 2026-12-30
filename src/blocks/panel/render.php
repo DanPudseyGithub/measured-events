@@ -5,6 +5,8 @@
  * Figma: Measured - Component - Panel, layouts
  *   Three column (603:17555), Two column (603:17613),
  *   One column (620:18391), Blocks (627:2261).
+ * 4 tiles has no design of its own: its tiles are the Case Study card
+ * (493:16246), scaled up for a two-by-two grid.
  *
  * Class names describe the format, not the content:
  *   __feature    wide image with the heading overlapping its foot
@@ -16,6 +18,7 @@
  *   __list       optional checklist (3, 4 or 6 items)
  *   __statement  optional large closing statement
  *   __intro / __tiles / __closing   the Blocks layout
+ *   __image-tiles / __image-tile    the 4 tiles layout
  *
  * Required fields are enforced in the editor (edit.tsx); anything missing
  * here is simply left out.
@@ -235,6 +238,42 @@ switch ( $measured_variant ) {
 
 		<?php if ( '' !== $measured_closing ) : ?>
 			<p class="measured-panel__closing"><?php echo wp_kses_post( $measured_closing ); ?></p>
+		<?php endif; ?>
+		<?php
+		break;
+
+	// -- 4 tiles --------------------------------------------------------------
+	case 'four-tiles':
+		$measured_image_tiles = array_values(
+			array_filter(
+				array_slice( (array) ( $attributes['imageTiles'] ?? array() ), 0, 4 ),
+				static fn( $tile ): bool => is_array( $tile ) && '' !== trim( wp_strip_all_tags( (string) ( $tile['title'] ?? '' ) ) )
+			)
+		);
+
+		echo $measured_heading_html( $measured_heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure.
+		?>
+		<?php if ( $measured_image_tiles ) : ?>
+			<ul class="measured-panel__image-tiles">
+				<?php foreach ( $measured_image_tiles as $measured_tile ) : ?>
+					<?php
+					$measured_eyebrow = trim( (string) ( $measured_tile['eyebrow'] ?? '' ) );
+					$measured_text    = trim( (string) ( $measured_tile['text'] ?? '' ) );
+					?>
+					<li class="measured-panel__image-tile">
+						<?php echo $measured_media( (int) ( $measured_tile['mediaId'] ?? 0 ), '(min-width: 1276px) 562px, (min-width: 782px) 50vw, 100vw', 'measured-panel__media--tile' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup. ?>
+						<div class="measured-panel__image-tile-text">
+							<?php if ( '' !== $measured_eyebrow ) : ?>
+								<p class="measured-panel__image-tile-eyebrow"><?php echo wp_kses_post( $measured_eyebrow ); ?></p>
+							<?php endif; ?>
+							<h3 class="measured-panel__image-tile-title"><?php echo wp_kses_post( (string) $measured_tile['title'] ); ?></h3>
+							<?php if ( '' !== $measured_text ) : ?>
+								<p class="measured-panel__image-tile-copy"><?php echo wp_kses_post( $measured_text ); ?></p>
+							<?php endif; ?>
+						</div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		<?php endif; ?>
 		<?php
 		break;

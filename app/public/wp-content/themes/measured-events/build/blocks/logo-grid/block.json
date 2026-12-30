@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "measured/logo-grid",
   "version": "0.1.0",
-  "title": "Partner logos",
+  "title": "Logo grid",
   "category": "measured",
   "icon": "grid-view",
-  "description": "A labelled grid of logos between two fine rules. At least 6 logos, in an even number, shown on one or two rows.",
+  "description": "A labelled grid of logos between two fine rules. At least 6 logos, in an even number, shown on one or two rows. For the site-wide partner logos, add the Partner logos synced pattern instead, so every page stays in step.",
   "keywords": [
     "measured",
     "logos",

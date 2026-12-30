@@ -1,0 +1,148 @@
+// ---------------------------------------------------------------------------
+// Heading: Mask reveal
+// Figma: Measured - Component - Header (858:24756), 1920 × 372, the Weddings
+// theme. Default swaps the serif for the Panel heading (Outfit bold).
+// Behaviour: view.ts (.is-waiting / .is-revealed).
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-heading-reveal {
+	position: relative;
+	display: grid;
+	align-items: center;
+	overflow: hidden;
+	color: $color-terracotta;
+	background: $color-terracotta;
+
+	@include from(tablet) {
+		min-height: 372px;
+	}
+
+	:where(h2, p, ul, ol) {
+		margin: 0;
+	}
+
+	// -- Image, clipped by the reveal --------------------------------------
+	&__mask {
+		position: absolute;
+		inset: 0;
+
+		// Figma: black 60% on the left (behind the text), clear on the right.
+		&::after {
+			position: absolute;
+			inset: 0;
+			content: "";
+			background:
+				linear-gradient(
+					to left,
+					rgb(0 0 0 / 0%) 0%,
+					rgb(0 0 0 / 60%) 71.635%,
+					rgb(0 0 0 / 60%) 100%
+				);
+		}
+	}
+
+	&__image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		// Figma: the image at 86% over the terracotta.
+		opacity: 0.86;
+	}
+
+	// The mask grows from a point at the centre to the full block over 1s
+	// (linear), as the Video: Mask reveal.
+	&.is-waiting .measured-heading-reveal__mask {
+		clip-path: inset(50%);
+	}
+
+	&.is-revealed .measured-heading-reveal__mask {
+		clip-path: inset(0);
+		transition: clip-path 1s linear;
+	}
+
+	// -- Text ---------------------------------------------------------------
+	&__inner {
+		position: relative;
+		width: 100%;
+		max-width: calc(#{$content-size} + 128px);
+		// Figma: components/panel/padding-top (36) and padding-horizontal (64).
+		padding: 36px $space-s 64px;
+		margin-inline: auto;
+
+		@include from(tablet) {
+			padding-inline: 64px;
+		}
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		max-width: 759px;
+	}
+
+	&__heading {
+		color: inherit;
+	}
+
+	&__body {
+		max-width: 661px;
+		// Figma: Branding / Body copy, 19 / 27 light.
+		font-size: $font-size-body;
+		font-weight: 300;
+		line-height: $line-height-body;
+
+		> * + * {
+			margin-top: 16px;
+		}
+
+		ul {
+			padding-inline-start: 28.5px;
+			list-style: disc;
+		}
+
+		li + li {
+			margin-top: 6px;
+		}
+	}
+
+	// No image: the terracotta text would vanish on the terracotta block.
+	&.no-image {
+		color: $color-white;
+	}
+
+	@include reduced-motion {
+
+		&.is-waiting .measured-heading-reveal__mask {
+			clip-path: none;
+		}
+
+		&.is-revealed .measured-heading-reveal__mask {
+			transition: none;
+		}
+	}
+}
+
+// -- Themes ----------------------------------------------------------------------
+// Default: the Panel heading (.measured-panel__heading).
+.measured-heading-reveal--default .measured-heading-reveal__heading {
+	font-family: $font-sans;
+	font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
+	font-weight: 700;
+	line-height: $line-height-display;
+	letter-spacing: $letter-spacing-display;
+}
+
+// Weddings: Figma's Platypi ExtraBold, 74px, -3px.
+.measured-heading-reveal--weddings .measured-heading-reveal__heading {
+	font-family: $font-serif;
+	font-size: clamp(44px, 3.86vw, 74px);
+	font-weight: 800;
+	line-height: normal;
+	letter-spacing: -0.0405em;
+}

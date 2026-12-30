@@ -7,8 +7,19 @@
 	box-sizing: border-box;
 }
 
+// Page background: Dark by default. A page can switch it to Light or
+// Weddings in the editor ("Site theme" panel > Page background,
+// inc/site-theme.php).
 html {
 	background-color: $color-black;
+
+	&.html-background-light {
+		background-color: $color-white;
+	}
+
+	&.html-background-weddings {
+		background-color: $color-terracotta;
+	}
 }
 
 body {

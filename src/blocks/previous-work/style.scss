@@ -1,0 +1,59 @@
+// ---------------------------------------------------------------------------
+// Previous work overview
+// Figma: Measured - Component - Panel (635:7856), 1440 wide at desktop:
+// 64px side padding, 122px below, 40px under the heading, 22px between rows.
+// The items and testimonial rows are styled in their own blocks.
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-previous-work {
+	--measured-previous-work-gutter: #{$space-s};
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	// The testimonial contour may reach past the edge on small screens.
+	overflow-x: clip;
+	color: $color-white;
+	background-color: $color-black;
+
+	@include from(tablet) {
+		--measured-previous-work-gutter: 64px;
+	}
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		width: min(#{$wide-size}, 100%);
+		padding: 0 var(--measured-previous-work-gutter) $space-xl;
+
+		@include from(desktop) {
+			padding-bottom: 122px;
+		}
+	}
+
+	// Component/Hero/Heading 1: 88 / 96, -5px (58px at 390).
+	&__heading {
+		padding-bottom: 4px;
+		margin: 0;
+		font-family: $font-sans;
+		font-size: clamp(58px, 3.625rem + ((1vw - 3.9px) * 2.857), 88px);
+		font-weight: 700;
+		line-height: 1.091;
+		color: $color-white;
+		letter-spacing: -0.057em;
+	}
+
+	&__items {
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+
+		// WordPress adds block gap / margins to children; the gap above wins.
+		> * {
+			margin: 0;
+		}
+	}
+}

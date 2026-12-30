@@ -1,9 +1,314 @@
-// Case study: front-end and editor styles.
-// Scaffold only. Variant modifier classes on the wrapper, ready for styling:
-//   .measured-case-study--default
-//   .measured-case-study--weddings
+// Case study (measured/case-study).
+// Figma: Measured - Component - Private Events - Case studies
+//   Brand=Standard (853:24263), Brand=Wedding (875:5192).
 @use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
 
+// Each variant sets colours and fonts; the layout below is shared.
 .measured-case-study {
+	// Default (Brand=Standard): black, white stats band, sans headings.
+	--measured-case-study-background: #{$color-black};
+	--measured-case-study-text: #{$color-white};
+	--measured-case-study-accent: #{$color-white};
+	--measured-case-study-band-background: #{$color-white};
+	--measured-case-study-band-text: #{$color-black};
+	--measured-case-study-heading-font: #{$font-sans};
+	--measured-case-study-heading-weight: 900;
+	--measured-case-study-heading-tracking: -0.0417em;
+	--measured-case-study-stat-font: #{$font-sans};
+	--measured-case-study-stat-weight: 900;
+	--measured-case-study-quote-font: #{$font-sans};
+	--measured-case-study-quote-weight: 300;
+	--measured-case-study-quote-color: #{$color-white};
+	--measured-case-study-citation-color: #{$color-white};
+	--measured-case-study-gutter: #{$space-s};
+
+	display: flex;
+	flex-direction: column;
+	// Figma: 72px between the text, the stats band and the images.
+	gap: 48px;
+	// Figma: components/panel/padding-top 36, bottom 60.
+	padding: 36px 0 60px;
+	color: var(--measured-case-study-text);
+	background: var(--measured-case-study-background);
+
+	@include from(tablet) {
+		--measured-case-study-gutter: 64px;
+
+		gap: 72px;
+	}
+
+	// Weddings (Brand=Wedding): white, terracotta stats band, serif headings.
+	&--weddings {
+		--measured-case-study-background: #{$color-white};
+		--measured-case-study-text: #{$color-black};
+		--measured-case-study-accent: #{$color-terracotta};
+		--measured-case-study-band-background: #{$color-terracotta};
+		--measured-case-study-band-text: #{$color-camel};
+		--measured-case-study-heading-font: #{$font-serif};
+		--measured-case-study-heading-weight: 800;
+		--measured-case-study-heading-tracking: 0;
+		// Figma uses Platypi Bold; only ExtraBold (800) is loaded.
+		--measured-case-study-stat-font: #{$font-serif};
+		--measured-case-study-stat-weight: 800;
+		--measured-case-study-quote-font: #{$font-serif};
+		--measured-case-study-quote-weight: 800;
+		--measured-case-study-quote-color: #{$color-black};
+		--measured-case-study-citation-color: #{$color-terracotta};
+	}
+
+	:where(h2, h3, p, ul, figure, blockquote) {
+		margin: 0;
+	}
+}
+
+// Figma: 1148px content column (theme content size).
+.measured-case-study__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	width: 100%;
+	max-width: calc(#{$content-size} + 2 * var(--measured-case-study-gutter));
+	padding-inline: var(--measured-case-study-gutter);
+	margin-inline: auto;
+
+	@include from(tablet) {
+		gap: 72px;
+	}
+}
+
+// -- Header --------------------------------------------------------------------
+.measured-case-study__header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 56px;
+	align-items: flex-end;
+	justify-content: space-between;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: normal;
+	text-transform: uppercase;
+}
+
+.measured-case-study__label {
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	letter-spacing: 0.2em;
+}
+
+.measured-case-study__meta {
+	letter-spacing: 0.15em;
+
+	@include from(tablet) {
+		text-align: right;
+	}
+}
+
+// -- Two text columns ----------------------------------------------------------
+.measured-case-study__narrative {
+	display: grid;
+	gap: 48px;
+
+	@include from(tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include from(desktop) {
+		// Figma: 104px between the columns.
+		gap: 104px;
+	}
+}
+
+.measured-case-study__column {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin: 0;
+}
+
+.measured-case-study__eyebrow {
+	font-size: 12px;
+	font-weight: 700;
+	line-height: normal;
+	color: var(--measured-case-study-accent);
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+}
+
+.measured-case-study__heading {
+	font-family: var(--measured-case-study-heading-font);
+	font-size: clamp(28px, 2.5vw, 36px);
+	font-weight: var(--measured-case-study-heading-weight);
+	line-height: 1.2;
+	color: var(--measured-case-study-accent);
+	letter-spacing: var(--measured-case-study-heading-tracking);
+}
+
+// Figma: Branding / Body copy, 19 / 27 light, 16px between paragraphs.
+.measured-case-study__body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	font-size: $font-size-body;
+	font-weight: 300;
+	line-height: $line-height-body;
+
+	> * {
+		margin: 0;
+	}
+
+	ul,
+	ol {
+		padding-left: 1.25em;
+	}
+}
+
+// -- Statistics band -----------------------------------------------------------
+// Figma: 1440px band (wide size), 36px top and bottom, 1148px row.
+.measured-case-study__band {
+	width: 100%;
+	max-width: $wide-size;
+	padding: 36px var(--measured-case-study-gutter);
+	margin-inline: auto;
+	color: var(--measured-case-study-band-text);
+	background: var(--measured-case-study-band-background);
+}
+
+.measured-case-study__stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px 24px;
+	max-width: $content-size;
+	padding: 0;
+	margin-inline: auto;
+	list-style: none;
+
+	@include from(desktop) {
+		grid-template-columns: repeat(var(--measured-case-study-stats, 4), minmax(0, 1fr));
+		gap: 40px;
+	}
+}
+
+.measured-case-study__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	margin: 0;
+}
+
+// Figma: Component / Statistic / Heading 1, 64 / 0.9.
+.measured-case-study__stat-value {
+	font-family: var(--measured-case-study-stat-font);
+	font-size: clamp(40px, 4.44vw, 64px);
+	font-weight: var(--measured-case-study-stat-weight);
+	line-height: 0.9;
+	overflow-wrap: anywhere;
+}
+
+.measured-case-study__stat-label {
+	font-size: $font-size-body;
+	font-weight: 300;
+	line-height: 27px;
+}
+
+.measured-case-study__stat-detail {
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+// -- Images --------------------------------------------------------------------
+// Figma: rows of 820 + 308 × 500 and 420 + 708 × 350, 20px apart.
+.measured-case-study__gallery {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.measured-case-study__gallery-row {
+	display: grid;
+	gap: 20px;
+
+	@include from(tablet) {
+
+		&--top {
+			grid-template-columns: 820fr 308fr;
+			aspect-ratio: 1148 / 500;
+		}
+
+		&--bottom {
+			grid-template-columns: 420fr 708fr;
+			aspect-ratio: 1148 / 350;
+		}
+	}
+}
+
+.measured-case-study__media {
 	position: relative;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	// Stacked on mobile.
+	aspect-ratio: 4 / 3;
+	margin: 0;
+
+	@include from(tablet) {
+		aspect-ratio: auto;
+	}
+}
+
+// Absolutely placed, so the photo's own size never stretches its slot.
+.measured-case-study__image {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+// -- Quote ---------------------------------------------------------------------
+.measured-case-study__quote {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.measured-case-study__quote-text {
+	padding: 0;
+	font-family: var(--measured-case-study-quote-font);
+	font-size: clamp(28px, 3.33vw, 48px);
+	font-weight: var(--measured-case-study-quote-weight);
+	line-height: 1.08;
+	color: var(--measured-case-study-quote-color);
+	letter-spacing: -0.01em;
+	border: 0;
+
+	p {
+		margin: 0;
+		font: inherit;
+	}
+}
+
+.measured-case-study__citation {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--measured-case-study-citation-color);
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+
+	// Weddings: a 48px terracotta rule before the credit.
+	.measured-case-study--weddings &::before {
+		flex: none;
+		width: 48px;
+		height: 1px;
+		content: "";
+		background: currentcolor;
+	}
 }

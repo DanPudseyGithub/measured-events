@@ -32,6 +32,13 @@
 		display: none;
 	}
 
+	// 4 tiles: without an image, keep the white text off the placeholder.
+	.measured-panel__image-tile:has(.components-placeholder)
+	.measured-panel__image-tile-text {
+		padding-top: 16px;
+		margin-top: 0;
+	}
+
 	[data-rich-text-placeholder]::after {
 		color: currentcolor;
 		opacity: 0.5;
@@ -50,4 +57,11 @@
 		padding: 0 4px;
 		font-weight: 600;
 	}
+}
+
+// Sidebar help text (4 tiles images).
+.measured-panel-help {
+	margin: 0;
+	font-size: 12px;
+	color: #757575;
 }

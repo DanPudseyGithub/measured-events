@@ -41,13 +41,22 @@ import {
 	type Option,
 } from '../shared';
 
-type Variant = 'three-column' | 'two-column' | 'one-column' | 'blocks';
+type Variant =
+	'three-column' | 'two-column' | 'one-column' | 'blocks' | 'four-tiles';
 type TileColor = 'plum' | 'wine' | 'blood';
 
 interface Tile {
 	label: string;
 	icon: TileIconName;
 	color: TileColor;
+}
+
+interface ImageTile {
+	eyebrow: string;
+	title: string;
+	text: string;
+	mediaId: number;
+	mediaUrl: string;
 }
 
 interface Attributes extends Record< string, unknown > {
@@ -70,6 +79,7 @@ interface Attributes extends Record< string, unknown > {
 	introText: string;
 	tiles: Tile[];
 	closingText: string;
+	imageTiles: ImageTile[];
 }
 
 interface InnerBlock {
@@ -84,6 +94,25 @@ const BODY_BLOCKS = [ 'core/paragraph', 'core/list' ];
 const COLUMN_COUNT = 3;
 const LIST_SIZES = [ 3, 4, 6 ];
 const MAX_TILES = 18;
+const IMAGE_TILE_COUNT = 4;
+const EMPTY_IMAGE_TILE: ImageTile = {
+	eyebrow: '',
+	title: '',
+	text: '',
+	mediaId: 0,
+	mediaUrl: '',
+};
+
+/**
+ * Always exactly four tiles, whatever was saved.
+ *
+ * @param saved The saved tiles.
+ */
+const fourTiles = ( saved: ImageTile[] = [] ): ImageTile[] =>
+	Array.from( { length: IMAGE_TILE_COUNT }, ( _, index ) => ( {
+		...EMPTY_IMAGE_TILE,
+		...saved[ index ],
+	} ) );
 
 const COLUMN_TEMPLATE: [ string ][] = Array.from(
 	{ length: COLUMN_COUNT },
@@ -145,7 +174,10 @@ function missingFields(
 		}
 	};
 
-	need( attributes.heading, __( 'Heading', 'measured-events' ) );
+	// The 4 tiles heading is optional; every other layout needs one.
+	if ( attributes.variant !== 'four-tiles' ) {
+		need( attributes.heading, __( 'Heading', 'measured-events' ) );
+	}
 
 	switch ( attributes.variant ) {
 		case 'three-column':
@@ -246,6 +278,27 @@ function missingFields(
 				__( 'Closing text', 'measured-events' )
 			);
 			break;
+
+		case 'four-tiles':
+			fourTiles( attributes.imageTiles ).forEach( ( tile, index ) => {
+				const n = index + 1;
+				need(
+					tile.mediaUrl,
+					/* translators: %d: tile number. */
+					sprintf( __( 'Tile %d image', 'measured-events' ), n )
+				);
+				need(
+					tile.title,
+					/* translators: %d: tile number. */
+					sprintf( __( 'Tile %d heading', 'measured-events' ), n )
+				);
+				need(
+					tile.text,
+					/* translators: %d: tile number. */
+					sprintf( __( 'Tile %d text', 'measured-events' ), n )
+				);
+			} );
+			break;
 	}
 
 	return missing;
@@ -268,6 +321,7 @@ export default function Edit( {
 		showStatement,
 		tiles,
 	} = attributes;
+	const imageTiles = fourTiles( attributes.imageTiles );
 
 	const innerBlocks = useSelect(
 		( select ) =>
@@ -389,6 +443,34 @@ export default function Edit( {
 
 	const removeTile = ( index: number ) =>
 		setAttributes( { tiles: tiles.filter( ( _, i ) => i !== index ) } );
+
+	const updateImageTile = ( index: number, changes: Partial< ImageTile > ) =>
+		setAttributes( {
+			imageTiles: imageTiles.map( ( tile, i ) =>
+				i === index ? { ...tile, ...changes } : tile
+			),
+		} );
+
+	const tileText = (
+		index: number,
+		key: 'eyebrow' | 'title' | 'text',
+		tagName: string,
+		placeholder: string,
+		formats: string[] = []
+	) => (
+		<RichText
+			tagName={ tagName as 'p' }
+			className={ `measured-panel__image-tile-${
+				key === 'text' ? 'copy' : key
+			}` }
+			value={ imageTiles[ index ][ key ] }
+			allowedFormats={ formats }
+			placeholder={ placeholder }
+			onChange={ ( value: string ) =>
+				updateImageTile( index, { [ key ]: value } )
+			}
+		/>
+	);
 
 	// -- Layouts -------------------------------------------------------------
 	const layouts: Record< Variant, JSX.Element > = {
@@ -602,10 +684,68 @@ export default function Edit( {
 				) }
 			</>
 		),
+
+		'four-tiles': (
+			<>
+				{ text(
+					'h2',
+					'measured-panel__heading',
+					'heading',
+					__( 'Heading (optional)', 'measured-events' )
+				) }
+				<ul className="measured-panel__image-tiles">
+					{ imageTiles.map( ( tile, index ) => (
+						<li
+							key={ index }
+							className="measured-panel__image-tile"
+						>
+							{ media(
+								tile.mediaUrl,
+								( value ) =>
+									updateImageTile( index, {
+										mediaId: value.id,
+										mediaUrl: value.url,
+									} ),
+								'measured-panel__media--tile',
+								sprintf(
+									/* translators: %d: tile number. */
+									__( 'Tile %d image', 'measured-events' ),
+									index + 1
+								)
+							) }
+							<div className="measured-panel__image-tile-text">
+								{ tileText(
+									index,
+									'eyebrow',
+									'p',
+									__(
+										'Eyebrow (optional)',
+										'measured-events'
+									)
+								) }
+								{ tileText(
+									index,
+									'title',
+									'h3',
+									__( 'Tile heading', 'measured-events' )
+								) }
+								{ tileText(
+									index,
+									'text',
+									'p',
+									__( 'Tile text', 'measured-events' ),
+									INLINE_FORMATS
+								) }
+							</div>
+						</li>
+					) ) }
+				</ul>
+			</>
+		),
 	};
 
 	// -- Sidebar -------------------------------------------------------------
-	const hasImages = variant !== 'blocks';
+	const hasImages = variant !== 'blocks' && variant !== 'four-tiles';
 
 	return (
 		<>
@@ -739,6 +879,62 @@ export default function Edit( {
 							>
 								{ __( 'Add tile', 'measured-events' ) }
 							</Button>
+						</VStack>
+					</PanelBody>
+				) }
+
+				{ variant === 'four-tiles' && (
+					<PanelBody title={ __( 'Images', 'measured-events' ) }>
+						<VStack spacing={ 4 }>
+							<p className="measured-panel-help">
+								{ __(
+									'Landscape images work best: they are cropped to 3:2.',
+									'measured-events'
+								) }
+							</p>
+							{ imageTiles.map( ( tile, index ) => (
+								<fieldset
+									key={ index }
+									className="measured-panel-tile-settings"
+								>
+									<legend>
+										{ sprintf(
+											/* translators: %s: tile number, e.g. 02. */
+											__( 'Tile %s', 'measured-events' ),
+											number( index )
+										) }
+									</legend>
+									<MediaButtons
+										id={ tile.mediaId }
+										url={ tile.mediaUrl }
+										types={ IMAGE_TYPES }
+										chooseLabel={ __(
+											'Choose image',
+											'measured-events'
+										) }
+										replaceLabel={ __(
+											'Replace image',
+											'measured-events'
+										) }
+										removeLabel={ __(
+											'Remove image',
+											'measured-events'
+										) }
+										onSelect={ ( value: Media ) =>
+											updateImageTile( index, {
+												mediaId: value.id,
+												mediaUrl: value.url,
+											} )
+										}
+										onRemove={ () =>
+											updateImageTile( index, {
+												mediaId: 0,
+												mediaUrl: '',
+											} )
+										}
+									/>
+								</fieldset>
+							) ) }
 						</VStack>
 					</PanelBody>
 				) }

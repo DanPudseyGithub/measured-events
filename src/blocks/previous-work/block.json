@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/previous-work",
+	"version": "1.0.0",
+	"title": "Previous work overview",
+	"category": "measured",
+	"icon": "portfolio",
+	"description": "A heading, then a mix of previous work items and testimonial rows. Add it to pages as the Previous work overview synced pattern to edit it everywhere at once.",
+	"keywords": [ "measured", "case studies", "portfolio", "testimonials", "work" ],
+	"textdomain": "measured-events",
+	"allowedBlocks": [
+		"measured/previous-work-item",
+		"measured/previous-work-testimonials"
+	],
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Our previous work."
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

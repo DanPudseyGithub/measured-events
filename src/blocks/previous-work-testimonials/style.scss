@@ -1,0 +1,130 @@
+// ---------------------------------------------------------------------------
+// Testimonials (a row in the Previous work overview)
+// Figma: Measured - Component - Testimonial card (541:1649), as placed in
+// 635:7856: two 460px cards 64px in from each side, the first left-aligned
+// with the festival contour behind it, the second right-aligned.
+// Below desktop the cards stack and both read left-aligned.
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-previous-work-testimonials {
+	display: flex;
+	flex-direction: column;
+	gap: $space-s;
+
+	@include from(desktop) {
+		flex-direction: row;
+		gap: 24px;
+		justify-content: space-between;
+		padding: 0 64px;
+	}
+
+	&__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		align-items: stretch;
+		padding: 32px 0;
+		margin: 0;
+
+		@include from(desktop) {
+			flex: 0 1 460px;
+			min-width: 0;
+
+			&--start {
+				padding-right: 32px;
+			}
+
+			&--end {
+				padding-left: 32px;
+				text-align: right;
+			}
+		}
+	}
+
+	// Festival contour, 435 × 333 at 48%, behind the first card's text.
+	&__graphic {
+		position: absolute;
+		top: -13px;
+		left: min(177px, 100% - 300px);
+		width: min(435px, 100%);
+		color: $color-fawn;
+		pointer-events: none;
+		opacity: 0.48;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	&__quote,
+	&__author {
+		position: relative;
+		z-index: 1;
+	}
+
+	// Branding/Blockquote/Testimonial: 24 / 32, -0.3px.
+	&__quote {
+		padding: 0;
+		margin: 0;
+		border: 0;
+
+		p {
+			margin: 0;
+			font-family: $font-sans;
+			font-size: clamp(20px, 1.25rem + ((1vw - 3.9px) * 0.381), 24px);
+			font-style: normal;
+			font-weight: 400;
+			line-height: 1.333;
+			color: $color-white;
+			letter-spacing: -0.0125em;
+		}
+	}
+
+	&__author {
+		display: flex;
+		gap: 6px;
+		align-items: center;
+
+		.measured-previous-work-testimonials__card--end & {
+			@include from(desktop) {
+				justify-content: flex-end;
+			}
+		}
+	}
+
+	&__icon {
+		display: block;
+		flex: none;
+		width: 42px;
+		height: 42px;
+		color: $color-fawn;
+	}
+
+	&__attribution {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		min-width: 0;
+		color: $color-fawn;
+		text-align: left;
+	}
+
+	// Branding/Blockquote/Author: 16 / 22, medium.
+	&__name {
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 22px;
+	}
+
+	// Branding/Blockquote/Company: 13 / 18.
+	&__company {
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 18px;
+	}
+}

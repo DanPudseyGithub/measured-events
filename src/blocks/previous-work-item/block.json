@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/previous-work-item",
+	"version": "1.0.0",
+	"title": "Previous work item",
+	"category": "measured",
+	"icon": "id-alt",
+	"description": "One piece of previous work: heading, optional tagline, copy, up to 6 tags and an image. Text left with the image right, or the other way round.",
+	"parent": [ "measured/previous-work" ],
+	"textdomain": "measured-events",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [ "text-left", "text-right" ],
+			"default": "text-left"
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"tagline": {
+			"type": "string",
+			"default": ""
+		},
+		"copy": {
+			"type": "string",
+			"default": ""
+		},
+		"tags": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"focalPoint": {
+			"type": "object",
+			"default": { "x": 0.5, "y": 0.5 }
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

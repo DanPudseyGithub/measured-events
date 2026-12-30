@@ -1,0 +1,180 @@
+// ---------------------------------------------------------------------------
+// Previous work item
+// Figma: Measured - Component - Service Block (537:13167), 1312 × 447 inside
+// the overview: 64px side padding, a 704px text column and a 2:1 image
+// (894 × 447) on the other side, faded into the black with gradients.
+// From desktop the text and image sit side by side; below that the copy
+// comes first, then the image.
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-previous-work-item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: $space-s;
+	overflow: hidden;
+	color: $color-white;
+	background-color: $color-black;
+
+	@include from(desktop) {
+		flex-direction: row;
+		gap: 0;
+		min-height: 447px;
+		padding: 0 64px;
+	}
+
+	&--text-right {
+
+		@include from(desktop) {
+			justify-content: flex-end;
+		}
+	}
+
+	// -- Image -----------------------------------------------------------------
+	&__media {
+		position: relative;
+		order: 2;
+		aspect-ratio: 2;
+		margin: 0;
+
+		// Mobile: fade the top and bottom edges into the black.
+		&::after {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			content: "";
+			background-image:
+				linear-gradient(
+					180deg,
+					rgb(0 0 0) 0%,
+					rgb(0 0 0 / 70%) 5%,
+					rgb(0 0 0 / 0%) 15%,
+					rgb(0 0 0 / 0%) 85%,
+					rgb(0 0 0 / 80%) 95%,
+					rgb(0 0 0) 100%
+				);
+		}
+
+		@include from(desktop) {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			// 894 of 1312.
+			width: 68.14%;
+			aspect-ratio: auto;
+
+			.measured-previous-work-item--text-left & {
+				right: 0;
+
+				&::after {
+					background-image:
+						linear-gradient(270deg, rgb(0 0 0) 0%, rgb(0 0 0 / 80%) 5%, rgb(0 0 0 / 0%) 10%, rgb(0 0 0 / 0%) 50%),
+						linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 0%) 85%, rgb(0 0 0 / 80%) 95%, rgb(0 0 0) 100%),
+						linear-gradient(180deg, rgb(0 0 0) 0%, rgb(0 0 0 / 70%) 5%, rgb(0 0 0 / 0%) 15%, rgb(0 0 0 / 0%) 100%),
+						linear-gradient(90deg, rgb(0 0 0) 0%, rgb(0 0 0 / 91%) 22%, rgb(0 0 0 / 18%) 45%, rgb(0 0 0 / 0%) 63%, rgb(0 0 0 / 0%) 100%);
+				}
+			}
+
+			.measured-previous-work-item--text-right & {
+				left: 0;
+
+				&::after {
+					background-image:
+						linear-gradient(90deg, rgb(0 0 0) 0%, rgb(0 0 0 / 80%) 6.25%, rgb(0 0 0 / 0%) 20.91%, rgb(0 0 0 / 0%) 50%),
+						linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 0%) 85%, rgb(0 0 0 / 80%) 95%, rgb(0 0 0) 100%),
+						linear-gradient(180deg, rgb(0 0 0) 0%, rgb(0 0 0 / 70%) 5%, rgb(0 0 0 / 0%) 15%, rgb(0 0 0 / 0%) 100%),
+						linear-gradient(90deg, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 0%) 37%, rgb(0 0 0 / 18%) 55%, rgb(0 0 0 / 91%) 78%, rgb(0 0 0) 100%);
+				}
+			}
+		}
+	}
+
+	// Positioned, so a tall photo never stretches its 2:1 slot.
+	&__image {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	// -- Text ------------------------------------------------------------------
+	&__details {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		justify-content: center;
+		min-width: 0;
+
+		@include from(desktop) {
+			// 704 of the 1184 between the side padding.
+			flex: 0 1 704px;
+			max-width: 60%;
+			padding: 33px 43px 43px 0;
+
+			.measured-previous-work-item--text-right & {
+				padding: 33px 0 43px 43px;
+			}
+		}
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	// Component/Service Block/Heading: 74, -3px (44px at 390).
+	&__heading {
+		font-family: $font-sans;
+		font-size: clamp(44px, 2.75rem + ((1vw - 3.9px) * 2.857), 74px);
+		font-weight: 700;
+		line-height: 1.26;
+		color: $color-white;
+		letter-spacing: -0.04em;
+	}
+
+	// Branding/Body copy: 19 / 27, light.
+	&__tagline,
+	&__copy {
+		font-size: 19px;
+		font-weight: 300;
+		line-height: 27px;
+	}
+
+	&__tagline {
+		color: $color-fawn;
+	}
+
+	&__copy {
+		color: $color-white;
+	}
+
+	&__tagline a,
+	&__copy a {
+		color: inherit;
+	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 7px;
+		padding: 8px 0 0;
+		list-style: none;
+	}
+
+	&__tag {
+		padding: 6px 10px;
+		margin: 0;
+		font-size: 13px;
+		line-height: 15px;
+		color: $color-white;
+		white-space: nowrap;
+		border: 1px solid $color-fawn;
+		border-radius: 99px;
+	}
+}

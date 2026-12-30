@@ -10,8 +10,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Core blocks allowed inside the Rich text block (and only there: see
- * src/ts/editor.ts, which sets their `ancestor` to measured/rich-text).
+ * Core blocks allowed inside Rich text, the body text areas and tabs (and
+ * only there: src/ts/editor.ts sets their `ancestor`). core/video is for
+ * tabs; Rich text's own allowedBlocks leaves it out.
  *
  * @return string[]
  */
@@ -27,6 +28,7 @@ function measured_events_rich_text_blocks(): array {
 		'core/button',
 		'core/separator',
 		'core/table',
+		'core/video',
 	);
 }
 
@@ -67,8 +69,10 @@ function measured_events_block_category( array $categories ): array {
 add_filter( 'block_categories_all', 'measured_events_block_category' );
 
 /**
- * Restrict the post editor to Measured blocks plus the core text blocks that
- * Rich text needs. Templates and template parts (Site Editor) are not limited.
+ * Restrict the post editor to Measured blocks, the core text blocks that
+ * Rich text needs, and synced patterns (core/block), so a section edited once
+ * in Patterns (such as Partner logos) can be added to any page. Templates and
+ * template parts (Site Editor) are not limited.
  *
  * @param bool|string[]           $allowed Allowed block types.
  * @param WP_Block_Editor_Context $context Editor context.
@@ -84,6 +88,6 @@ function measured_events_allowed_block_types( $allowed, WP_Block_Editor_Context 
 		static fn( string $name ): bool => str_starts_with( $name, 'measured/' )
 	);
 
-	return array_values( array_merge( $measured, measured_events_rich_text_blocks() ) );
+	return array_values( array_merge( $measured, measured_events_rich_text_blocks(), array( 'core/block' ) ) );
 }
 add_filter( 'allowed_block_types_all', 'measured_events_allowed_block_types', 10, 2 );

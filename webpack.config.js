@@ -42,6 +42,9 @@ const globalConfig = {
 		main: [ './src/ts/main.ts', './src/scss/main.scss' ],
 		// Block editor (post editor): inserter restrictions + editor-only styles.
 		editor: [ './src/ts/editor.ts', './src/scss/editor.scss' ],
+		// Page settings (Site theme panel, page name and slug notes): post
+		// editor and Site Editor.
+		'page-settings': './src/ts/page-settings.ts',
 	},
 	output: {
 		...defaultConfig.output,

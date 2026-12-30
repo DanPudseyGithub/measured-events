@@ -6,7 +6,7 @@
   "title": "Hero",
   "category": "measured",
   "icon": "cover-image",
-  "description": "Page hero: title, introduction, optional background image, brand graphic and up to four pillars.",
+  "description": "Page hero: title, introduction, optional background image and brand graphic. The default hero can have up to four pillars; the Weddings hero has a scrolling ribbon of words.",
   "keywords": [
     "measured",
     "header",
@@ -81,6 +81,27 @@
         "type": "object"
       }
     },
+    "ribbonWords": {
+      "type": "array",
+      "default": [
+        "Private events",
+        "Weddings",
+        "Corporate events",
+        "Activation"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "ribbonSpeed": {
+      "type": "string",
+      "enum": [
+        "slow",
+        "medium",
+        "fast"
+      ],
+      "default": "medium"
+    },
     "align": {
       "type": "string",
       "default": "full"
@@ -113,9 +134,10 @@
     {
       "name": "weddings",
       "title": "Hero: Weddings",
-      "description": "Hero on the brand terracotta background.",
+      "description": "Centred serif title on the brand terracotta background, with a scrolling ribbon of words.",
       "attributes": {
-        "variant": "weddings"
+        "variant": "weddings",
+        "graphic": "weddings"
       },
       "isActive": [
         "variant"

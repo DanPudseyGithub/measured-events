@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/previous-work-testimonials",
+	"version": "1.0.0",
+	"title": "Testimonials",
+	"category": "measured",
+	"icon": "format-quote",
+	"description": "A row of one or two client testimonials: quote, name and company.",
+	"parent": [ "measured/previous-work" ],
+	"textdomain": "measured-events",
+	"attributes": {
+		"graphic": {
+			"type": "string",
+			"enum": [
+				"none",
+				"festivals",
+				"weddings",
+				"brands",
+				"masterclasses",
+				"stadium"
+			],
+			"default": "festivals"
+		},
+		"testimonials": {
+			"type": "array",
+			"default": [
+				{ "quote": "", "name": "", "company": "" },
+				{ "quote": "", "name": "", "company": "" }
+			],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -6,7 +6,7 @@
   "title": "Divider",
   "category": "measured",
   "icon": "minus",
-  "description": "Decorative section divider. Scaffold only.",
+  "description": "Section divider. Simple: a fine rule across the content column. Default and Weddings are placeholders until their designs land.",
   "keywords": [
     "measured"
   ],
@@ -20,12 +20,18 @@
         "simple"
       ],
       "default": "default"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
     }
   },
   "supports": {
     "html": false,
     "anchor": true,
-    "align": false
+    "align": [
+      "full"
+    ]
   },
   "variations": [
     {
@@ -62,7 +68,7 @@
     {
       "name": "simple",
       "title": "Divider: Simple",
-      "description": "Divider, simple variant.",
+      "description": "A 1px Dust rule across the content column, with 36px of space above and below.",
       "attributes": {
         "variant": "simple"
       },

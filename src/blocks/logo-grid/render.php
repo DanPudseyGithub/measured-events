@@ -1,6 +1,7 @@
 <?php
 /**
- * Render: Partner logos (measured/logo-grid).
+ * Render: Logo grid (measured/logo-grid). Used for the site-wide
+ * "Partner logos" synced pattern, and for one-off logo grids.
  *
  * Figma: Measured - Component - Partner logos (620:18491).
  *

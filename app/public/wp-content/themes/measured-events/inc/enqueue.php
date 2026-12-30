@@ -41,7 +41,13 @@ function measured_events_enqueue_front_end(): void {
 add_action( 'wp_enqueue_scripts', 'measured_events_enqueue_front_end' );
 
 /**
- * Block editor (post editor only): restrict where core text blocks can go.
+ * Block editor scripts.
+ *
+ * - page-settings (post editor and Site Editor): the Site theme panel and the
+ *   page name and slug notes. They show only for pages and posts, so in the
+ *   Site Editor they appear when a page is being edited.
+ * - editor (post editor only): restrict where core text blocks can go. The
+ *   Site Editor edits templates and parts, which use core blocks freely.
  *
  * Content styles for the editor canvas are added with add_editor_style() in
  * inc/setup.php, so they are scoped to the iframe.
@@ -49,23 +55,30 @@ add_action( 'wp_enqueue_scripts', 'measured_events_enqueue_front_end' );
 function measured_events_enqueue_block_editor(): void {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-	// The Site Editor edits templates and parts, which use core blocks freely.
-	if ( ! $screen || 'post' !== $screen->base ) {
+	if ( ! $screen || ! in_array( $screen->base, array( 'post', 'site-editor' ), true ) ) {
 		return;
 	}
 
-	if ( ! file_exists( MEASURED_EVENTS_DIR . '/assets/dist/editor.js' ) ) {
-		return;
+	$scripts = array( 'page-settings' );
+
+	if ( 'post' === $screen->base ) {
+		$scripts[] = 'editor';
 	}
 
-	$asset = measured_events_asset( 'editor' );
+	foreach ( $scripts as $name ) {
+		if ( ! file_exists( MEASURED_EVENTS_DIR . '/assets/dist/' . $name . '.js' ) ) {
+			continue;
+		}
 
-	wp_enqueue_script(
-		'measured-events-editor',
-		MEASURED_EVENTS_URI . '/assets/dist/editor.js',
-		$asset['dependencies'],
-		$asset['version'],
-		true
-	);
+		$asset = measured_events_asset( $name );
+
+		wp_enqueue_script(
+			'measured-events-' . $name,
+			MEASURED_EVENTS_URI . '/assets/dist/' . $name . '.js',
+			$asset['dependencies'],
+			$asset['version'],
+			true
+		);
+	}
 }
 add_action( 'enqueue_block_editor_assets', 'measured_events_enqueue_block_editor' );

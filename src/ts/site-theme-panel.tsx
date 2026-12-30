@@ -6,6 +6,13 @@
  * Saved in the `measured_site_theme` post meta (registered in
  * inc/site-theme.php).
  *
+ * The same panel holds the page background: the colour of the <html>
+ * element, Dark by default, Light or Weddings. Saved in the
+ * `measured_html_background` post meta.
+ *
+ * Loaded in the post editor and, for pages, in the Site Editor
+ * (./page-settings.ts).
+ *
  * The editor canvas gets the same site-theme-{name} class as the front-end
  * <body>, so it previews the page colours.
  */
@@ -25,18 +32,31 @@ import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 
 const META_KEY = 'measured_site_theme';
+const BACKGROUND_META_KEY = 'measured_html_background';
 
 const OPTIONS = [
 	{ value: '', label: __( 'Default (Dark)', 'measured-events' ) },
 	{ value: 'dark', label: __( 'Dark', 'measured-events' ) },
 	{ value: 'light', label: __( 'Light', 'measured-events' ) },
-	{ value: 'custom', label: __( 'Custom', 'measured-events' ) },
+	// Stored as "custom" (the Figma mode name), labelled Weddings.
+	{ value: 'custom', label: __( 'Weddings', 'measured-events' ) },
 ];
+
+const BACKGROUND_OPTIONS = [
+	{ value: '', label: __( 'Default (Dark)', 'measured-events' ) },
+	{ value: 'light', label: __( 'Light', 'measured-events' ) },
+	{ value: 'weddings', label: __( 'Weddings', 'measured-events' ) },
+];
+
+const BACKGROUNDS = [ 'light', 'weddings' ];
 
 const THEMES = [ 'dark', 'light', 'custom' ];
 const DEFAULT_THEME = 'dark';
 
-type Meta = Record< string, unknown > & { [ META_KEY ]?: string };
+type Meta = Record< string, unknown > & {
+	[ META_KEY ]?: string;
+	[ BACKGROUND_META_KEY ]?: string;
+};
 
 /**
  * The editor canvas body: inside the iframe, or the wrapper when the editor
@@ -84,30 +104,68 @@ function useCanvasThemeClass( theme: string ): void {
 	}, [ theme ] );
 }
 
+/**
+ * Preview the page background on the editor canvas: the iframe's <html>
+ * gets the same html-background-{name} class as the front end. Only when the
+ * editor is iframed (otherwise <html> is the admin page itself).
+ *
+ * @param background Background slug, or '' for the default.
+ */
+function useCanvasBackgroundClass( background: string ): void {
+	useEffect( () => {
+		const apply = () => {
+			const html = document.querySelector< HTMLIFrameElement >(
+				'iframe[name="editor-canvas"]'
+			)?.contentDocument?.documentElement;
+
+			if ( ! html ) {
+				return;
+			}
+
+			BACKGROUNDS.forEach( ( name ) =>
+				html.classList.toggle(
+					`html-background-${ name }`,
+					background === name
+				)
+			);
+		};
+
+		apply();
+		const timer = window.setInterval( apply, 500 );
+
+		return () => window.clearInterval( timer );
+	}, [ background ] );
+}
+
 function SiteThemePanel(): JSX.Element | null {
-	const { postType, supportsMeta } = useSelect( ( select ) => {
+	const { postType, postId, supportsMeta } = useSelect( ( select ) => {
 		const type = select( editorStore ).getCurrentPostType() as string;
 		const postTypeObject = select( coreStore ).getPostType( type ) as
 			{ supports?: Record< string, unknown > } | undefined;
 
 		return {
 			postType: type,
+			postId: select( editorStore ).getCurrentPostId() as number,
 			supportsMeta: Boolean(
 				postTypeObject?.supports?.[ 'custom-fields' ]
 			),
 		};
 	}, [] );
 
+	// The id is passed explicitly: in the Site Editor, plugins render outside
+	// the page's entity context.
 	const [ rawMeta, setRawMeta ] = useEntityProp(
 		'postType',
 		postType,
-		'meta'
+		'meta',
+		postId
 	);
 	const meta = rawMeta as Meta | undefined;
 	const setMeta = setRawMeta as ( value: Meta ) => void;
 	const saved = meta?.[ META_KEY ] ?? '';
 
 	useCanvasThemeClass( THEMES.includes( saved ) ? saved : DEFAULT_THEME );
+	useCanvasBackgroundClass( meta?.[ BACKGROUND_META_KEY ] ?? '' );
 
 	if (
 		! [ 'page', 'post' ].includes( postType ) ||
@@ -136,6 +194,22 @@ function SiteThemePanel(): JSX.Element | null {
 					setMeta( { ...meta, [ META_KEY ]: value } )
 				}
 			/>
+			<div style={ { marginTop: 16 } }>
+				<SelectControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Page background', 'measured-events' ) }
+					help={ __(
+						'The colour behind the page, seen when the page is shorter than the window or when scrolling past its ends.',
+						'measured-events'
+					) }
+					value={ meta[ BACKGROUND_META_KEY ] ?? '' }
+					options={ BACKGROUND_OPTIONS }
+					onChange={ ( value: string ) =>
+						setMeta( { ...meta, [ BACKGROUND_META_KEY ]: value } )
+					}
+				/>
+			</div>
 		</PluginDocumentSettingPanel>
 	);
 }

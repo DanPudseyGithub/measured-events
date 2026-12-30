@@ -1,0 +1,34 @@
+// Heading: Mask reveal: editor-only styles.
+.wp-block-measured-heading-reveal {
+	cursor: default;
+
+	&.is-incomplete {
+		outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -1px;
+	}
+
+	.measured-required-badge {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		z-index: 3;
+		padding: 4px 8px;
+		margin: 0;
+		font-size: 12px;
+		line-height: 1.4;
+		color: #fff;
+		background: var(--wp-admin-theme-color, #3858e9);
+		border-radius: 2px;
+	}
+
+	[data-rich-text-placeholder]::after {
+		color: currentcolor;
+		opacity: 0.6;
+	}
+}
+
+// Image placeholder below the text until an image is chosen.
+.measured-heading-reveal__placeholder {
+	position: relative;
+	padding: 0 24px 24px;
+}

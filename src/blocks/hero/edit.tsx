@@ -16,6 +16,8 @@ import {
 	FocalPointPicker,
 	PanelBody,
 	SelectControl,
+	TextControl,
+	__experimentalHStack as HStack, // eslint-disable-line @wordpress/no-unsafe-wp-apis
 	__experimentalVStack as VStack, // eslint-disable-line @wordpress/no-unsafe-wp-apis
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
@@ -24,10 +26,15 @@ import { __, sprintf } from '@wordpress/i18n';
  * Internal dependencies
  */
 import { GRAPHICS, type GraphicName } from '../../graphics';
-import type { Option } from '../shared';
+import {
+	RequiredFieldsNotice,
+	useRequiredFields,
+	type Option,
+} from '../shared';
 
 type Variant = 'default' | 'weddings';
 type Graphic = GraphicName | 'none';
+type Speed = 'slow' | 'medium' | 'fast';
 
 interface Pillar {
 	label: string;
@@ -48,6 +55,8 @@ interface Attributes extends Record< string, unknown > {
 	mediaUrl: string;
 	focalPoint: FocalPoint;
 	pillars: Pillar[];
+	ribbonWords: string[];
+	ribbonSpeed: Speed;
 }
 
 interface Media {
@@ -56,6 +65,23 @@ interface Media {
 }
 
 const MAX_PILLARS = 4;
+const MIN_WORDS = 4;
+const MAX_WORDS = 12;
+
+// Pixels per second; the same values as render.php.
+const PACE: Record< Speed, number > = { slow: 40, medium: 80, fast: 140 };
+
+const SPEED_OPTIONS: Option< Speed >[] = [
+	{ label: __( 'Slow', 'measured-events' ), value: 'slow' },
+	{ label: __( 'Medium', 'measured-events' ), value: 'medium' },
+	{ label: __( 'Fast', 'measured-events' ), value: 'fast' },
+];
+
+// Each variant's own default graphic.
+const DEFAULT_GRAPHIC: Record< Variant, Graphic > = {
+	default: 'festivals',
+	weddings: 'weddings',
+};
 const ALLOWED_MEDIA_TYPES = [ 'image' ];
 const INLINE_FORMATS = [ 'core/bold', 'core/italic', 'core/link' ];
 
@@ -106,9 +132,57 @@ const PILLAR_PLACEHOLDERS = [
 const pillarNumber = ( index: number ) =>
 	String( index + 1 ).padStart( 2, '0' );
 
+/**
+ * The ribbon as render.php builds it: the words repeated to fill a wide
+ * screen, twice over, with the loop's duration estimated from their length.
+ *
+ * @param props       Props.
+ * @param props.words The words.
+ * @param props.speed The chosen speed.
+ */
+function Ribbon( { words, speed }: { words: string[]; speed: Speed } ) {
+	const width = words.reduce(
+		( sum, word ) => sum + word.length * 14 + 70,
+		0
+	);
+	const copies = Math.max( 1, Math.ceil( 2600 / Math.max( 1, width ) ) );
+	const set = Array.from( { length: copies }, () => words ).flat();
+	const group = (
+		<div className="measured-hero__ribbon-group">
+			{ set.map( ( word, index ) => (
+				<span key={ index } style={ { display: 'contents' } }>
+					<span className="measured-hero__ribbon-word">{ word }</span>
+					<span className="measured-hero__ribbon-dot" />
+				</span>
+			) ) }
+		</div>
+	);
+
+	return (
+		<div
+			className="measured-hero__ribbon"
+			style={
+				{
+					'--measured-hero-ribbon-duration': `${ (
+						( width * copies ) /
+						PACE[ speed ]
+					).toFixed( 2 ) }s`,
+				} as React.CSSProperties
+			}
+			aria-hidden="true"
+		>
+			<div className="measured-hero__ribbon-track">
+				{ group }
+				{ group }
+			</div>
+		</div>
+	);
+}
+
 export default function Edit( {
 	attributes,
 	setAttributes,
+	clientId,
 }: BlockEditProps< Attributes > ) {
 	const {
 		variant,
@@ -119,9 +193,46 @@ export default function Edit( {
 		mediaUrl,
 		focalPoint,
 		pillars = [],
+		ribbonWords = [],
+		ribbonSpeed = 'medium',
 	} = attributes;
 
-	const visiblePillars = pillars.slice( 0, MAX_PILLARS );
+	const isWeddings = variant === 'weddings';
+	const visiblePillars = isWeddings ? [] : pillars.slice( 0, MAX_PILLARS );
+	const words = ribbonWords.slice( 0, MAX_WORDS );
+	const filledWords = words.map( ( word ) => word.trim() ).filter( Boolean );
+
+	const missing: string[] = [];
+	if ( isWeddings ) {
+		words.forEach( ( word, index ) => {
+			if ( ! word.trim() ) {
+				missing.push(
+					sprintf(
+						/* translators: %d: ribbon word number. */
+						__( 'Ribbon word %d', 'measured-events' ),
+						index + 1
+					)
+				);
+			}
+		} );
+	}
+	useRequiredFields( clientId, missing );
+
+	const setVariant = ( next: Variant ) =>
+		setAttributes( {
+			variant: next,
+			// Swap to the new variant's graphic unless one was chosen.
+			...( graphic === DEFAULT_GRAPHIC[ variant ]
+				? { graphic: DEFAULT_GRAPHIC[ next ] }
+				: {} ),
+		} );
+
+	const setWord = ( index: number, value: string ) =>
+		setAttributes( {
+			ribbonWords: words.map( ( word, i ) =>
+				i === index ? value : word
+			),
+		} );
 	const GraphicComponent =
 		graphic !== 'none' ? GRAPHICS[ graphic ]?.Component : undefined;
 
@@ -193,7 +304,7 @@ export default function Edit( {
 							value={ variant }
 							options={ VARIANT_OPTIONS }
 							onChange={ ( value: string ) =>
-								setAttributes( { variant: value as Variant } )
+								setVariant( value as Variant )
 							}
 						/>
 						<SelectControl
@@ -209,21 +320,102 @@ export default function Edit( {
 								setAttributes( { graphic: value as Graphic } )
 							}
 						/>
-						<SelectControl
-							__next40pxDefaultSize
-							label={ __( 'Pillars', 'measured-events' ) }
-							help={ __(
-								'Each pillar is a quarter of the width.',
-								'measured-events'
-							) }
-							value={ String( visiblePillars.length ) }
-							options={ PILLAR_COUNT_OPTIONS }
-							onChange={ ( value: string ) =>
-								setPillarCount( Number( value ) )
-							}
-						/>
+						{ ! isWeddings && (
+							<SelectControl
+								__next40pxDefaultSize
+								label={ __( 'Pillars', 'measured-events' ) }
+								help={ __(
+									'Each pillar is a quarter of the width.',
+									'measured-events'
+								) }
+								value={ String( visiblePillars.length ) }
+								options={ PILLAR_COUNT_OPTIONS }
+								onChange={ ( value: string ) =>
+									setPillarCount( Number( value ) )
+								}
+							/>
+						) }
 					</VStack>
 				</PanelBody>
+
+				{ isWeddings && (
+					<PanelBody title={ __( 'Ribbon', 'measured-events' ) }>
+						<VStack spacing={ 4 }>
+							<RequiredFieldsNotice missing={ missing } />
+							<SelectControl
+								__next40pxDefaultSize
+								label={ __( 'Speed', 'measured-events' ) }
+								value={ ribbonSpeed }
+								options={ SPEED_OPTIONS }
+								onChange={ ( value: string ) =>
+									setAttributes( {
+										ribbonSpeed: value as Speed,
+									} )
+								}
+							/>
+							{ words.map( ( word, index ) => (
+								<HStack key={ index } alignment="bottom">
+									<TextControl
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+										label={ sprintf(
+											/* translators: %d: ribbon word number. */
+											__( 'Word %d', 'measured-events' ),
+											index + 1
+										) }
+										value={ word }
+										onChange={ ( value: string ) =>
+											setWord( index, value )
+										}
+									/>
+									<Button
+										__next40pxDefaultSize
+										icon="no-alt"
+										label={ sprintf(
+											/* translators: %d: ribbon word number. */
+											__(
+												'Remove word %d',
+												'measured-events'
+											),
+											index + 1
+										) }
+										disabled={ words.length <= MIN_WORDS }
+										onClick={ () =>
+											setAttributes( {
+												ribbonWords: words.filter(
+													( _, i ) => i !== index
+												),
+											} )
+										}
+									/>
+								</HStack>
+							) ) }
+							<Button
+								__next40pxDefaultSize
+								variant="secondary"
+								disabled={ words.length >= MAX_WORDS }
+								onClick={ () =>
+									setAttributes( {
+										ribbonWords: [ ...words, '' ],
+									} )
+								}
+							>
+								{ __( 'Add word', 'measured-events' ) }
+							</Button>
+							<p className="measured-hero-help">
+								{ sprintf(
+									/* translators: 1: minimum, 2: maximum number of words. */
+									__(
+										'Between %1$d and %2$d words.',
+										'measured-events'
+									),
+									MIN_WORDS,
+									MAX_WORDS
+								) }
+							</p>
+						</VStack>
+					</PanelBody>
+				) }
 
 				<PanelBody
 					title={ __( 'Background image', 'measured-events' ) }
@@ -292,6 +484,13 @@ export default function Edit( {
 							} }
 						/>
 					</div>
+				) }
+
+				{ isWeddings && (
+					<div
+						className="measured-hero__overlay"
+						aria-hidden="true"
+					/>
 				) }
 
 				<div className="measured-hero__header">
@@ -389,6 +588,10 @@ export default function Edit( {
 						</ul>
 					) }
 				</div>
+
+				{ isWeddings && filledWords.length > 0 && (
+					<Ribbon words={ filledWords } speed={ ribbonSpeed } />
+				) }
 			</section>
 		</>
 	);

@@ -6,7 +6,7 @@
   "title": "Panel",
   "category": "measured",
   "icon": "columns",
-  "description": "Content panel in four layouts: Three column; Text, image & quote; Text, 2 images & checklist; and Blocks. The layout is chosen when the panel is inserted.",
+  "description": "Content panel in five layouts: Three column; Text, image & quote; Text, 2 images & checklist; Blocks; and 4 tiles. The layout is chosen when the panel is inserted.",
   "keywords": [
     "measured",
     "columns",
@@ -20,7 +20,8 @@
         "three-column",
         "two-column",
         "one-column",
-        "blocks"
+        "blocks",
+        "four-tiles"
       ],
       "default": "three-column"
     },
@@ -140,6 +141,42 @@
         "type": "object"
       }
     },
+    "imageTiles": {
+      "type": "array",
+      "default": [
+        {
+          "eyebrow": "",
+          "title": "",
+          "text": "",
+          "mediaId": 0,
+          "mediaUrl": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "",
+          "text": "",
+          "mediaId": 0,
+          "mediaUrl": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "",
+          "text": "",
+          "mediaId": 0,
+          "mediaUrl": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "",
+          "text": "",
+          "mediaId": 0,
+          "mediaUrl": ""
+        }
+      ],
+      "items": {
+        "type": "object"
+      }
+    },
     "closingText": {
       "type": "string",
       "default": ""
@@ -206,6 +243,50 @@
       "description": "Heading and introduction, a grid of numbered tiles with icons, and closing text.",
       "attributes": {
         "variant": "blocks"
+      },
+      "isActive": [
+        "variant"
+      ],
+      "scope": [
+        "inserter"
+      ]
+    },
+    {
+      "name": "four-tiles",
+      "title": "Panel: 4 tiles",
+      "description": "Four image tiles in a two-by-two grid, each with a heading and text.",
+      "attributes": {
+        "variant": "four-tiles",
+        "imageTiles": [
+          {
+            "eyebrow": "",
+            "title": "EPOS &amp; Reporting",
+            "text": "Our EPOS allows live reporting and the event organisers to see revenue in real time, bar by bar, product by product. This system, and the detailed level to which we configure it as standard, means we meet all the requirements for full event reporting.",
+            "mediaId": 0,
+            "mediaUrl": ""
+          },
+          {
+            "eyebrow": "",
+            "title": "Sustainability",
+            "text": "For us, sustainability runs from our personal lives through to every inch of our bars and reducing the impact in the workplace is an opportunity to make a difference that we relish.",
+            "mediaId": 0,
+            "mediaUrl": ""
+          },
+          {
+            "eyebrow": "",
+            "title": "Accessibility",
+            "text": "At measured, our answer is never no. We want all our guests to feel welcome and valued. We know that some guests with accessibility requirements often reach out to the event in advance and we would be very happy to make sensible, agreed-upon accommodations.",
+            "mediaId": 0,
+            "mediaUrl": ""
+          },
+          {
+            "eyebrow": "",
+            "title": "Brand Partnerships",
+            "text": "We look at the full picture, from supply terms and operational flow to guest experience and brand fit. We’re pragmatic about how value is created. Everything is considered. Nothing is off the table. The profitability of the show always comes first.",
+            "mediaId": 0,
+            "mediaUrl": ""
+          }
+        ]
       },
       "isActive": [
         "variant"

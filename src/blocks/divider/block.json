@@ -6,20 +6,32 @@
 	"title": "Divider",
 	"category": "measured",
 	"icon": "minus",
-	"description": "Decorative section divider. Scaffold only.",
-	"keywords": [ "measured" ],
+	"description": "Section divider. Simple: a fine rule across the content column. Default and Weddings are placeholders until their designs land.",
+	"keywords": [
+		"measured"
+	],
 	"textdomain": "measured-events",
 	"attributes": {
 		"variant": {
 			"type": "string",
-			"enum": [ "default", "weddings", "simple" ],
+			"enum": [
+				"default",
+				"weddings",
+				"simple"
+			],
 			"default": "default"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
 		}
 	},
 	"supports": {
 		"html": false,
 		"anchor": true,
-		"align": false
+		"align": [
+			"full"
+		]
 	},
 	"variations": [
 		{
@@ -29,8 +41,13 @@
 			"attributes": {
 				"variant": "default"
 			},
-			"isActive": [ "variant" ],
-			"scope": [ "inserter", "transform" ],
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			],
 			"isDefault": true
 		},
 		{
@@ -40,18 +57,28 @@
 			"attributes": {
 				"variant": "weddings"
 			},
-			"isActive": [ "variant" ],
-			"scope": [ "inserter", "transform" ]
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
 		},
 		{
 			"name": "simple",
 			"title": "Divider: Simple",
-			"description": "Divider, simple variant.",
+			"description": "A 1px Dust rule across the content column, with 36px of space above and below.",
 			"attributes": {
 				"variant": "simple"
 			},
-			"isActive": [ "variant" ],
-			"scope": [ "inserter", "transform" ]
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
 		}
 	],
 	"editorScript": "file:./index.js",

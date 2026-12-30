@@ -270,7 +270,7 @@ export default function Edit( {
 						<MediaPlaceholder
 							icon="grid-view"
 							labels={ {
-								title: __( 'Partner logos', 'measured-events' ),
+								title: __( 'Logo grid', 'measured-events' ),
 								instructions: __(
 									'Choose at least 6 logos, in an even number.',
 									'measured-events'

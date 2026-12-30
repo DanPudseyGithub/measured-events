@@ -10,8 +10,8 @@
  * Simple / Showreel: poster image, scrim and a "Play" button. view.ts swaps
  * in the video and plays it in place. Without JS the native player shows.
  *
- * Mask reveal: muted looping background video revealed from the bottom
- * centre when the block scrolls into view (view.ts adds .is-revealed), with
+ * Mask reveal: muted looping background video revealed from the centre
+ * when the block scrolls into view (view.ts adds .is-revealed), with
  * a pause button for the moving image.
  *
  * @package MeasuredEvents

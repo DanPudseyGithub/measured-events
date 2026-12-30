@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "measured/case-study-column",
+  "version": "0.1.0",
+  "title": "Case study column",
+  "category": "measured",
+  "icon": "columns",
+  "description": "One text column of a Case study: an eyebrow, a heading and body text.",
+  "parent": [
+    "measured/case-study"
+  ],
+  "textdomain": "measured-events",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "inserter": false,
+    "reusable": false,
+    "lock": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

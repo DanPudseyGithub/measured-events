@@ -174,10 +174,10 @@
 		pointer-events: none;
 	}
 
-	// Figma: the mask grows from a point at the bottom centre to the full
-	// block over 1s (linear).
+	// The mask grows from a point at the centre to the full block over 1s
+	// (linear).
 	&.is-waiting .measured-video__mask {
-		clip-path: inset(100% 50% 0 50%);
+		clip-path: inset(50%);
 	}
 
 	&.is-revealed .measured-video__mask {

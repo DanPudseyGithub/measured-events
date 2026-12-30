@@ -51,16 +51,20 @@ export default function Edit( {
 				] }
 			/>
 			<div { ...blockProps }>
-				<BlockPlaceholder
-					title={ __( 'Divider', 'measured-events' ) }
-					details={ [
-						sprintf(
-							/* translators: %s: variant name. */
-							__( 'Variant: %s', 'measured-events' ),
-							optionLabel( VARIANT_OPTIONS, variant )
-						),
-					] }
-				/>
+				{ variant === 'simple' ? (
+					<hr className="measured-divider__rule" />
+				) : (
+					<BlockPlaceholder
+						title={ __( 'Divider', 'measured-events' ) }
+						details={ [
+							sprintf(
+								/* translators: %s: variant name. */
+								__( 'Variant: %s', 'measured-events' ),
+								optionLabel( VARIANT_OPTIONS, variant )
+							),
+						] }
+					/>
+				) }
 			</div>
 		</>
 	);

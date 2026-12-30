@@ -3,6 +3,8 @@
 // Figma: Measured - Component - Panel, layouts
 //   Three column (603:17555), Two column (603:17613),
 //   One column (620:18391), Blocks (627:2261).
+// 4 tiles has no design of its own: its tiles are the Case Study card
+// (493:16246), scaled up for a two-by-two grid.
 // Measurements are from the 1440px layout (1312px inside the padding).
 // Colours follow the page theme (src/scss/base/_site-themes.scss).
 // ---------------------------------------------------------------------------
@@ -140,11 +142,9 @@
 .measured-panel__heading--feature {
 	position: relative;
 	z-index: 1;
-	// Figma: 121 / 111, -6.655px; starts 73px above the image's foot.
+	// Same size as the other panel headings (.measured-panel__heading),
+	// overlapping the image's foot by 0.6 of its size.
 	margin-top: -0.6em;
-	font-size: clamp(56px, 8.4vw, 121px);
-	line-height: 0.917;
-	letter-spacing: -0.055em;
 }
 
 .measured-panel__columns {
@@ -526,4 +526,86 @@
 	color: $color-dust;
 
 	@include body-copy;
+}
+
+// -- 4 tiles -------------------------------------------------------------------
+.measured-panel--four-tiles .measured-panel__inner {
+	gap: 40px;
+	// Content no wider than 1148px (the content size), plus the 64px padding.
+	max-width: calc(#{$content-size} + 128px);
+}
+
+.measured-panel__image-tiles {
+	display: grid;
+	gap: 16px;
+	padding: 0;
+	list-style: none;
+
+	@include from(tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+}
+
+// Sizes inside a tile follow the tile's width (cqi): the Figma card is
+// 448px wide; here a tile is up to 562px.
+.measured-panel__image-tile {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	color: $color-white;
+	background: $color-black;
+	container-type: inline-size;
+}
+
+.measured-panel__media--tile {
+	aspect-ratio: 3 / 2;
+
+	// Figma: the card's photograph overlay, fading to the card's black.
+	&::after {
+		background:
+			linear-gradient(
+				to bottom,
+				rgb(0 0 0 / 2%) 0%,
+				rgb(0 0 0 / 5%) 52%,
+				rgb(0 0 0 / 55%) 74%,
+				$color-black 100%
+			);
+	}
+}
+
+.measured-panel__image-tile-text {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 clamp(14px, 4.5cqi, 32px) clamp(14px, 4.5cqi, 32px);
+	// The heading sits over the foot of the image, as in the card.
+	margin-top: -19cqi;
+}
+
+.measured-panel__image-tile-eyebrow {
+	// Figma: 5px above the heading (12px gap less 7px).
+	margin-bottom: -7px;
+	color: $color-fawn;
+
+	@include eyebrow;
+}
+
+.measured-panel__image-tile-title {
+	// Figma: 62px bold, -3px, at 448 wide; about 62px on a 562px tile.
+	font-size: clamp(40px, 11cqi, 74px);
+	font-weight: 700;
+	line-height: 1;
+	color: inherit;
+	letter-spacing: -0.048em;
+}
+
+.measured-panel__image-tile-copy {
+	// Figma: Work item / Body, 19 / 27 regular.
+	font-size: $font-size-body;
+	font-weight: 400;
+	line-height: $line-height-body;
 }

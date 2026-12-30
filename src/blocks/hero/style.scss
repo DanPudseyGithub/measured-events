@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Hero
-// Figma: Measured - Component - Hero (603:1973), 1920 × 996 at desktop.
+// Figma: Measured - Component - Hero (603:1973), 1920 × 996 at desktop;
+// Weddings (735:21798), 1920 × 1074, with its Ribbon (806:24147).
 // Variants set the brand background colour; the image sits over it.
 // ---------------------------------------------------------------------------
 @use "../../scss/tokens" as *;
@@ -34,22 +35,6 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-
-		// Figma gradient, tinted with the variant colour so it blends into
-		// the background on both variants.
-		&::after {
-			position: absolute;
-			inset: 0;
-			content: "";
-			background-image: linear-gradient(
-				180deg,
-				color-mix(in srgb, var(--measured-hero-background) 73%, transparent) 0%,
-				color-mix(in srgb, var(--measured-hero-background) 56%, transparent) 23%,
-				color-mix(in srgb, var(--measured-hero-background) 40%, transparent) 52%,
-				color-mix(in srgb, var(--measured-hero-background) 82%, transparent) 81%,
-				var(--measured-hero-background) 100%
-			);
-		}
 	}
 
 	&__image {
@@ -101,8 +86,8 @@
 		align-self: flex-start;
 		max-width: 100%;
 		font-family: $font-sans;
-		// 148px at 1920 wide, scaling down to 56px.
-		font-size: clamp(56px, 7.71vw, 148px);
+		// 148px from 1440 wide, scaling down to 56px at 390.
+		font-size: clamp(56px, 3.5rem + ((1vw - 3.9px) * 8.762), 148px);
 		font-weight: 700;
 		line-height: 1.26;
 		color: inherit;
@@ -204,19 +189,190 @@
 		line-height: $line-height-body;
 	}
 
+	// -- Ribbon (Weddings) -----------------------------------------------------
+	// Two identical groups; the track moves left by one group's width
+	// (-50%) on a linear loop, so the words never jump. The duration is set
+	// from the group's width and the chosen speed (render.php, view.ts).
+	&__ribbon {
+		position: relative;
+		display: flex;
+		width: 100%;
+		padding-block: 22px;
+		overflow: hidden;
+		color: $color-terracotta;
+	}
+
+	&__ribbon-list {
+
+		@include visually-hidden;
+	}
+
+	&__ribbon-track {
+		display: flex;
+		flex: none;
+		width: max-content;
+		animation: measured-hero-ribbon var(--measured-hero-ribbon-duration, 40s) linear infinite;
+	}
+
+	&__ribbon-group {
+		display: flex;
+		flex: none;
+		gap: 30px;
+		align-items: center;
+		// The gap after the last dot, so the two groups join seamlessly.
+		padding-right: 30px;
+	}
+
+	&__ribbon-word {
+		// Figma: 25 / 34 bold.
+		font-size: clamp(20px, 1.74vw, 25px);
+		font-weight: 700;
+		line-height: 1.36;
+		white-space: nowrap;
+	}
+
+	&__ribbon-dot {
+		flex: none;
+		width: 10px;
+		height: 10px;
+		background: currentcolor;
+		border-radius: 50%;
+	}
+
 	@include reduced-motion {
+
 		.measured-hero__image,
 		.measured-hero__graphic {
 			transition: none;
 		}
 
-		.measured-hero__graphic {
+		.measured-hero__graphic,
+		.measured-hero__ribbon-track {
 			animation: none;
 		}
 	}
 }
 
+// -- Weddings ------------------------------------------------------------------
+.measured-hero--weddings {
+	color: $color-black;
+
+	// The graphic is placed against the whole hero, not the grid.
+	.measured-hero__header,
+	.measured-hero__grid {
+		position: static;
+	}
+
+	.measured-hero__grid {
+		align-items: center;
+
+		@include from(tablet) {
+			// Figma: the title sits at the foot of a 780px area at 1920 wide.
+			min-height: clamp(360px, 40.63vw, 780px);
+		}
+	}
+
+	// Desktop: the hero fills the viewport (less the admin bar), with the
+	// ribbon at its foot. The header area takes the spare height and keeps
+	// the title at its foot, so the title and introduction sit just above
+	// the ribbon; longer text pushes them upwards. If the text outgrows the
+	// viewport, the hero grows rather than covering the ribbon.
+	@include from(desktop) {
+		min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+
+		.measured-hero__header {
+			display: flex;
+			flex: 1 0 auto;
+			flex-direction: column;
+		}
+
+		.measured-hero__grid {
+			flex: 1 0 auto;
+			min-height: 0;
+			// Clear the fixed site header.
+			padding-top: calc(#{$header-height} + #{$space-m});
+		}
+	}
+
+	// Figma: the photograph at 70% over the terracotta.
+	.measured-hero__image.is-loaded {
+		opacity: 0.7;
+	}
+
+	@media (scripting: none) {
+
+		.measured-hero__image {
+			opacity: 0.7;
+		}
+	}
+
+	.measured-hero__title {
+		align-self: center;
+		font-family: $font-serif;
+		// 110px from 1440 wide, scaling down to 48px at 390.
+		font-size: clamp(48px, 3rem + ((1vw - 3.9px) * 5.905), 110px);
+		font-weight: 800;
+		line-height: normal;
+		color: $color-terracotta;
+		text-align: center;
+		// Figma: 4px camel offset at 110px, -5px tracking.
+		text-shadow: 0.0364em 0.0364em 0 $color-camel;
+		letter-spacing: -0.0455em;
+	}
+
+	.measured-hero__graphic {
+
+		@include from(tablet) {
+			top: auto;
+			right: 0;
+			// Figma: 179px above the foot, 561 × 430 at 1920 wide.
+			bottom: clamp(120px, 9.32vw, 179px);
+			left: auto;
+			width: clamp(280px, 29.22vw, 561px);
+		}
+	}
+
+	.measured-hero__body {
+		align-items: center;
+		text-align: center;
+	}
+
+	.measured-hero__intro {
+		max-width: 793px;
+		// Figma: 25 / 34 regular.
+		font-weight: 400;
+	}
+}
+
+// Figma: a white wash over the photograph, then white at the foot so the
+// ribbon sits on white. The foot is measured from the bottom (Figma's
+// 1074px frame), so it holds at any height.
+.measured-hero__overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(to top, $color-white 26px, rgb(255 255 255 / 50%) 60px, rgb(255 255 255 / 0%) 241px),
+		linear-gradient(to top, $color-white 56px, rgb(255 255 255 / 0%) 148px),
+		linear-gradient(
+			to bottom,
+			rgb(255 255 255 / 29.2%) 0%,
+			rgb(255 255 255 / 22.4%) 23%,
+			rgb(255 255 255 / 16%) 52%,
+			rgb(255 255 255 / 32.8%) 81%,
+			rgb(255 255 255 / 40%) 100%
+		);
+}
+
+@keyframes measured-hero-ribbon {
+
+	to {
+		translate: -50% 0;
+	}
+}
+
 @keyframes measured-hero-graphic-fade {
+
 	from {
 		opacity: 0;
 	}
@@ -225,6 +381,7 @@
 // Uses `translate` (not `transform`) so it never clashes with other
 // transforms on the graphic.
 @keyframes measured-hero-graphic-move {
+
 	from {
 		translate: 30px 30px;
 	}

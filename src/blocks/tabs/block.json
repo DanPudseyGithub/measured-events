@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/tabs",
+	"version": "1.0.0",
+	"title": "Tabs",
+	"category": "measured",
+	"icon": "index-card",
+	"description": "Two to five tabs, each with rich text, images and video.",
+	"keywords": [ "measured", "tabs", "terms", "policy" ],
+	"textdomain": "measured-events",
+	"allowedBlocks": [ "measured/tab" ],
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

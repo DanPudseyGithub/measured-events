@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "measured/home-hero",
+	"version": "1.0.0",
+	"title": "Homepage hero",
+	"category": "measured",
+	"icon": "grid-view",
+	"description": "Homepage only: the logo intro, then the event directory of five tiles. A tile without a page shows Coming soon.",
+	"keywords": [ "measured", "home", "front page", "events", "directory" ],
+	"textdomain": "measured-events",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Any crowd, every time."
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "Event directory"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Five ways to bring people together."
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"focalPoint": {
+			"type": "object",
+			"default": { "x": 0.5, "y": 0.5 }
+		},
+		"tiles": {
+			"type": "array",
+			"default": [
+				{
+					"title": "Festivals.",
+					"text": "Open-air events & live crowds",
+					"pageId": 0
+				},
+				{
+					"title": "Weddings & parties.",
+					"text": "Private celebrations",
+					"pageId": 0
+				},
+				{
+					"title": "Brands & agencies.",
+					"text": "Launches & brand activations",
+					"pageId": 0
+				},
+				{
+					"title": "Stadiums.",
+					"text": "Match days & big crowds",
+					"pageId": 0
+				},
+				{
+					"title": "Masterclasses.",
+					"text": "Hands-on sessions",
+					"pageId": 0
+				}
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ],
+		"multiple": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

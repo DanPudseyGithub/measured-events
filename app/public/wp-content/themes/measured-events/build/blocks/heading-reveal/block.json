@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "measured/heading-reveal",
+  "version": "1.0.0",
+  "title": "Heading: Mask reveal",
+  "category": "measured",
+  "icon": "heading",
+  "description": "Heading and body text with a background image revealed from the centre as it scrolls into view. Default or Weddings theme.",
+  "keywords": [
+    "measured",
+    "header",
+    "intro",
+    "reveal"
+  ],
+  "textdomain": "measured-events",
+  "attributes": {
+    "theme": {
+      "type": "string",
+      "enum": [
+        "default",
+        "weddings"
+      ],
+      "default": "default"
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "focalPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

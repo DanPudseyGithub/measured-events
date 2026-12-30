@@ -26,6 +26,11 @@ import { registerPlugin } from '@wordpress/plugins';
 // Post types whose title isn't shown as a heading on the page.
 const CMS_ONLY_TITLE = new Set( [ 'page' ] );
 
+// Post types that get the notes at all (not patterns or other types).
+const POST_TYPES = new Set( [ 'page', 'post' ] );
+
+// The document sidebar, shared by the post editor and the Site Editor (both
+// open it through the interface store, in the "core" scope).
 const DOCUMENT_SIDEBAR = 'edit-post/document';
 // The Slug row's edit button. Newer editors build the summary with DataForm
 // rows (matched by the row's value, so it works in any language); older ones
@@ -130,12 +135,12 @@ function useTitleHosts(): Hosts {
  * @param slug The current slug, decoded, as the sidebar shows it.
  */
 function useOpenSlugField( slug: string ): () => void {
-	const { openGeneralSidebar } = useDispatch( 'core/edit-post' ) as {
-		openGeneralSidebar: ( name: string ) => void;
+	const { enableComplementaryArea } = useDispatch( 'core/interface' ) as {
+		enableComplementaryArea: ( scope: string, name: string ) => void;
 	};
 
 	return () => {
-		openGeneralSidebar( DOCUMENT_SIDEBAR );
+		enableComplementaryArea( 'core', DOCUMENT_SIDEBAR );
 
 		// The sidebar renders after the dispatch; wait for the slug row.
 		let tries = 0;
@@ -175,7 +180,7 @@ function TitleMeta(): JSX.Element | null {
 	const decodedSlug = decodeSlug( slug ?? '' );
 	const openSlugField = useOpenSlugField( decodedSlug );
 
-	if ( ! hosts ) {
+	if ( ! hosts || ! POST_TYPES.has( postType ) ) {
 		return null;
 	}
 

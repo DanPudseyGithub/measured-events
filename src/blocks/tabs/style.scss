@@ -1,0 +1,217 @@
+// ---------------------------------------------------------------------------
+// Tabs
+// Figma: Measured - Component - Tabs (806:24125). Colours follow the page
+// theme: the open tab is filled with the text colour.
+// Behaviour: view.ts. Without JavaScript every panel shows, with its title.
+// ---------------------------------------------------------------------------
+@use "../../scss/tokens" as *;
+@use "../../scss/mixins" as *;
+
+.measured-tabs {
+	color: var(--measured-page-text);
+	background: var(--measured-page-background);
+
+	&__inner {
+		width: 100%;
+		max-width: $wide-size;
+		// Figma: components/panel/padding-top (36) and padding-horizontal (64).
+		padding: 36px $space-s;
+		margin-inline: auto;
+
+		@include from(tablet) {
+			padding-inline: 64px;
+		}
+	}
+
+	// -- Tab list -------------------------------------------------------------
+	&__list {
+		display: flex;
+		// Scrolls sideways on small screens rather than wrapping.
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	&__tab {
+		flex: none;
+		padding: 6px 12px;
+		margin: 0;
+		font-family: $font-sans;
+		// Figma: Branding / Body copy, 19 / 27 light.
+		font-size: $font-size-body;
+		font-weight: 300;
+		line-height: $line-height-body;
+		color: inherit;
+		white-space: nowrap;
+		cursor: pointer;
+		background: transparent;
+		border: 1px solid currentcolor;
+		border-radius: 0;
+		transition:
+			background-color $duration ease,
+			color $duration ease;
+
+		// Neighbouring borders overlap to one line.
+		& + & {
+			margin-inline-start: -1px;
+		}
+
+		&:last-child,
+		&:has(+ .measured-tabs__add) {
+			border-start-end-radius: 8px;
+		}
+
+		&:hover {
+			background: color-mix(in srgb, currentcolor 12%, transparent);
+		}
+
+		&[aria-selected="true"],
+		&.is-active {
+			color: var(--measured-page-background);
+			background: var(--measured-page-text);
+			border-color: var(--measured-page-text);
+		}
+
+		&:focus-visible {
+			position: relative;
+			z-index: 1;
+
+			@include focus-ring;
+		}
+	}
+
+	// -- Panels ---------------------------------------------------------------
+	&__panel {
+		padding-top: 36px;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&:focus-visible {
+
+			@include focus-ring;
+		}
+	}
+
+	// Only shown without JavaScript, when every panel is on show.
+	&__panel-title {
+		display: none;
+	}
+
+	@media (scripting: none) {
+
+		.measured-tabs__list {
+			display: none;
+		}
+
+		.measured-tabs__panel[hidden],
+		.measured-tabs__panel-title {
+			display: block;
+		}
+	}
+}
+
+// -- Tab content -------------------------------------------------------------------
+// Figma: 768px wide; 19 / 27 light paragraphs 16px apart, 25 / 34 bold
+// headings 20px above what follows, disc lists.
+.measured-tab__content {
+	max-width: 768px;
+	font-size: $font-size-body;
+	font-weight: 300;
+	line-height: $line-height-body;
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-block-start: 16px;
+	}
+
+	> :is(h2, h3, h4, h5, h6),
+	.measured-tabs__panel-title {
+		font-family: $font-sans;
+		font-size: clamp(21px, 1.74vw, 25px);
+		font-weight: 700;
+		line-height: 1.36;
+		color: inherit;
+		letter-spacing: 0;
+	}
+
+	> :is(h2, h3, h4, h5, h6) + * {
+		margin-block-start: 20px;
+	}
+
+	> * + :is(h2, h3, h4, h5, h6) {
+		margin-block-start: 32px;
+	}
+
+	strong,
+	b {
+		font-weight: 700;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	ul,
+	ol {
+		padding-inline-start: 28.5px;
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	li + li {
+		margin-block-start: 6px;
+	}
+
+	.wp-block-image,
+	.wp-block-video {
+		margin-inline: 0;
+	}
+
+	img,
+	video {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+	}
+
+	figcaption {
+		margin-block-start: 8px;
+		font-size: $font-size-small;
+		opacity: 0.8;
+	}
+
+	.wp-block-quote {
+		padding-inline-start: $space-s;
+		margin-inline: 0;
+		border-inline-start: 2px solid $color-fawn;
+	}
+
+	.wp-block-separator {
+		border: 0;
+		border-block-start: 1px solid currentcolor;
+		opacity: 0.2;
+	}
+
+	.wp-block-table {
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			padding: $space-xs;
+			text-align: start;
+			border-block-end: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+		}
+	}
+}
