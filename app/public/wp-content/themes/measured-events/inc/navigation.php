@@ -15,6 +15,10 @@
  * Add the "Coming soon" badge to a link by giving it the description
  * "Coming soon" and the CSS class "is-coming-soon" (Advanced panel).
  *
+ * Stop a link from being clicked (e.g. a page that isn't live yet) with the
+ * link's "Disable link" setting (Availability panel, src/ts/navigation-link.tsx):
+ * it is then rendered as plain text.
+ *
  * @package MeasuredEvents
  */
 
@@ -193,3 +197,59 @@ function measured_events_header_navigation_block( string $slug ): string {
 		measured_events_navigation_links_markup( $menu['links'] )
 	);
 }
+
+/**
+ * Register the "Disable link" attribute on Navigation links, so the server
+ * accepts it (the editor control is in src/ts/navigation-link.tsx).
+ *
+ * @param array<string, mixed> $args Block type arguments.
+ * @param string               $name Block name.
+ * @return array<string, mixed>
+ */
+function measured_events_navigation_link_disabled_attribute( array $args, string $name ): array {
+	if ( 'core/navigation-link' === $name ) {
+		$args['attributes']['measuredDisabled'] = array(
+			'type'    => 'boolean',
+			'default' => false,
+		);
+	}
+
+	return $args;
+}
+add_filter( 'register_block_type_args', 'measured_events_navigation_link_disabled_attribute', 10, 2 );
+
+/**
+ * Render a disabled Navigation link as plain text: the <a> becomes a <span>
+ * (same class, no href), so it can't be clicked or tabbed to, and the item
+ * gets the class is-disabled.
+ *
+ * @param string               $content Rendered block.
+ * @param array<string, mixed> $block   Parsed block.
+ * @return string
+ */
+function measured_events_render_disabled_navigation_link( string $content, array $block ): string {
+	if ( empty( $block['attrs']['measuredDisabled'] ) ) {
+		return $content;
+	}
+
+	$content = (string) preg_replace_callback(
+		'#<a\b([^>]*)>(.*)</a>#s',
+		static function ( array $matches ): string {
+			$class = preg_match( '#\bclass="([^"]*)"#', $matches[1], $found ) ? $found[1] : 'wp-block-navigation-item__content';
+
+			return '<span class="' . esc_attr( $class ) . '">' . $matches[2] . '</span>';
+		},
+		$content,
+		1
+	);
+
+	$tags = new WP_HTML_Tag_Processor( $content );
+
+	if ( $tags->next_tag( 'li' ) ) {
+		$tags->add_class( 'is-disabled' );
+		$content = $tags->get_updated_html();
+	}
+
+	return $content;
+}
+add_filter( 'render_block_core/navigation-link', 'measured_events_render_disabled_navigation_link', 10, 2 );

@@ -1,10 +1,11 @@
 /**
- * Page settings, for the post editor and for pages edited in the Site Editor
- * (enqueued from inc/enqueue.php).
+ * Settings for both the post editor and the Site Editor (enqueued from
+ * inc/enqueue.php).
  *
- * Registers the "Site theme" document panel (./site-theme-panel.tsx) and the
- * page name and slug notes around the title (./title-meta.tsx). Both show
- * only for pages and posts, so templates in the Site Editor are unaffected.
+ * - The "Site theme" document panel (./site-theme-panel.tsx) and the page
+ *   name and slug notes around the title (./title-meta.tsx). Both show only
+ *   for pages and posts, so templates in the Site Editor are unaffected.
+ * - The "Disable link" setting on Navigation links (./navigation-link.tsx).
  */
 
 /**
@@ -12,3 +13,4 @@
  */
 import './site-theme-panel';
 import './title-meta';
+import './navigation-link';

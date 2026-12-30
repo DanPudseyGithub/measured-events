@@ -189,7 +189,8 @@ $underlay-opacity: 0.92;
 			text-decoration: none;
 			transition: color 150ms ease;
 
-			&:hover,
+			// Links only: disabled items are plain text (inc/navigation.php).
+			&:where(a):hover,
 			&:focus-visible {
 				color: $color-fawn;
 			}
@@ -211,6 +212,11 @@ $underlay-opacity: 0.92;
 			letter-spacing: 0;
 			background: rgb(255 255 255 / 60%);
 			border-radius: 23px;
+		}
+
+		// Disabled links are plain text (inc/navigation.php).
+		.is-disabled > .wp-block-navigation-item__content {
+			cursor: default;
 		}
 
 		.is-coming-soon > .wp-block-navigation-item__content {
