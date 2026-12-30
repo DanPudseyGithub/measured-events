@@ -30,28 +30,16 @@ $measured_focal   = (array) ( $attributes['focalPoint'] ?? array() );
 $measured_tiles   = array_values( (array) ( $attributes['tiles'] ?? array() ) );
 
 // Background image.
-$measured_image = '';
-
-if ( $measured_media ) {
-	$measured_x = isset( $measured_focal['x'] ) ? (float) $measured_focal['x'] : 0.5;
-	$measured_y = isset( $measured_focal['y'] ) ? (float) $measured_focal['y'] : 0.5;
-
-	$measured_image = wp_get_attachment_image(
-		$measured_media,
-		'full',
-		false,
-		array(
-			'class'         => 'measured-home-hero__image',
-			'alt'           => '',
-			'aria-hidden'   => 'true',
-			'sizes'         => '100vw',
-			'loading'       => 'eager',
-			'fetchpriority' => 'high',
-			'decoding'      => 'async',
-			'style'         => sprintf( 'object-position:%s%% %s%%', round( $measured_x * 100, 2 ), round( $measured_y * 100, 2 ) ),
-		)
-	);
-}
+$measured_image = measured_events_image(
+	$measured_media,
+	array(
+		'class'    => 'measured-home-hero__image',
+		'alt'      => '',
+		'hidden'   => true,
+		'priority' => true,
+		'focal'    => $measured_focal,
+	)
+);
 
 $measured_classes = array(
 	'measured-home-hero',

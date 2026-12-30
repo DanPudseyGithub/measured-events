@@ -7,6 +7,8 @@
  * tab can be shared.
  */
 
+import { domReady } from '../../ts/lib/reveal';
+
 const SELECTOR = '.measured-tabs';
 
 function init( element: HTMLElement ): void {
@@ -74,11 +76,4 @@ function initAll(): void {
 	document.querySelectorAll< HTMLElement >( SELECTOR ).forEach( init );
 }
 
-if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', initAll );
-} else {
-	initAll();
-}
-
-// Module scope (keeps this file's names out of the global scope).
-export {};
+domReady( initAll );

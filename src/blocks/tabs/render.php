@@ -40,7 +40,7 @@ foreach ( $block->inner_blocks as $measured_inner ) {
 	$measured_n    = 2;
 
 	while ( isset( $measured_used_ids[ $measured_id ] ) ) {
-		$measured_id = $measured_base . '-' . $measured_n++;
+		$measured_id = $measured_base . '-' . ( $measured_n++ );
 	}
 
 	$measured_used_ids[ $measured_id ] = true;

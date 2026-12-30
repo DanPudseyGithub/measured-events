@@ -30,14 +30,12 @@ import {
 	useRequiredFields,
 	type Media,
 	type Option,
+	CENTRE_FOCAL_POINT,
+	focalPosition,
+	type FocalPoint,
 } from '../shared';
 
 type Theme = 'default' | 'weddings';
-
-interface FocalPoint {
-	x: number;
-	y: number;
-}
 
 interface Attributes extends Record< string, unknown > {
 	theme: Theme;
@@ -97,14 +95,14 @@ export default function Edit( {
 		setAttributes( {
 			mediaId: media.id,
 			mediaUrl: media.url,
-			focalPoint: { x: 0.5, y: 0.5 },
+			focalPoint: CENTRE_FOCAL_POINT,
 		} );
 
 	const onRemove = () =>
 		setAttributes( {
 			mediaId: 0,
 			mediaUrl: '',
-			focalPoint: { x: 0.5, y: 0.5 },
+			focalPoint: CENTRE_FOCAL_POINT,
 		} );
 
 	return (
@@ -193,9 +191,7 @@ export default function Edit( {
 							src={ mediaUrl }
 							alt=""
 							style={ {
-								objectPosition: `${ focalPoint.x * 100 }% ${
-									focalPoint.y * 100
-								}%`,
+								objectPosition: focalPosition( focalPoint ),
 							} }
 						/>
 					</div>

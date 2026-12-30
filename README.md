@@ -1,29 +1,104 @@
 # measured-events
-A Wordpress powered CMS site for events company
 
-## Theme development
+The WordPress site for Measured, a UK event bar and event production company. It runs on a custom block theme, **Measured events**.
 
-The **Measured events** block theme lives in `app/public/wp-content/themes/measured-events/`.
-That folder is the deployable artefact: copy it as-is to any WordPress 6.5+ install.
-Source files and tooling live at the project root and compile **into** it; the
-compiled output is committed.
+## Requirements
+
+- **WordPress 6.6 or later.** It's built and tested on 7.2. 6.6 is the oldest version with what the build needs (React's JSX runtime and theme.json version 3).
+- **PHP 8.3 or later on the server.** The theme itself runs on 8.0+, but Contact Form 7 needs 8.3.
+- **Node 20** (see `.nvmrc`) and **Yarn 1**, for building the theme.
+- **PHP and Composer on your path**, only for `yarn lint:php`. Local's "Open site shell" provides both, or install PHP with Homebrew (`brew install php composer`).
+
+Locally the site runs in Local (by WP Engine). WordPress itself lives in `app/public`; only `wp-content` is in git, without plugins or uploads.
+
+## Getting started
 
 ```
-src/scss/     global styles (tokens, base, header, footer, utilities)
-src/ts/       global scripts (header menu, editor restrictions)
-src/blocks/   custom blocks (block.json, edit.tsx, render.php, *.scss, view.ts)
+yarn install
+composer install
+yarn build
 ```
 
-| Command             | What it does                                              |
-| ------------------- | --------------------------------------------------------- |
-| `yarn start`     | Watch and rebuild into the theme folder (with source maps) |
-| `yarn build`     | Production build: minified, no source maps                 |
-| `yarn lint`      | ESLint + Stylelint (WordPress configs)                     |
-| `yarn typecheck` | `tsc --noEmit`                                             |
-| `yarn format`    | Prettier (WordPress config) over `src/`                    |
+The compiled CSS and JavaScript aren't committed, so the theme won't work on a fresh clone until you've run `yarn build` (or `yarn start`).
 
-Run `yarn build` before committing so the theme folder never ships dev output.
-Design tokens live in `theme.json`; `src/scss/_tokens.scss` maps them to SCSS.
+## Project layout
+
+The deployable theme is `app/public/wp-content/themes/measured-events/`. Its PHP, templates and theme.json are edited in place. Its CSS and JavaScript are compiled from `src/` into two folders, which git ignores:
+
+- `build/blocks/`
+- `assets/dist/`
+
+```
+src/blocks/          custom blocks: block.json, edit.tsx, render.php, style.scss, view.ts
+src/blocks/shared/   editor code shared by blocks (variant control, media buttons, focal point)
+src/scss/            global styles: tokens, mixins, base, header, footer, contact form
+src/ts/              global scripts: header menu, contact form, editor settings
+src/ts/lib/          shared helpers (see "Shared code" below)
+src/graphics/        brand graphics (inlined by measured_events_graphic())
+src/icons/           UI icons (inlined by measured_events_icon())
+```
+
+## Commands
+
+| Command             | What it does |
+| ------------------- | ------------ |
+| `yarn start`        | Watch and rebuild into the theme folder (dev build with source maps). Restart it after changing `webpack.config.js`. |
+| `yarn build`        | Production build: minified, no source maps. |
+| `yarn package`      | Production build, then the installable theme zip in `dist/measured-events.zip`. |
+| `yarn lint`         | All linters: ESLint, Stylelint and PHP_CodeSniffer (WordPress coding standards). |
+| `yarn lint:js`      | ESLint (WordPress config). |
+| `yarn lint:style`   | Stylelint (WordPress config). |
+| `yarn lint:php`     | PHP_CodeSniffer: WordPress coding standards and PHP 8.0+ / WordPress 6.6+ compatibility (`phpcs.xml.dist`). |
+| `yarn lint:php:fix` | Fix what PHP_CodeSniffer can fix automatically. |
+| `yarn typecheck`    | `tsc --noEmit`. |
+| `yarn format`       | Prettier (WordPress config) over `src/`. |
+
+## Deploying
+
+Compiled assets are never committed, so a dev build from `yarn start` can't reach the repo or the live site. Deploy the production build, in one of two ways:
+
+- **From CI:** every push to `main` and every pull request runs `.github/workflows/ci.yml`. It lints, type-checks and builds, then attaches `measured-events-theme` (the theme zip) to the run, ready to upload in Appearance → Themes or to unzip on the server.
+- **From your machine:** run `yarn package` and upload `dist/measured-events.zip`.
+
+Plugins and uploads aren't in git: install and sync them on the server. The site uses Contact Form 7, Contact Form CFDB7, WP Mail SMTP, All in One SEO and Beautiful and Responsive Cookie Consent.
+
+## Blocks
+
+All custom blocks are in the "Measured" inserter category.
+
+| Block | Notes |
+| ----- | ----- |
+| Hero | Page hero, Default and Weddings variants. Its background image fades in once loaded. |
+| Homepage hero | Logo intro and the five-tile event directory. |
+| Panel | Content panel in five layouts. Three column uses Panel column blocks. |
+| Case study | Label, two Case study columns, statistics, four images and a quote. |
+| Previous work overview | Previous work items and Testimonials rows. |
+| Heading: Mask reveal | Heading and text over an image revealed from the centre on scroll. |
+| Video | Simple, Showreel and Mask reveal. |
+| Tabs | Two to five Tab blocks. |
+| Logo grid | Labelled grid of logos. |
+| Divider | Simple: a fine rule. Default and Weddings are placeholders for now. |
+| Rich text | Standard text editing. Core text blocks are only allowed here, in body text areas and in tabs. |
+| Blockquote | Scaffold only. |
+
+## Editor settings
+
+- **Site theme** (document sidebar): Dark (default), Light or Weddings. It sets the header and footer colours and fonts, saved in `measured_site_theme`. The stored value for Weddings is `custom`.
+- **Page background** (same panel): Dark (default), Light or Weddings, saved in `measured_html_background`.
+- Both preview on the editor canvas, and both are available for pages in the Site Editor.
+- **Page name and slug notes** around the title. Page titles aren't shown on the page: they name the page in the navigation and the CMS.
+- **Disable link** on Navigation links: the item shows as plain text, for pages that are "Coming soon".
+- **Header and footer** are template parts. The footer has been edited in the Site Editor to add the contact form, so it now lives in the database. Changes to `patterns/footer.php` won't show until the footer is reset in Appearance → Editor.
+
+## Shared code
+
+Use these rather than writing the same code again:
+
+- **`measured_events_image( $id, $args )`** (`inc/helpers.php`): every block image. It handles sizes, lazy or priority loading, alt text, decorative images, the focal point and an optional `<figure>` wrapper.
+- **`measured_events_focal_position( $focal )`** (PHP) and **`focalPosition()`** (`src/blocks/shared/focal-point.ts`): the same `object-position` on the front end and in the editor.
+- **`src/ts/lib/reveal.ts`**: `imageReady()` (loaded and decoded), `onScreen()` (first time in view) and `domReady()`, for front-end scripts.
+- **`src/ts/lib/editor-canvas.ts`**: `useEditorCanvas()` runs code against the editor canvas whenever it changes, for editor scripts. Use it instead of polling.
+- **SCSS:** see the next section.
 
 ## Design tokens and text styles
 

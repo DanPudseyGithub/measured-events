@@ -28,27 +28,14 @@ if ( '' === trim( wp_strip_all_tags( $measured_heading ) ) && '' === $measured_b
 	return;
 }
 
-$measured_image = '';
-
-if ( $measured_media ) {
-	$measured_image = wp_get_attachment_image(
-		$measured_media,
-		'full',
-		false,
-		array(
-			'class'    => 'measured-heading-reveal__image',
-			'alt'      => '',
-			'sizes'    => '100vw',
-			'loading'  => 'lazy',
-			'decoding' => 'async',
-			'style'    => sprintf(
-				'object-position:%s%% %s%%',
-				round( ( isset( $measured_focal['x'] ) ? (float) $measured_focal['x'] : 0.5 ) * 100, 2 ),
-				round( ( isset( $measured_focal['y'] ) ? (float) $measured_focal['y'] : 0.5 ) * 100, 2 )
-			),
-		)
-	);
-}
+$measured_image = measured_events_image(
+	$measured_media,
+	array(
+		'class' => 'measured-heading-reveal__image',
+		'alt'   => '',
+		'focal' => $measured_focal,
+	)
+);
 
 $measured_classes = array(
 	'measured-heading-reveal',

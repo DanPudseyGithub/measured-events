@@ -7,9 +7,12 @@
 	"scripts": {
 		"build": "wp-scripts build --webpack-src-dir=src/blocks",
 		"start": "wp-scripts start --webpack-src-dir=src/blocks",
-		"lint": "yarn lint:js && yarn lint:style",
+		"package": "yarn build && rm -rf dist && mkdir dist && cd app/public/wp-content/themes && zip -qr ../../../../dist/measured-events.zip measured-events -x '*.DS_Store' '*.map'",
+		"lint": "yarn lint:js && yarn lint:style && yarn lint:php",
 		"lint:js": "wp-scripts lint-js src",
 		"lint:style": "wp-scripts lint-style \"src/**/*.scss\"",
+		"lint:php": "vendor/bin/phpcs",
+		"lint:php:fix": "vendor/bin/phpcbf",
 		"typecheck": "tsc --noEmit",
 		"format": "wp-scripts format src"
 	},

@@ -42,44 +42,26 @@ $measured_content = trim( $content );
  *
  * @param int    $id    Attachment ID.
  * @param string $sizes Sizes attribute.
- * @param string $class Extra class for the <figure>.
+ * @param string $class_name Extra class for the <figure>.
  * @return string
  */
-$measured_media = static function ( int $id, string $sizes, string $class = '' ): string {
-	if ( ! $id ) {
-		return '';
-	}
+$measured_media = static fn ( int $id, string $sizes, string $class_name = '' ): string => measured_events_image(
+	$id,
+	array(
+		'class'  => 'measured-panel__image',
+		'sizes'  => $sizes,
+		'figure' => trim( 'measured-panel__media ' . $class_name ),
+	)
+);
 
-	$image = wp_get_attachment_image(
-		$id,
-		'full',
-		false,
-		array(
-			'class'   => 'measured-panel__image',
-			'loading' => 'lazy',
-			'sizes'   => $sizes,
-		)
-	);
-
-	if ( ! $image ) {
-		return '';
-	}
-
-	return sprintf(
-		'<figure class="%s">%s</figure>',
-		esc_attr( trim( 'measured-panel__media ' . $class ) ),
-		$image
-	);
-};
-
-$measured_heading_html = static function ( string $heading, string $class = '' ): string {
+$measured_heading_html = static function ( string $heading, string $class_name = '' ): string {
 	if ( '' === $heading ) {
 		return '';
 	}
 
 	return sprintf(
 		'<h2 class="%s">%s</h2>',
-		esc_attr( trim( 'measured-panel__heading ' . $class ) ),
+		esc_attr( trim( 'measured-panel__heading ' . $class_name ) ),
 		wp_kses_post( $heading )
 	);
 };
@@ -144,7 +126,7 @@ switch ( $measured_variant ) {
 
 	// -- One column -----------------------------------------------------------
 	case 'one-column':
-		$measured_items = array_values(
+		$measured_items        = array_values(
 			array_filter(
 				array_map( 'strval', (array) ( $attributes['listItems'] ?? array() ) ),
 				static fn( string $item ): bool => '' !== trim( wp_strip_all_tags( $item ) )

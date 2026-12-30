@@ -12,27 +12,12 @@
  * (data-pace, pixels per second) holds whatever the words.
  */
 
+import { domReady, imageReady } from '../../ts/lib/reveal';
+
 const SELECTOR = '.measured-hero__image:not(.is-loaded)';
 
-function reveal( image: HTMLImageElement ): void {
-	image.classList.add( 'is-loaded' );
-}
-
 function whenLoaded( image: HTMLImageElement ): void {
-	const show = (): void => {
-		// decode() resolves once the image is ready to paint without jank.
-		image
-			.decode()
-			.catch( () => undefined )
-			.then( () => reveal( image ) );
-	};
-
-	if ( image.complete && image.naturalWidth > 0 ) {
-		show();
-		return;
-	}
-
-	image.addEventListener( 'load', show, { once: true } );
+	imageReady( image ).then( () => image.classList.add( 'is-loaded' ) );
 }
 
 const RIBBON = '.measured-hero__ribbon';
@@ -91,11 +76,4 @@ function initAll(): void {
 	}
 }
 
-if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', initAll );
-} else {
-	initAll();
-}
-
-// Module scope (keeps this file's names out of the global scope).
-export {};
+domReady( initAll );

@@ -23,13 +23,17 @@
 import { SelectControl } from '@wordpress/components';
 import { store as coreStore, useEntityProp } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
-import { useEffect } from '@wordpress/element';
 import {
 	PluginDocumentSettingPanel,
 	store as editorStore,
 } from '@wordpress/editor';
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
+
+/**
+ * Internal dependencies
+ */
+import { useEditorCanvas } from './lib/editor-canvas';
 
 const META_KEY = 'measured_site_theme';
 const BACKGROUND_META_KEY = 'measured_html_background';
@@ -59,33 +63,19 @@ type Meta = Record< string, unknown > & {
 };
 
 /**
- * The editor canvas body: inside the iframe, or the wrapper when the editor
- * is not iframed (e.g. with meta boxes).
- */
-function getCanvasBody(): HTMLElement | null {
-	const iframe = document.querySelector< HTMLIFrameElement >(
-		'iframe[name="editor-canvas"]'
-	);
-
-	return (
-		iframe?.contentDocument?.body ??
-		document.querySelector< HTMLElement >( '.editor-styles-wrapper' )
-	);
-}
-
-/**
  * Keep the site-theme class on the editor canvas in step with the setting.
- * The canvas can appear (or be replaced) after the editor loads, so keep
- * checking until it exists and re-apply when it changes.
+ * The class goes on the canvas <body>, or on the canvas wrapper when the
+ * editor is not iframed (e.g. with meta boxes).
  *
  * @param theme Theme slug.
  */
 function useCanvasThemeClass( theme: string ): void {
-	useEffect( () => {
-		const className = `site-theme-${ theme }`;
-
-		const apply = () => {
-			const body = getCanvasBody();
+	useEditorCanvas(
+		( { doc, iframed } ) => {
+			const className = `site-theme-${ theme }`;
+			const body = iframed
+				? doc.body
+				: doc.querySelector< HTMLElement >( '.editor-styles-wrapper' );
 
 			if ( ! body || body.classList.contains( className ) ) {
 				return;
@@ -95,13 +85,9 @@ function useCanvasThemeClass( theme: string ): void {
 				body.classList.remove( `site-theme-${ name }` )
 			);
 			body.classList.add( className );
-		};
-
-		apply();
-		const timer = window.setInterval( apply, 500 );
-
-		return () => window.clearInterval( timer );
-	}, [ theme ] );
+		},
+		[ theme ]
+	);
 }
 
 /**
@@ -112,29 +98,21 @@ function useCanvasThemeClass( theme: string ): void {
  * @param background Background slug, or '' for the default.
  */
 function useCanvasBackgroundClass( background: string ): void {
-	useEffect( () => {
-		const apply = () => {
-			const html = document.querySelector< HTMLIFrameElement >(
-				'iframe[name="editor-canvas"]'
-			)?.contentDocument?.documentElement;
-
-			if ( ! html ) {
+	useEditorCanvas(
+		( { doc, iframed } ) => {
+			if ( ! iframed ) {
 				return;
 			}
 
 			BACKGROUNDS.forEach( ( name ) =>
-				html.classList.toggle(
+				doc.documentElement.classList.toggle(
 					`html-background-${ name }`,
-					background === name
+					name === background
 				)
 			);
-		};
-
-		apply();
-		const timer = window.setInterval( apply, 500 );
-
-		return () => window.clearInterval( timer );
-	}, [ background ] );
+		},
+		[ background ]
+	);
 }
 
 function SiteThemePanel(): JSX.Element | null {

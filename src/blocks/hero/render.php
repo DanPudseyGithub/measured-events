@@ -44,28 +44,16 @@ foreach ( $measured_wedding ? array() : array_slice( (array) ( $attributes['pill
 }
 
 // Background image (fades in once fully loaded: see view.ts).
-$measured_image = '';
-
-if ( $measured_media ) {
-	$measured_x = isset( $measured_focal['x'] ) ? (float) $measured_focal['x'] : 0.5;
-	$measured_y = isset( $measured_focal['y'] ) ? (float) $measured_focal['y'] : 0.5;
-
-	$measured_image = wp_get_attachment_image(
-		$measured_media,
-		'full',
-		false,
-		array(
-			'class'         => 'measured-hero__image',
-			'alt'           => '',
-			'aria-hidden'   => 'true',
-			'sizes'         => '100vw',
-			'loading'       => 'eager',
-			'fetchpriority' => 'high',
-			'decoding'      => 'async',
-			'style'         => sprintf( 'object-position:%s%% %s%%', round( $measured_x * 100, 2 ), round( $measured_y * 100, 2 ) ),
-		)
-	);
-}
+$measured_image = measured_events_image(
+	$measured_media,
+	array(
+		'class'    => 'measured-hero__image',
+		'alt'      => '',
+		'hidden'   => true,
+		'priority' => true,
+		'focal'    => $measured_focal,
+	)
+);
 
 // Ribbon (Weddings): the words, then enough copies of them to fill a wide
 // screen. The track holds two identical groups and moves by one group's
@@ -85,14 +73,14 @@ if ( $measured_wedding ) {
 	);
 
 	if ( $measured_words ) {
-		$measured_speed  = measured_events_enum_attribute( $attributes, $block, 'ribbonSpeed' );
-		$measured_pace   = array(
+		$measured_speed = measured_events_enum_attribute( $attributes, $block, 'ribbonSpeed' );
+		$measured_pace  = array(
 			'slow'   => 40,
 			'medium' => 80,
 			'fast'   => 140,
 		)[ $measured_speed ];
-		$measured_set    = '';
-		$measured_width  = 0;
+		$measured_set   = '';
+		$measured_width = 0;
 
 		foreach ( $measured_words as $measured_word ) {
 			$measured_set .= '<span class="measured-hero__ribbon-word">' . esc_html( $measured_word ) . '</span><span class="measured-hero__ribbon-dot"></span>';

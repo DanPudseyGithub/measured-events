@@ -88,21 +88,16 @@ if ( '' === $measured_label ) {
 		: __( 'Play video', 'measured-events' );
 }
 
-$measured_poster = $measured_poster_id
-	? wp_get_attachment_image(
-		$measured_poster_id,
-		'full',
-		false,
-		array(
-			'class'   => 'measured-video__poster',
-			'alt'     => '',
-			'loading' => 'lazy',
-			'sizes'   => 'showreel' === $measured_variant
-				? '(min-width: 1440px) 1392px, calc(100vw - 48px)'
-				: '(min-width: 1128px) 1080px, calc(100vw - 48px)',
-		)
+$measured_poster = measured_events_image(
+	$measured_poster_id,
+	array(
+		'class' => 'measured-video__poster',
+		'alt'   => '',
+		'sizes' => 'showreel' === $measured_variant
+			? '(min-width: 1440px) 1392px, calc(100vw - 48px)'
+			: '(min-width: 1128px) 1080px, calc(100vw - 48px)',
 	)
-	: '';
+);
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => implode( ' ', $measured_classes ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<div class="measured-video__frame">

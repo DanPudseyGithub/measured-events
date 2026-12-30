@@ -18,10 +18,15 @@
  * WordPress dependencies
  */
 import { useDispatch, useSelect } from '@wordpress/data';
-import { createPortal, useEffect, useState } from '@wordpress/element';
+import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
 import { store as editorStore } from '@wordpress/editor';
 import { __, sprintf } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
+
+/**
+ * Internal dependencies
+ */
+import { useEditorCanvas } from './lib/editor-canvas';
 
 // Post types whose title isn't shown as a heading on the page.
 const CMS_ONLY_TITLE = new Set( [ 'page' ] );
@@ -64,67 +69,63 @@ function decodeSlug( slug: string ): string {
 	}
 }
 
-function getTitle(): HTMLElement | null {
-	const iframe = document.querySelector< HTMLIFrameElement >(
-		'iframe[name="editor-canvas"]'
-	);
-	const root = iframe?.contentDocument ?? document;
-
-	return root.querySelector< HTMLElement >(
-		'.editor-visual-editor__post-title-wrapper .editor-post-title'
-	);
-}
+const TITLE = '.editor-visual-editor__post-title-wrapper .editor-post-title';
 
 /**
  * Keep a host element before and after the title, and return them.
  */
 function useTitleHosts(): Hosts {
 	const [ hosts, setHosts ] = useState< Hosts >( null );
+	const current = useRef< Hosts >( null );
 
-	useEffect( () => {
-		let current: Hosts = null;
+	useEditorCanvas( ( { doc } ) => {
+		const title = doc.querySelector< HTMLElement >( TITLE );
+		const attached = current.current;
 
-		const attach = () => {
-			const title = getTitle();
+		if (
+			attached &&
+			title &&
+			attached.before.nextElementSibling === title &&
+			attached.after.previousElementSibling === title
+		) {
+			return;
+		}
 
-			if (
-				current &&
-				title &&
-				current.before.nextElementSibling === title &&
-				current.after.previousElementSibling === title
-			) {
-				return;
-			}
+		if ( ! attached && ! title ) {
+			return;
+		}
 
-			current?.before.remove();
-			current?.after.remove();
-			current = null;
+		attached?.before.remove();
+		attached?.after.remove();
+		current.current = null;
 
-			if ( title ) {
-				const make = ( position: string ) => {
-					const el = title.ownerDocument.createElement( 'div' );
-					el.className = `measured-title-meta measured-title-meta--${ position }`;
-					el.contentEditable = 'false';
-					return el;
-				};
+		if ( title ) {
+			const make = ( position: string ) => {
+				const el = title.ownerDocument.createElement( 'div' );
+				el.className = `measured-title-meta measured-title-meta--${ position }`;
+				el.contentEditable = 'false';
+				return el;
+			};
 
-				current = { before: make( 'before' ), after: make( 'after' ) };
-				title.before( current.before );
-				title.after( current.after );
-			}
+			current.current = {
+				before: make( 'before' ),
+				after: make( 'after' ),
+			};
+			title.before( current.current.before );
+			title.after( current.current.after );
+		}
 
-			setHosts( current );
-		};
-
-		attach();
-		const timer = window.setInterval( attach, 500 );
-
-		return () => {
-			window.clearInterval( timer );
-			current?.before.remove();
-			current?.after.remove();
-		};
+		setHosts( current.current );
 	}, [] );
+
+	// Take the hosts out when the editor closes.
+	useEffect(
+		() => () => {
+			current.current?.before.remove();
+			current.current?.after.remove();
+		},
+		[]
+	);
 
 	return hosts;
 }

@@ -57,30 +57,14 @@ if ( ! $measured_has_text( $measured_label ) && '' === $measured_columns && ! $m
  * @param string $slot  Slot modifier: large, narrow or wide.
  * @param string $sizes Sizes attribute.
  */
-$measured_image = static function ( int $index, string $slot, string $sizes ) use ( $measured_images ): string {
-	$id = $measured_images[ $index ] ?? 0;
-
-	if ( ! $id ) {
-		return '';
-	}
-
-	$image = wp_get_attachment_image(
-		$id,
-		'full',
-		false,
-		array(
-			'class'   => 'measured-case-study__image',
-			'loading' => 'lazy',
-			'sizes'   => $sizes,
-		)
-	);
-
-	return $image ? sprintf(
-		'<figure class="measured-case-study__media measured-case-study__media--%1$s">%2$s</figure>',
-		esc_attr( $slot ),
-		$image
-	) : '';
-};
+$measured_image = static fn ( int $index, string $slot, string $sizes ): string => measured_events_image(
+	(int) ( $measured_images[ $index ] ?? 0 ),
+	array(
+		'class'  => 'measured-case-study__image',
+		'sizes'  => $sizes,
+		'figure' => 'measured-case-study__media measured-case-study__media--' . $slot,
+	)
+);
 
 // Slot widths in the 1148px content column (Figma), full width when stacked.
 $measured_sizes = static fn( int $width ): string => sprintf(
@@ -139,10 +123,10 @@ $measured_bottom = $measured_image( 2, 'narrow', $measured_sizes( 420 ) ) . $mea
 			<?php if ( '' !== $measured_top . $measured_bottom ) : ?>
 				<div class="measured-case-study__gallery">
 					<?php if ( '' !== $measured_top ) : ?>
-						<div class="measured-case-study__gallery-row measured-case-study__gallery-row--top"><?php echo $measured_top; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from wp_get_attachment_image(). ?></div>
+						<div class="measured-case-study__gallery-row measured-case-study__gallery-row--top"><?php echo $measured_top; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by measured_events_image(). ?></div>
 					<?php endif; ?>
 					<?php if ( '' !== $measured_bottom ) : ?>
-						<div class="measured-case-study__gallery-row measured-case-study__gallery-row--bottom"><?php echo $measured_bottom; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from wp_get_attachment_image(). ?></div>
+						<div class="measured-case-study__gallery-row measured-case-study__gallery-row--bottom"><?php echo $measured_bottom; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by measured_events_image(). ?></div>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

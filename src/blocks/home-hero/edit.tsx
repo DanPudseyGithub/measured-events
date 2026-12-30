@@ -28,17 +28,15 @@ import {
 	plainText,
 	useRequiredFields,
 	type Media,
+	CENTRE_FOCAL_POINT,
+	focalPosition,
+	type FocalPoint,
 } from '../shared';
 
 interface Tile {
 	title: string;
 	text: string;
 	pageId: number;
-}
-
-interface FocalPoint {
-	x: number;
-	y: number;
 }
 
 interface Attributes extends Record< string, unknown > {
@@ -242,6 +240,7 @@ export default function Edit( {
 								setAttributes( {
 									mediaId: media.id,
 									mediaUrl: media.url,
+									focalPoint: CENTRE_FOCAL_POINT,
 								} )
 							}
 							onRemove={ () =>
@@ -262,9 +261,7 @@ export default function Edit( {
 							src={ mediaUrl }
 							alt=""
 							style={ {
-								objectPosition: `${ focalPoint.x * 100 }% ${
-									focalPoint.y * 100
-								}%`,
+								objectPosition: focalPosition( focalPoint ),
 							} }
 						/>
 					) }

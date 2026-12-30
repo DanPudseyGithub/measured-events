@@ -10,6 +10,8 @@
  * is skipped (see style.scss).
  */
 
+import { domReady, onScreen } from '../../ts/lib/reveal';
+
 const SELECTOR = '.wp-block-measured-video';
 const REDUCED_MOTION = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 
@@ -88,21 +90,11 @@ function initMaskReveal( element: HTMLElement ): void {
 	video.pause();
 	element.classList.add( 'is-waiting' );
 
-	const observer = new IntersectionObserver(
-		( entries ) => {
-			if ( ! entries.some( ( entry ) => entry.isIntersecting ) ) {
-				return;
-			}
-
-			observer.disconnect();
-			element.classList.remove( 'is-waiting' );
-			element.classList.add( 'is-revealed' );
-			setPaused( false );
-		},
-		{ threshold: 0.35 }
-	);
-
-	observer.observe( element );
+	onScreen( element ).then( () => {
+		element.classList.remove( 'is-waiting' );
+		element.classList.add( 'is-revealed' );
+		setPaused( false );
+	} );
 }
 
 function initVideo( element: HTMLElement ): void {
@@ -123,11 +115,4 @@ function initAll(): void {
 	document.querySelectorAll< HTMLElement >( SELECTOR ).forEach( initVideo );
 }
 
-if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', initAll );
-} else {
-	initAll();
-}
-
-// Module scope (keeps this file's names out of the global scope).
-export {};
+domReady( initAll );

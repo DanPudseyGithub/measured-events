@@ -104,16 +104,13 @@ $measured_wrapper = get_block_wrapper_attributes(
 				?>
 				<li class="measured-logo-grid__item">
 					<?php
-					echo wp_get_attachment_image(
-						$measured_id,
-						'medium_large',
-						false,
+					echo measured_events_image( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup.
+						(int) $measured_id,
 						array(
-							'class'    => 'measured-logo-grid__logo',
-							'alt'      => $measured_alt,
-							'sizes'    => $measured_sizes,
-							'loading'  => 'lazy',
-							'decoding' => 'async',
+							'class' => 'measured-logo-grid__logo',
+							'alt'   => $measured_alt,
+							'sizes' => $measured_sizes,
+							'size'  => 'medium_large',
 						)
 					);
 					?>

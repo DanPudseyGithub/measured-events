@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="Measured events">
+	<description>WordPress coding standards for the Measured events theme.</description>
+
+	<!-- Theme PHP, and the block templates in src (copied into build/ by webpack). -->
+	<file>app/public/wp-content/themes/measured-events</file>
+	<file>src/blocks</file>
+
+	<!-- Compiled output: copies of src/blocks, and webpack's .asset.php files. -->
+	<exclude-pattern>app/public/wp-content/themes/measured-events/build/*</exclude-pattern>
+	<exclude-pattern>app/public/wp-content/themes/measured-events/assets/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+	<arg name="cache" value=".phpcs-cache"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- Check the code still runs on the oldest PHP and WordPress the theme supports. -->
+	<config name="testVersion" value="8.0-"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="measured-events"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="measured_events"/>
+				<element value="MEASURED_EVENTS"/>
+				<element value="measured"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

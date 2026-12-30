@@ -30,6 +30,9 @@ import {
 	RequiredFieldsNotice,
 	useRequiredFields,
 	type Option,
+	CENTRE_FOCAL_POINT,
+	focalPosition,
+	type FocalPoint,
 } from '../shared';
 
 type Variant = 'default' | 'weddings';
@@ -39,11 +42,6 @@ type Speed = 'slow' | 'medium' | 'fast';
 interface Pillar {
 	label: string;
 	text: string;
-}
-
-interface FocalPoint {
-	x: number;
-	y: number;
 }
 
 interface Attributes extends Record< string, unknown > {
@@ -251,14 +249,14 @@ export default function Edit( {
 		setAttributes( {
 			mediaId: media.id,
 			mediaUrl: media.url,
-			focalPoint: { x: 0.5, y: 0.5 },
+			focalPoint: CENTRE_FOCAL_POINT,
 		} );
 
 	const onRemoveMedia = () =>
 		setAttributes( {
 			mediaId: 0,
 			mediaUrl: '',
-			focalPoint: { x: 0.5, y: 0.5 },
+			focalPoint: CENTRE_FOCAL_POINT,
 		} );
 
 	const setPillarCount = ( count: number ) => {
@@ -478,9 +476,7 @@ export default function Edit( {
 							src={ mediaUrl }
 							alt=""
 							style={ {
-								objectPosition: `${ focalPoint.x * 100 }% ${
-									focalPoint.y * 100
-								}%`,
+								objectPosition: focalPosition( focalPoint ),
 							} }
 						/>
 					</div>

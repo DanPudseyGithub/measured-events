@@ -3,14 +3,11 @@
  */
 import { initHeaderMenus } from './header';
 import { initContactForms } from './contact-form';
+import { domReady } from './lib/reveal';
 
 const init = () => {
 	initHeaderMenus();
 	initContactForms();
 };
 
-if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', init );
-} else {
-	init();
-}
+domReady( init );

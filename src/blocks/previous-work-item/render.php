@@ -34,26 +34,15 @@ $measured_tags = array_slice(
 	6
 );
 
-$measured_image = '';
-
-if ( $measured_media ) {
-	$measured_x = isset( $measured_focal['x'] ) ? (float) $measured_focal['x'] : 0.5;
-	$measured_y = isset( $measured_focal['y'] ) ? (float) $measured_focal['y'] : 0.5;
-
-	$measured_image = wp_get_attachment_image(
-		$measured_media,
-		'full',
-		false,
-		array(
-			'class'    => 'measured-previous-work-item__image',
-			// 894px at 1440 and up, 68% of the item from desktop, full width below.
-			'sizes'    => '(min-width: 1440px) 894px, (min-width: 1024px) 62vw, 100vw',
-			'loading'  => 'lazy',
-			'decoding' => 'async',
-			'style'    => sprintf( 'object-position:%s%% %s%%', round( $measured_x * 100, 2 ), round( $measured_y * 100, 2 ) ),
-		)
-	);
-}
+$measured_image = measured_events_image(
+	$measured_media,
+	array(
+		'class' => 'measured-previous-work-item__image',
+		// 894px at 1440 and up, 68% of the item from desktop, full width below.
+		'sizes' => '(min-width: 1440px) 894px, (min-width: 1024px) 62vw, 100vw',
+		'focal' => $measured_focal,
+	)
+);
 
 $measured_classes = array(
 	'measured-previous-work-item',

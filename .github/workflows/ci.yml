@@ -1,0 +1,40 @@
+# Lint, type-check and build the theme on every push and pull request, and
+# keep the installable theme zip (production build) as a download.
+#
+# Compiled assets aren't committed (see .gitignore), so deploy from the zip
+# this workflow produces, or from `yarn package` locally.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - run: yarn install --frozen-lockfile
+      - run: composer install --no-interaction --no-progress
+
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-events-theme
+          path: dist/measured-events.zip

@@ -31,14 +31,12 @@ import {
 	useRequiredFields,
 	type Media,
 	type Option,
+	CENTRE_FOCAL_POINT,
+	focalPosition,
+	type FocalPoint,
 } from '../shared';
 
 type Layout = 'text-left' | 'text-right';
-
-interface FocalPoint {
-	x: number;
-	y: number;
-}
 
 interface Attributes extends Record< string, unknown > {
 	layout: Layout;
@@ -98,7 +96,7 @@ export default function Edit( {
 		setAttributes( {
 			mediaId: media.id,
 			mediaUrl: media.url,
-			focalPoint: { x: 0.5, y: 0.5 },
+			focalPoint: CENTRE_FOCAL_POINT,
 		} );
 
 	const blockProps = useBlockProps( {
@@ -240,9 +238,7 @@ export default function Edit( {
 							src={ mediaUrl }
 							alt=""
 							style={ {
-								objectPosition: `${ focalPoint.x * 100 }% ${
-									focalPoint.y * 100
-								}%`,
+								objectPosition: focalPosition( focalPoint ),
 							} }
 						/>
 					) : (
