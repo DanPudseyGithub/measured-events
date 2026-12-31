@@ -113,6 +113,13 @@
 		height: 36px;
 	}
 
+	// Showreel, playing: the frame takes the video's own shape (view.ts sets
+	// aspect-ratio and animates the height), no taller than the screen.
+	&.is-fitted .measured-video__frame {
+		min-height: 0;
+		max-height: calc(100svh - 48px);
+	}
+
 	// Playing: the player replaces the poster, scrim and button.
 	&.is-playing {
 

@@ -2,7 +2,9 @@
  * Video: front-end behaviour.
  *
  * Simple / Showreel: the "Play" button hides the poster and plays the video
- * in place, with native controls, and moves focus to the player.
+ * in place, with native controls, and moves focus to the player. Showreel:
+ * the frame then grows from the poster's banner shape to the video's own
+ * shape at full width, once the video's size is known (it isn't preloaded).
  *
  * Mask reveal: the background video is revealed (CSS clip-path, .is-revealed)
  * the first time the block scrolls into view. A pause button stops the moving
@@ -30,9 +32,79 @@ function initPlayer( element: HTMLElement ): void {
 	button.addEventListener( 'click', () => {
 		element.classList.add( 'is-playing' );
 		video.focus();
+		// Play inside the click, so the browser allows sound.
 		video.play().catch( () => {
 			// Autoplay with sound refused: the native controls are showing.
 		} );
+
+		if ( element.classList.contains( 'measured-video--showreel' ) ) {
+			videoSize( video ).then( ( size ) => {
+				if ( size ) {
+					fitFrame( element, size );
+				}
+			} );
+		}
+	} );
+}
+
+type Size = { width: number; height: number };
+
+/**
+ * The video's size, once its metadata has loaded (null if it fails).
+ *
+ * @param video Video element.
+ */
+function videoSize( video: HTMLVideoElement ): Promise< Size | null > {
+	const read = (): Size | null =>
+		video.videoWidth > 0 && video.videoHeight > 0
+			? { width: video.videoWidth, height: video.videoHeight }
+			: null;
+
+	if ( video.readyState >= HTMLMediaElement.HAVE_METADATA ) {
+		return Promise.resolve( read() );
+	}
+
+	return new Promise( ( resolve ) => {
+		video.addEventListener( 'loadedmetadata', () => resolve( read() ), {
+			once: true,
+		} );
+		video.addEventListener( 'error', () => resolve( null ), {
+			once: true,
+		} );
+	} );
+}
+
+/**
+ * Grow (or shrink) the frame to the video's shape, animating its height.
+ * The new shape is set as aspect-ratio, so it holds when the window is
+ * resized; the CSS caps the height at the viewport (style.scss).
+ *
+ * @param element Video block.
+ * @param size    Video size.
+ */
+function fitFrame( element: HTMLElement, size: Size ): void {
+	const frame = element.querySelector< HTMLElement >(
+		'.measured-video__frame'
+	);
+
+	if ( ! frame ) {
+		return;
+	}
+
+	const from = frame.getBoundingClientRect().height;
+
+	frame.style.aspectRatio = `${ size.width } / ${ size.height }`;
+	element.classList.add( 'is-fitted' );
+
+	const to = frame.getBoundingClientRect().height;
+
+	if ( REDUCED_MOTION.matches || Math.abs( to - from ) < 1 ) {
+		return;
+	}
+
+	frame.animate( [ { height: `${ from }px` }, { height: `${ to }px` } ], {
+		duration: 600,
+		easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 	} );
 }
 
