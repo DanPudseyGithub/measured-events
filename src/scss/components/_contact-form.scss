@@ -37,6 +37,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	}
 
 	.screen-reader-response {
+
 		@include visually-hidden;
 	}
 
@@ -249,6 +250,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	}
 
 	&:focus-visible {
+
 		@include focus-ring(var(--measured-form-cta-border));
 	}
 
@@ -280,6 +282,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 }
 
 @keyframes measured-form-spin {
+
 	to {
 		transform: rotate(1turn);
 	}
@@ -296,6 +299,7 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	border: 1px solid var(--measured-form-text);
 
 	&:where(.wpcf7-response-output) {
+
 		&:empty,
 		.init &,
 		.submitting &,

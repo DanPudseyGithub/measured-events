@@ -1,0 +1,11 @@
+# SCSS is formatted by Stylelint (`npx stylelint "src/**/*.scss" --fix`), not
+# Prettier: Prettier removes blank lines that the WordPress Stylelint rules
+# require, which then fails `yarn lint` and CI.
+*.scss
+
+# Compiled and third-party files
+node_modules/
+vendor/
+dist/
+app/public/wp-content/themes/measured-events/build/
+app/public/wp-content/themes/measured-events/assets/dist/
