@@ -143,6 +143,11 @@ Write each field in the form editor (Contact → Contact Forms) like this, so it
 </div>
 ```
 
-**Emails.** The notification email Measured receives is in `docs/emails/contact-form-notification.html`. Paste it into the form's Mail tab → Message body, with "Use HTML content type" ticked. The live copy lives in the CMS, so keep this file in step with it. The theme keeps line breaks in the message (`inc/contact-form.php`), because it turns CF7's automatic paragraphs off.
+**Emails.** Both emails are in `docs/emails/`, ready to paste into the form's Message body fields with "Use HTML content type" ticked:
+
+- `contact-form-notification.html`: the email Measured receives (Mail tab).
+- `contact-form-autoresponder.html`: the reply the sender receives (Mail (2) tab).
+
+The live copies live in the CMS, so keep these files in step with them. The theme keeps line breaks in the message (`inc/contact-form.php`), because it turns CF7's automatic paragraphs off.
 
 Styles: `src/scss/components/_contact-form.scss`. The theme turns off CF7's own stylesheet and its automatic `<p>`/`<br>` tags (`inc/contact-form.php`).

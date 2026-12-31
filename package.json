@@ -1,6 +1,6 @@
 {
 	"name": "measured-events",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "Build tooling for the Measured events WordPress block theme. Compiles into app/public/wp-content/themes/measured-events.",
 	"license": "GPL-2.0-or-later",
