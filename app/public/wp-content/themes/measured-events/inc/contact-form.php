@@ -53,3 +53,48 @@ function measured_events_mail_line_breaks( $replaced, $submitted, $html, $mail_t
 	return $replaced;
 }
 add_filter( 'wpcf7_mail_tag_replaced', 'measured_events_mail_line_breaks', 10, 4 );
+
+/**
+ * Reject names that contain a link or an email address.
+ *
+ * The name goes into the autoresponder's subject and heading, which are sent
+ * to whatever address the visitor enters. Spammers put links in the name to
+ * use the autoresponder to send them on. Real names never contain links.
+ *
+ * @param WPCF7_Validation $result Validation result.
+ * @param WPCF7_FormTag[]  $tags   The form's tags.
+ * @return WPCF7_Validation
+ */
+function measured_events_validate_name( $result, $tags ) {
+	$submission = WPCF7_Submission::get_instance();
+
+	if ( ! $submission ) {
+		return $result;
+	}
+
+	foreach ( $tags as $tag ) {
+		if ( 'your-name' !== $tag->name || 'text' !== $tag->basetype || ! $result->is_valid( $tag->name ) ) {
+			continue;
+		}
+
+		if ( measured_events_contains_link( (string) $submission->get_posted_data( $tag->name ) ) ) {
+			$result->invalidate( $tag, __( 'Please enter your name without links or email addresses.', 'measured-events' ) );
+		}
+	}
+
+	return $result;
+}
+add_filter( 'wpcf7_validate', 'measured_events_validate_name', 20, 2 );
+
+/**
+ * Whether text contains a link, a web address or an email address.
+ *
+ * @param string $text Text to check.
+ * @return bool
+ */
+function measured_events_contains_link( string $text ): bool {
+	return 1 === preg_match(
+		'~https?:|://|www\.|@|\b[a-z0-9-]+\.(?:com|net|org|io|co|uk|ru|cn|xyz|top|info|biz|online|site|shop|store|link|click|app|me|ly)\b~i',
+		$text
+	);
+}

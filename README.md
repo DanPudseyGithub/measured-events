@@ -148,6 +148,8 @@ Write each field in the form editor (Contact → Contact Forms) like this, so it
 - `contact-form-notification.html`: the email Measured receives (Mail tab).
 - `contact-form-autoresponder.html`: the reply the sender receives (Mail (2) tab).
 
-The live copies live in the CMS, so keep these files in step with them. The theme keeps line breaks in the message (`inc/contact-form.php`), because it turns CF7's automatic paragraphs off.
+The live copies live in the CMS, so keep these files in step with them. Their images (the white logo as PNG, and the button arrow) ship in the theme's `assets/images/`, and the templates load them from `[_site_url]`, so they work on any environment once the theme is deployed. Paste the templates while logged in as an administrator: for other users, CF7 filters the HTML and can strip the `<style>` block that loads the Outfit font. The theme keeps line breaks in the message (`inc/contact-form.php`), because it turns CF7's automatic paragraphs off.
+
+**Spam protection.** Cloudflare Turnstile blocks most bots. The theme also rejects a name that contains a link or an email address (`inc/contact-form.php`), because the name appears in the autoresponder that goes to whatever address is entered. For the same reason, the autoresponder doesn't repeat the visitor's message.
 
 Styles: `src/scss/components/_contact-form.scss`. The theme turns off CF7's own stylesheet and its automatic `<p>`/`<br>` tags (`inc/contact-form.php`).
