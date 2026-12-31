@@ -269,8 +269,12 @@
 			--tile-background-hover: #{$color-blood};
 			--tile-accent-hover: #{$color-straw};
 
-			min-height: 574px;
-			padding: 29px 30px 30px;
+			// Phones: the same size as the other tiles. Being first, and in
+			// the feature colours, already makes it the lead choice.
+			@include from(tablet) {
+				min-height: 574px;
+				padding: 29px 30px 30px;
+			}
 		}
 
 		&--brands {
@@ -326,9 +330,12 @@
 		}
 
 		.measured-home-hero__tile--feature & {
-			top: 101px;
-			left: 49px;
-			width: min(418px, 100% - 54px);
+
+			@include from(tablet) {
+				top: 101px;
+				left: 49px;
+				width: min(418px, 100% - 54px);
+			}
 		}
 	}
 
