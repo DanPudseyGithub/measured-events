@@ -7,7 +7,11 @@
 @use "../tokens" as *;
 @use "../mixins" as *;
 
-.site-footer {
+// The footer, or the editor canvas while the Footer part is edited on its own
+// in the Site Editor (body class from src/ts/template-part-canvas.tsx).
+$footer: ".site-footer, .measured-editing-footer .is-root-container";
+
+#{$footer} {
 	// Colours and the heading font come from the site theme
 	// (src/scss/base/_site-themes.scss).
 	color: var(--measured-footer-copy);
@@ -44,7 +48,7 @@
 		@include from(tablet) {
 			gap: 53px;
 			// Figma: 56px sides here, not the 64px gutter.
-		padding: 60px 56px;
+			padding: 60px 56px;
 		}
 	}
 

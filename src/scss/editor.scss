@@ -1,8 +1,10 @@
 // Editor-canvas-only styles (loaded with add_editor_style after main.css).
 @use "tokens" as *;
+@use "mixins" as *;
 
 // Mark the empty contact form slot so it's obvious where the plugin goes.
-.site-footer .site-footer__form-slot {
+.site-footer .site-footer__form-slot,
+.measured-editing-footer .site-footer__form-slot {
 	position: relative;
 	outline: 1px dashed $color-fawn;
 	outline-offset: -1px;
@@ -94,5 +96,50 @@
 	&:focus-visible {
 		outline: 2px solid $color-fawn;
 		outline-offset: 2px;
+	}
+}
+
+// A Navigation menu edited on its own in the Site Editor (Navigation → menu):
+// shown as one column of the open site menu, with the menu's title as the
+// eyebrow above it (body class and title from src/ts/template-part-canvas.tsx).
+// The menu styles themselves are shared with the header (menu-nav mixin).
+.measured-editing-navigation .is-root-container {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	box-sizing: border-box;
+	min-height: 100%;
+	padding: $space-xl var(--measured-gutter);
+	color: $color-white;
+	background: $color-black;
+
+	@include from(tablet) {
+		// Where the menu's columns start on the site (src/scss/layout/_header.scss).
+		padding-inline-start: max(#{$space-s}, calc(50% - 345px));
+	}
+
+	&::before {
+		display: block;
+		content: var(--measured-menu-title, "");
+
+		@include menu-heading;
+	}
+
+	> * {
+		max-width: 577px;
+		margin: 0;
+	}
+
+	> .wp-block-navigation {
+
+		@include menu-nav;
+
+		// On the site the header sets the menus to a vertical list (block
+		// attributes in inc/navigation.php); here the block has its defaults.
+		&,
+		.wp-block-navigation__container {
+			flex-direction: column;
+			align-items: flex-start;
+		}
 	}
 }

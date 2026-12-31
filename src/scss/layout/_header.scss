@@ -12,7 +12,11 @@
 $underlay-size: 2962px;
 $underlay-opacity: 0.92;
 
-.site-header {
+// The header, or the editor canvas while the Header part is edited on its own
+// in the Site Editor (body class from src/ts/template-part-canvas.tsx).
+$header: ".site-header, .measured-editing-header .is-root-container";
+
+#{$header} {
 	// Fixed to the top of the viewport and taken out of the flow, so it
 	// overlays the page (as in Figma) instead of pushing the hero down.
 	// It has no background. While the menu is open the page scrollbar is
@@ -162,69 +166,13 @@ $underlay-opacity: 0.92;
 	}
 
 	.site-header__menu-heading {
-		font-size: 14px;
-		font-weight: 500;
-		line-height: normal;
-		color: $color-fawn;
-		letter-spacing: $letter-spacing-eyebrow;
-		text-transform: uppercase;
+
+		@include menu-heading;
 	}
 
-	// Core Navigation block, always rendered as a plain vertical list.
 	.site-header__nav {
-		font-size: $font-size-heading;
-		font-weight: 600;
-		line-height: $line-height-heading;
-		letter-spacing: $letter-spacing-heading;
 
-		.wp-block-navigation__container {
-			gap: 14px;
-		}
-
-		.wp-block-navigation-item__content {
-			position: relative;
-			display: inline-block;
-			padding: 0;
-			color: inherit;
-			text-decoration: none;
-			transition: color 150ms ease;
-
-			// Links only: disabled items are plain text (inc/navigation.php).
-			&:where(a):hover,
-			&:focus-visible {
-				color: $color-fawn;
-			}
-		}
-
-		// "Coming soon" badge: the link's description in the Navigation editor.
-		// (Core hides descriptions by default.)
-		.wp-block-navigation-item__description {
-			position: absolute;
-			display: block;
-			top: 0;
-			left: calc(100% - 1rem);
-			padding: 6px 12px;
-			color: rgb(0 0 0 / 60%);
-			white-space: nowrap;
-			letter-spacing: 0;
-			background: rgb(255 255 255 / 60%);
-			border-radius: 23px;
-
-			@include text-body;
-		}
-
-		// Disabled links are plain text (inc/navigation.php).
-		.is-disabled > .wp-block-navigation-item__content {
-			cursor: default;
-		}
-
-		.is-coming-soon > .wp-block-navigation-item__content {
-			color: rgb(255 255 255 / 20%);
-
-			.wp-block-navigation-item__label {
-				color: inherit;
-			}
-		}
+		@include menu-nav;
 	}
 
 	// -- Open state -----------------------------------------------------------
@@ -300,7 +248,8 @@ html {
 }
 
 // In the Site Editor, show the menu inline so it can be edited.
-.editor-styles-wrapper .site-header {
+.editor-styles-wrapper .site-header,
+.measured-editing-header .is-root-container {
 	position: relative;
 	inset: auto;
 	// The header has no background on the site; give it one here so the

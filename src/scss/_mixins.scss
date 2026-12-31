@@ -143,3 +143,74 @@
 		padding-bottom: $section-space-bottom-tablet;
 	}
 }
+
+// Full-screen menu (src/scss/layout/_header.scss). Shared with the editor
+// canvas, so a Navigation menu edited on its own in the Site Editor looks as
+// it does in the menu (src/scss/editor.scss).
+
+// Column heading (eyebrow) above each menu.
+@mixin menu-heading {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: normal;
+	color: $color-fawn;
+	letter-spacing: $letter-spacing-eyebrow;
+	text-transform: uppercase;
+}
+
+// Core Navigation block, always rendered as a plain vertical list.
+@mixin menu-nav {
+	font-size: $font-size-heading;
+	font-weight: 600;
+	line-height: $line-height-heading;
+	letter-spacing: $letter-spacing-heading;
+
+	.wp-block-navigation__container {
+		gap: 14px;
+	}
+
+	.wp-block-navigation-item__content {
+		position: relative;
+		display: inline-block;
+		padding: 0;
+		color: inherit;
+		text-decoration: none;
+		transition: color 150ms ease;
+
+		// Links only: disabled items are plain text (inc/navigation.php).
+		&:where(a):hover,
+		&:focus-visible {
+			color: $color-fawn;
+		}
+	}
+
+	// "Coming soon" badge: the link's description in the Navigation editor.
+	// (Core hides descriptions by default.)
+	.wp-block-navigation-item__description {
+		position: absolute;
+		display: block;
+		top: 0;
+		left: calc(100% - 1rem);
+		padding: 6px 12px;
+		color: rgb(0 0 0 / 60%);
+		white-space: nowrap;
+		letter-spacing: 0;
+		background: rgb(255 255 255 / 60%);
+		border-radius: 23px;
+
+		@include text-body;
+	}
+
+	// Disabled links are plain text (inc/navigation.php).
+	.is-disabled > .wp-block-navigation-item__content {
+		cursor: default;
+	}
+
+	.is-coming-soon > .wp-block-navigation-item__content {
+		color: rgb(255 255 255 / 20%);
+
+		.wp-block-navigation-item__label {
+			color: inherit;
+		}
+	}
+}
