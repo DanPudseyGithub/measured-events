@@ -62,6 +62,7 @@ tests/e2e/specs/     Playwright browser tests (see "Tests" below)
 
 - **Header menu:** opening and closing, Esc returning focus to the toggle, Tab staying inside the open menu, and the page scroll lock.
 - **Hero image:** fading in once loaded, the Weddings 70% opacity, and still showing if the script never runs or JavaScript is off.
+- **Tabs:** the ARIA states (`aria-selected`, roving `tabindex`, one visible panel labelled by its tab), click, arrow keys with wrapping, Home/End, Tab into the panel, links to a panel (on load and on the page), the address updating, unique ids when two Tabs blocks share a label, and every panel showing without JavaScript.
 
 Each spec creates the pages and media it needs through the REST API and deletes exactly those afterwards. Pages are viewed logged out, as a visitor sees them.
 

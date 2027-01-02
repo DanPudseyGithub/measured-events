@@ -18,8 +18,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-static $measured_used_ids = array();
-
 $measured_tabs = array();
 
 foreach ( $block->inner_blocks as $measured_inner ) {
@@ -35,15 +33,7 @@ foreach ( $block->inner_blocks as $measured_inner ) {
 
 	// A unique, readable id per page: the label as a slug.
 	$measured_base = sanitize_title( $measured_label );
-	$measured_base = '' !== $measured_base ? $measured_base : 'tab';
-	$measured_id   = $measured_base;
-	$measured_n    = 2;
-
-	while ( isset( $measured_used_ids[ $measured_id ] ) ) {
-		$measured_id = $measured_base . '-' . ( $measured_n++ );
-	}
-
-	$measured_used_ids[ $measured_id ] = true;
+	$measured_id   = measured_events_unique_id( '' !== $measured_base ? $measured_base : 'tab' );
 
 	$measured_tabs[] = array(
 		'id'      => $measured_id,
