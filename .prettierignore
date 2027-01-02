@@ -9,3 +9,4 @@ vendor/
 dist/
 app/public/wp-content/themes/measured-events/build/
 app/public/wp-content/themes/measured-events/assets/dist/
+artifacts/

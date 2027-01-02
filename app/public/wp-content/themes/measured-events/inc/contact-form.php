@@ -25,6 +25,20 @@ add_filter( 'wpcf7_autop_or_not', '__return_false' );
 add_filter( 'wpcf7_load_css', '__return_false' );
 
 /**
+ * Don't load Cloudflare Turnstile (the form's spam check) on every page.
+ *
+ * CF7 adds its script to every page, with an inline script that resets the
+ * widget after each submission. The theme loads it instead, only when the
+ * form comes close to the screen or is used (src/ts/turnstile.ts), which
+ * saves the script and its challenge for visitors who never reach the form.
+ * Runs after CF7 adds the script (priority 10).
+ */
+function measured_events_defer_turnstile(): void {
+	wp_dequeue_script( 'cloudflare-turnstile' );
+}
+add_action( 'wp_enqueue_scripts', 'measured_events_defer_turnstile', 11 );
+
+/**
  * Keep the line breaks in multi-line answers (the message) in HTML emails.
  *
  * The theme turns CF7's automatic paragraphs off (above), which also stops

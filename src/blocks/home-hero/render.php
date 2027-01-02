@@ -93,6 +93,12 @@ $measured_classes = array(
 						? get_permalink( $measured_page )
 						: '';
 
+					// A blank title falls back to the linked page's, so a link
+					// always has a name; with neither, the heading is left out.
+					if ( '' === trim( wp_strip_all_tags( $measured_title ) ) ) {
+						$measured_title = $measured_url ? get_the_title( $measured_page ) : '';
+					}
+
 					$measured_tag        = $measured_url ? 'a' : 'div';
 					$measured_tile_class = array(
 						'measured-home-hero__tile',
@@ -119,7 +125,9 @@ $measured_classes = array(
 							</span>
 
 							<div class="measured-home-hero__tile-text">
-								<h2 class="measured-home-hero__tile-title"><?php echo wp_kses_post( $measured_title ); ?></h2>
+								<?php if ( '' !== trim( wp_strip_all_tags( $measured_title ) ) ) : ?>
+									<h2 class="measured-home-hero__tile-title"><?php echo wp_kses_post( $measured_title ); ?></h2>
+								<?php endif; ?>
 								<?php if ( '' !== $measured_text ) : ?>
 									<p class="measured-home-hero__tile-detail"><?php echo wp_kses_post( $measured_text ); ?></p>
 								<?php endif; ?>

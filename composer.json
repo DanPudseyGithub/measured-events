@@ -1,20 +1,31 @@
 {
 	"name": "measured/measured-events",
-	"description": "PHP tooling for the Measured events theme: WordPress coding standards.",
+	"description": "PHP tooling for the Measured events theme: WordPress coding standards and unit tests.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.1",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpunit/phpunit": "^11.5",
+		"brain/monkey": "^2.6"
 	},
 	"config": {
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.3.0"
 		}
 	},
 	"scripts": {
 		"lint": "phpcs",
-		"lint:fix": "phpcbf"
+		"lint:fix": "phpcbf",
+		"test": "phpunit"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"MeasuredEvents\\Tests\\": "tests/php/"
+		}
 	}
 }

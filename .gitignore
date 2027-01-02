@@ -70,5 +70,13 @@ Thumbs.db
 .idea/
 .vscode/
 
-# PHP_CodeSniffer cache
+# PHP_CodeSniffer and PHPUnit caches
 .phpcs-cache
+.phpunit.cache/
+
+# Playwright and Lighthouse: login state, reports, traces and screenshots
+/artifacts/
+.lighthouseci/
+
+# wp-env
+.wp-env.override.json

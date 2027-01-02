@@ -7,9 +7,10 @@
  * shape at full width, once the video's size is known (it isn't preloaded).
  *
  * Mask reveal: the background video is revealed (CSS clip-path, .is-revealed)
- * the first time the block scrolls into view. A pause button stops the moving
- * image; with prefers-reduced-motion the video starts paused and the reveal
- * is skipped (see style.scss).
+ * and starts the first time the block scrolls into view; it isn't downloaded
+ * before then (render.php). A pause button stops the moving image; with
+ * prefers-reduced-motion the video stays paused on its first frame and the
+ * reveal is skipped (see style.scss).
  */
 
 import { domReady, onScreen } from '../../ts/lib/reveal';
@@ -152,14 +153,14 @@ function initMaskReveal( element: HTMLElement ): void {
 	}
 
 	if ( REDUCED_MOTION.matches ) {
-		video.removeAttribute( 'autoplay' );
+		// Just enough to show the first frame.
+		video.preload = 'metadata';
 		setPaused( true );
 		element.classList.add( 'is-revealed' );
 		return;
 	}
 
-	// Hold the reveal (and playback) until the block is on screen.
-	video.pause();
+	// Hold the reveal (and the download) until the block is on screen.
 	element.classList.add( 'is-waiting' );
 
 	onScreen( element ).then( () => {

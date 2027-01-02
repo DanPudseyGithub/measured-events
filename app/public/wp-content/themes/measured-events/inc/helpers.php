@@ -130,6 +130,33 @@ function measured_events_block_title( WP_Block $block ): string {
 }
 
 /**
+ * An HTML id that is unique on the page: the base, or base-2, base-3, ...
+ * if it has already been used.
+ *
+ * Kept here rather than as a static in a block's render.php: PHP does not
+ * reliably keep a static variable between includes of a template, so two
+ * blocks could be given the same id.
+ *
+ * @param string $base Preferred id (already sanitized).
+ * @return string
+ */
+function measured_events_unique_id( string $base ): string {
+	static $used = array();
+
+	$id = $base;
+	$n  = 2;
+
+	while ( isset( $used[ $id ] ) ) {
+		$id = $base . '-' . $n;
+		++$n;
+	}
+
+	$used[ $id ] = true;
+
+	return $id;
+}
+
+/**
  * CSS object-position for a focal point picked in the editor.
  *
  * @param mixed $focal Focal point attribute: array with x and y from 0 to 1.

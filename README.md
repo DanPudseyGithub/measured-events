@@ -36,6 +36,8 @@ src/ts/              global scripts: header menu, contact form, editor settings
 src/ts/lib/          shared helpers (see "Shared code" below)
 src/graphics/        brand graphics (inlined by measured_events_graphic())
 src/icons/           UI icons (inlined by measured_events_icon())
+tests/e2e/specs/     Playwright browser tests (see "Tests" below)
+tests/php/           PHPUnit unit tests for the theme's PHP functions
 ```
 
 ## Commands
@@ -50,8 +52,73 @@ src/icons/           UI icons (inlined by measured_events_icon())
 | `yarn lint:style`   | Stylelint (WordPress config). |
 | `yarn lint:php`     | PHP_CodeSniffer: WordPress coding standards and PHP 8.0+ / WordPress 6.6+ compatibility (`phpcs.xml.dist`). |
 | `yarn lint:php:fix` | Fix what PHP_CodeSniffer can fix automatically. |
-| `yarn typecheck`    | `tsc --noEmit`. |
+| `yarn typecheck`    | `tsc --noEmit`, for the theme code and the tests. |
 | `yarn format`       | Prettier (WordPress config) over `src/`. |
+| `yarn test:php`     | PHPUnit unit tests for the theme's PHP functions (`tests/php`). Needs PHP and `composer install`. |
+| `yarn test:e2e`     | Playwright browser tests (see "Tests" below). `yarn test:e2e:ui` opens Playwright's UI mode. |
+| `yarn lighthouse`   | Lighthouse CI: measure pages against the budgets in `lighthouserc.cjs` (see "Tests" below). |
+| `yarn env`          | wp-env (`yarn env start`, `yarn env stop`): a throwaway WordPress site for the tests. Needs Docker. |
+
+## Tests
+
+### PHP unit tests
+
+`tests/php/` tests the theme's own PHP functions with PHPUnit. They run in a fraction of a second without WordPress: Brain Monkey stands in for the WordPress functions they call, and `tests/php/stubs.php` for the few WordPress and Contact Form 7 classes. Run them with `yarn test:php` (or `composer test`). CI runs them in the `build` job.
+
+- **Name spam filter:** real names that must pass (apostrophes, hyphens, accents, initials, "St.", "Smith & Co.", non-Latin scripts) and links, web addresses and email addresses that must not. Also checks that only the name field is checked, so the message may still contain links, and that an existing error, such as "required", is kept.
+- **Email line breaks:** the message's line breaks become `<br>` in HTML emails only, and other fields are left alone.
+- **Helpers:** unique ids (`terms`, `terms-2`...), focal points to `object-position`, enum attributes falling back to their default, and `measured_events_image()` passing the right loading, priority, alt, class and focal attributes to WordPress.
+
+The name filter only knows the domain endings in its list (`.com`, `.co.uk`, `.xyz` and so on), so a web address ending in something else, such as `.ai`, gets through. Add endings to the pattern in `inc/contact-form.php`, with a test case, if spam starts using them.
+
+### Browser tests
+
+`tests/e2e/specs/` has Playwright tests for the interactive parts of the theme. Each runs at desktop (1440 × 900) and mobile (Pixel 7) sizes:
+
+- **Header menu:** opening and closing, Esc returning focus to the toggle, Tab staying inside the open menu, and the page scroll lock.
+- **Hero image:** fading in once loaded, the Weddings 70% opacity, and still showing if the script never runs or JavaScript is off.
+- **Tabs:** the ARIA states (`aria-selected`, roving `tabindex`, one visible panel labelled by its tab), click, arrow keys with wrapping, Home/End, Tab into the panel, links to a panel (on load and on the page), the address updating, unique ids when two Tabs blocks share a label, and every panel showing without JavaScript.
+- **Contact form:** fields named by their labels, floating labels, errors from the server (announced with the field), old errors held while sending then cleared, the form emptying after a successful send and keeping its values after a failed one, and nothing moving with reduced motion. The spec creates its own CF7 form, and fakes every submission in the browser, so nothing reaches the server and no email is sent.
+- **Video:** Play swapping the poster for the playing video and moving focus to it (by mouse and keyboard), Simple keeping its frame, Showreel easing to the video's shape (16:9) and never growing taller than the screen (a portrait clip), Showreel jumping there with reduced motion, and the native player without JavaScript. Mask reveal: waiting until on screen then revealing and playing, the pause button (state and label), and starting paused with reduced motion. The clips in `tests/e2e/fixtures/` are tiny generated WebMs, because Playwright's Chromium plays open formats only.
+- **Turnstile:** not downloaded while the form is far away; loaded once it comes near or is used, with CF7's settings, and only once; reset after each submission. Turnstile's script is stubbed, so nothing is fetched from Cloudflare and nothing is submitted. wp-env sets Cloudflare's always-pass test keys; on a site without Turnstile the tests skip.
+- **Accessibility:** axe-core against WCAG 2.2 A and AA plus axe's best practices, on test pages with every block and variant (`tests/e2e/fixtures/all-blocks.ts`: keep it in step when adding a block or variant), the header menu open, and the single post, 404, blog index, archive and search templates. The cookie banner is dismissed before each scan: axe counts any open dialog as meeting "page has a level-one heading", which hid a missing h1 on Local. Frames (the Turnstile widget) aren't scanned. Set `A11Y_PATHS` in `.env` (e.g. `A11Y_PATHS=/,/festivals/`) to scan real pages of the site under test as well. Automated checks catch roughly a third of accessibility problems, so keyboard and screen reader testing still matter.
+
+**Accepted accessibility exceptions.** Camel and terracotta together measure 3.53:1, under the 4.5:1 WCAG AA minimum for small text. The pair is kept as designed in two places: the Weddings case study band, and the Weddings site theme's footer contact panel. The accessibility spec skips only the contrast rule there (`CONTRAST_EXCEPTIONS`); every other rule, and contrast everywhere else, is still checked.
+
+Each spec creates the pages and media it needs through the REST API and deletes exactly those afterwards. Pages are viewed logged out, as a visitor sees them.
+
+### Lighthouse CI
+
+`yarn lighthouse` (`tests/lighthouse/run.ts`) measures pages with Lighthouse, at its mobile settings (a mid-range phone on slow 4G), taking the median of 3 runs. It checks them against the budgets in `lighthouserc.cjs`:
+
+- **These fail the build:**
+  - Accessibility and best practices below 95.
+  - SEO below 90.
+  - Layout shift over 0.1.
+  - Blocking time over 300 ms.
+  - Page weight over 3 MB.
+  - JavaScript over 250 KB, CSS over 60 KB, or fonts over 150 KB.
+- **These only warn:** performance score below 85, the main image (LCP) taking over 4 s, and images over 1.5 MB. Speed varies with the machine running the test, so as errors they would be noisy in CI.
+
+By default it publishes the every-block test pages, measures them and deletes them. That's what CI does, after the browser tests, on the same wp-env site. Set `LHCI_URLS` in `.env` to measure real pages instead (e.g. your pages on Local). It needs Google Chrome, or set `CHROME_PATH`. Reports are saved in `artifacts/lighthouse` (CI attaches them as `lighthouse-reports`); open the `.html` files in a browser.
+
+On the real pages, what fails or warns comes down to content, not code:
+
+- **Weddings & parties:** 20.8 MB. The Mask reveal background is a 4K (3840 × 2160) MP4 of 17.5 MB, and on phones it's on screen at load, so it plays, and downloads, straight away. A 1080p or 720p version, compressed (HandBrake's "Web" presets), would be around 2–4 MB. Its photos include PNGs of up to 980 KB; JPEG or WebP would be a fraction of that.
+- **Stadiums:** the main image arrives after 5.6 s because the hero photo is a PNG. Save photos as JPEG or WebP.
+- **Home:** the main image arrives after 4.1 s, mostly because of the designed intro animation, which holds the tiles back.
+- **Home, Send us a message:** no meta description. Add one in All in One SEO.
+
+**In CI** the `e2e` job starts a fresh site with wp-env (`.wp-env.json`: latest WordPress, PHP 8.3, Contact Form 7, this theme active) and runs the tests. When a test fails, the job attaches screenshots and traces as `e2e-results`. Open a trace with `npx playwright show-trace <file>`.
+
+**Locally** the tests can run against Local instead of wp-env:
+
+1. Build the theme: `yarn build`, or keep `yarn start` running.
+2. Copy `.env.example` to `.env`, and fill in your Local URL and an administrator's username and password. `.env` is never committed.
+3. Run `npx playwright install chromium`, the first time only.
+4. Run `yarn test:e2e`.
+
+wp-env is run through `npx` at a pinned version, not installed as a dependency. Its current release needs Node 24.18 or newer to install.
 
 ## Deploying
 
@@ -88,6 +155,7 @@ All custom blocks are in the "Measured" inserter category.
 - Both preview on the editor canvas, and both are available for pages in the Site Editor.
 - **Page name and slug notes** around the title. Page titles aren't shown on the page: they name the page in the navigation and the CMS.
 - **Disable link** on Navigation links: the item shows as plain text, for pages that are "Coming soon".
+- **Posts, archives, search results and the 404 page** have no hero, so their templates show the title as the page's h1 and push the content below the fixed header (`site-main--clear-header`, in `src/scss/layout/_templates.scss`).
 - **Header and footer** are template parts. The footer has been edited in the Site Editor to add the contact form, so it now lives in the database. Changes to `patterns/footer.php` won't show until the footer is reset in Appearance → Editor.
 
 ## Shared code
@@ -150,6 +218,6 @@ Write each field in the form editor (Contact → Contact Forms) like this, so it
 
 The live copies live in the CMS, so keep these files in step with them. Their images (the white logo as PNG, and the button arrow) ship in the theme's `assets/images/`, and the templates load them from `[_site_url]`, so they work on any environment once the theme is deployed. Paste the templates while logged in as an administrator: for other users, CF7 filters the HTML and can strip the `<style>` block that loads the Outfit font. The theme keeps line breaks in the message (`inc/contact-form.php`), because it turns CF7's automatic paragraphs off.
 
-**Spam protection.** Cloudflare Turnstile blocks most bots. The theme also rejects a name that contains a link or an email address (`inc/contact-form.php`), because the name appears in the autoresponder that goes to whatever address is entered. For the same reason, the autoresponder doesn't repeat the visitor's message.
+**Spam protection.** Cloudflare Turnstile blocks most bots. CF7 would load it on every page, so the theme removes CF7's copy and loads it only when the form comes within a screen of the viewport, or is focused or pressed (`src/ts/turnstile.ts`). Visitors who never reach the form don't download it. The theme also rejects a name that contains a link or an email address (`inc/contact-form.php`), because the name appears in the autoresponder that goes to whatever address is entered. For the same reason, the autoresponder doesn't repeat the visitor's message.
 
 Styles: `src/scss/components/_contact-form.scss`. The theme turns off CF7's own stylesheet and its automatic `<p>`/`<br>` tags (`inc/contact-form.php`).
