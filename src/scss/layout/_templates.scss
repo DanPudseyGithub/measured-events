@@ -1,0 +1,21 @@
+// ---------------------------------------------------------------------------
+// Plain templates: single post, 404, blog index, archive and search
+// (app/public/wp-content/themes/measured-events/templates/).
+// Pages open with a hero that sits under the fixed header by design; these
+// templates have no hero, so their content is pushed down to clear it.
+// ---------------------------------------------------------------------------
+@use "../tokens" as *;
+
+.site-main--clear-header {
+	padding-top: calc(#{$header-height} + #{$space-m});
+	padding-bottom: $space-xl;
+}
+
+// Title and date above the post, with room before the content starts.
+.site-main__intro {
+	margin-bottom: $space-m;
+
+	.wp-block-post-title {
+		margin-bottom: $space-xs;
+	}
+}

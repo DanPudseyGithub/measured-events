@@ -8,6 +8,7 @@
 @use "components/contact-form";
 @use "layout/header";
 @use "layout/footer";
+@use "layout/templates";
 
 // Header, main and footer sit flush: no block gap between them.
 .wp-site-blocks > * {

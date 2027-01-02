@@ -4,7 +4,7 @@
  *
  * - test pages with every block and variant (fixtures/all-blocks.ts), with
  *   the header menu open as well as closed;
- * - the single post and 404 templates;
+ * - the single post, 404, blog index, archive and search templates;
  * - optionally, real pages of the site under test: list their paths in
  *   A11Y_PATHS, e.g. A11Y_PATHS=/,/festivals/ in .env.
  *
@@ -88,6 +88,20 @@ test.beforeAll( async ( { requestUtils } ) => {
 	postPath = url.pathname + url.search;
 } );
 
+/**
+ * Sites with the Beautiful Cookie Consent plugin (the live site and Local)
+ * show its banner, a role="dialog", until it's dismissed. axe passes "page
+ * has a level-one heading" whenever a dialog is open, which hid a missing
+ * h1 on posts locally while CI, without the plugin, caught it. The banner
+ * is dismissed up front, as a returning visitor would have it, so every
+ * site is checked the same way.
+ */
+test.beforeEach( async ( { context, baseURL } ) => {
+	await context.addCookies( [
+		{ name: 'cookieconsent_status', value: 'dismiss', url: baseURL },
+	] );
+} );
+
 test.afterAll( async ( { requestUtils } ) => {
 	for ( const page of pages ) {
 		await deleteFixturePage( requestUtils, page );
@@ -148,7 +162,13 @@ async function settle( page: Page ): Promise< void > {
  */
 async function scan( page: Page, include?: string ): Promise< Result[] > {
 	const builder = () => {
-		const axe = new AxeBuilder( { page } ).withTags( TAGS );
+		// Frames aren't scanned. The only one is the Cloudflare Turnstile
+		// widget in the contact form, when it's configured: not ours to fix,
+		// and it sits in a closed shadow root, so it can't be excluded by
+		// selector. options() replaces all options, so it comes first.
+		const axe = new AxeBuilder( { page } )
+			.options( { iframes: false } )
+			.withTags( TAGS );
 		return include ? axe.include( include ) : axe;
 	};
 
@@ -207,15 +227,23 @@ test.describe( 'Accessibility', () => {
 		expect( report( violations ) ).toEqual( [] );
 	} );
 
-	test( 'the single post and 404 templates', async ( { page } ) => {
-		for ( const target of [ postPath, '/e2e-this-page-does-not-exist/' ] ) {
-			await page.goto( target );
+	const templates: [ string, () => string ][] = [
+		[ 'single post', () => postPath ],
+		[ '404', () => '/e2e-this-page-does-not-exist/' ],
+		[ 'blog index', () => '/?post_type=post' ],
+		[ 'archive', () => '/?cat=1' ],
+		[ 'search', () => '/?s=e2e' ],
+	];
+
+	for ( const [ name, target ] of templates ) {
+		test( `the ${ name } template`, async ( { page } ) => {
+			await page.goto( target() );
 			await settle( page );
 
 			const violations = await scan( page );
-			expect( report( violations ), target ).toEqual( [] );
-		}
-	} );
+			expect( report( violations ), target() ).toEqual( [] );
+		} );
+	}
 
 	const realPaths = ( process.env.A11Y_PATHS ?? '' )
 		.split( ',' )
