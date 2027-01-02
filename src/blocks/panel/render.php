@@ -66,6 +66,10 @@ $measured_heading_html = static function ( string $heading, string $class_name =
 	);
 };
 
+// Headings inside the panel sit one level below its heading, or take its
+// place (h2) when it has none, so the page's outline never skips a level.
+$measured_sub_tag = '' !== trim( wp_strip_all_tags( $measured_heading ) ) ? 'h3' : 'h2';
+
 ob_start();
 
 switch ( $measured_variant ) {
@@ -152,7 +156,7 @@ switch ( $measured_variant ) {
 		<?php if ( ! empty( $attributes['showList'] ) && $measured_items ) : ?>
 			<div class="measured-panel__list">
 				<?php if ( '' !== $measured_list_heading ) : ?>
-					<h3 class="measured-panel__list-heading"><?php echo wp_kses_post( $measured_list_heading ); ?></h3>
+					<<?php echo esc_attr( $measured_sub_tag ); ?> class="measured-panel__list-heading"><?php echo wp_kses_post( $measured_list_heading ); ?></<?php echo esc_attr( $measured_sub_tag ); ?>>
 				<?php endif; ?>
 				<ul class="measured-panel__checklist measured-panel__checklist--<?php echo esc_attr( (string) count( $measured_items ) ); ?>">
 					<?php foreach ( $measured_items as $measured_item ) : ?>
@@ -248,7 +252,7 @@ switch ( $measured_variant ) {
 							<?php if ( '' !== $measured_eyebrow ) : ?>
 								<p class="measured-panel__image-tile-eyebrow"><?php echo wp_kses_post( $measured_eyebrow ); ?></p>
 							<?php endif; ?>
-							<h3 class="measured-panel__image-tile-title"><?php echo wp_kses_post( (string) $measured_tile['title'] ); ?></h3>
+							<<?php echo esc_attr( $measured_sub_tag ); ?> class="measured-panel__image-tile-title"><?php echo wp_kses_post( (string) $measured_tile['title'] ); ?></<?php echo esc_attr( $measured_sub_tag ); ?>>
 							<?php if ( '' !== $measured_text ) : ?>
 								<p class="measured-panel__image-tile-copy"><?php echo wp_kses_post( $measured_text ); ?></p>
 							<?php endif; ?>

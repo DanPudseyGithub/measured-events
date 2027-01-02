@@ -20,6 +20,7 @@
 		"env": "npx --yes @wordpress/env@12.4.1"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.66.1",
 		"@types/react": "^18.3.33",
 		"@wordpress/block-editor": "^20.3.1",

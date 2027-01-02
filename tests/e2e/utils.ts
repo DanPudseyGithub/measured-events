@@ -15,16 +15,18 @@ export type FixturePage = { id: number; path: string };
  * @param requestUtils REST helpers (logged in as the administrator).
  * @param title        Page title (also used for the slug).
  * @param content      Block markup.
+ * @param extra        Other fields for the page, e.g. { meta: { ... } }.
  */
 export async function createFixturePage(
 	requestUtils: RequestUtils,
 	title: string,
-	content: string
+	content: string,
+	extra: Record< string, unknown > = {}
 ): Promise< FixturePage > {
 	const page: { id: number; link: string } = await requestUtils.rest( {
 		method: 'POST',
 		path: '/wp/v2/pages',
-		data: { title, content, status: 'publish' },
+		data: { ...extra, title, content, status: 'publish' },
 	} );
 
 	// Path and query, so plain permalinks (?page_id=1) work too.
