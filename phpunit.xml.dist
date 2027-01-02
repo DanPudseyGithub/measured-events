@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	PHP unit tests for the theme's own functions (tests/php). They run without
+	WordPress: Brain Monkey stands in for the WordPress functions they call.
+	Run with `composer test` or `yarn test:php`.
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/php/bootstrap.php"
+	colors="true"
+	cacheDirectory=".phpunit.cache"
+	failOnWarning="true"
+	failOnRisky="true"
+	beStrictAboutOutputDuringTests="true"
+>
+	<testsuites>
+		<testsuite name="theme">
+			<directory>tests/php</directory>
+		</testsuite>
+	</testsuites>
+	<source>
+		<include>
+			<directory>app/public/wp-content/themes/measured-events/inc</directory>
+		</include>
+	</source>
+</phpunit>

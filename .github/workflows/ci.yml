@@ -1,4 +1,5 @@
-# Lint, type-check and build the theme on every push and pull request, and
+# Lint, type-check, unit-test and build the theme on every push and pull
+# request, and
 # keep the installable theme zip (production build) as a download.
 #
 # Compiled assets aren't committed (see .gitignore), so deploy from the zip
@@ -32,6 +33,7 @@ jobs:
 
       - run: yarn lint
       - run: yarn typecheck
+      - run: yarn test:php
       - run: yarn package
 
       - uses: actions/upload-artifact@v4

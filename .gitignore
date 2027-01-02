@@ -70,8 +70,9 @@ Thumbs.db
 .idea/
 .vscode/
 
-# PHP_CodeSniffer cache
+# PHP_CodeSniffer and PHPUnit caches
 .phpcs-cache
+.phpunit.cache/
 
 # Playwright: login state, traces and screenshots of failed tests
 /artifacts/

@@ -17,7 +17,8 @@
 		"format": "wp-scripts format src",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
-		"env": "npx --yes @wordpress/env@12.4.1"
+		"env": "npx --yes @wordpress/env@12.4.1",
+		"test:php": "vendor/bin/phpunit"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",

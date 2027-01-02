@@ -37,6 +37,7 @@ src/ts/lib/          shared helpers (see "Shared code" below)
 src/graphics/        brand graphics (inlined by measured_events_graphic())
 src/icons/           UI icons (inlined by measured_events_icon())
 tests/e2e/specs/     Playwright browser tests (see "Tests" below)
+tests/php/           PHPUnit unit tests for the theme's PHP functions
 ```
 
 ## Commands
@@ -53,10 +54,23 @@ tests/e2e/specs/     Playwright browser tests (see "Tests" below)
 | `yarn lint:php:fix` | Fix what PHP_CodeSniffer can fix automatically. |
 | `yarn typecheck`    | `tsc --noEmit`, for the theme code and the tests. |
 | `yarn format`       | Prettier (WordPress config) over `src/`. |
+| `yarn test:php`     | PHPUnit unit tests for the theme's PHP functions (`tests/php`). Needs PHP and `composer install`. |
 | `yarn test:e2e`     | Playwright browser tests (see "Tests" below). `yarn test:e2e:ui` opens Playwright's UI mode. |
 | `yarn env`          | wp-env (`yarn env start`, `yarn env stop`): a throwaway WordPress site for the tests. Needs Docker. |
 
 ## Tests
+
+### PHP unit tests
+
+`tests/php/` tests the theme's own PHP functions with PHPUnit. They run in a fraction of a second without WordPress: Brain Monkey stands in for the WordPress functions they call, and `tests/php/stubs.php` for the few WordPress and Contact Form 7 classes. Run them with `yarn test:php` (or `composer test`). CI runs them in the `build` job.
+
+- **Name spam filter:** real names that must pass (apostrophes, hyphens, accents, initials, "St.", "Smith & Co.", non-Latin scripts) and links, web addresses and email addresses that must not. Also checks that only the name field is checked, so the message may still contain links, and that an existing error, such as "required", is kept.
+- **Email line breaks:** the message's line breaks become `<br>` in HTML emails only, and other fields are left alone.
+- **Helpers:** unique ids (`terms`, `terms-2`...), focal points to `object-position`, enum attributes falling back to their default, and `measured_events_image()` passing the right loading, priority, alt, class and focal attributes to WordPress.
+
+The name filter only knows the domain endings in its list (`.com`, `.co.uk`, `.xyz` and so on), so a web address ending in something else, such as `.ai`, gets through. Add endings to the pattern in `inc/contact-form.php`, with a test case, if spam starts using them.
+
+### Browser tests
 
 `tests/e2e/specs/` has Playwright tests for the interactive parts of the theme. Each runs at desktop (1440 × 900) and mobile (Pixel 7) sizes:
 
