@@ -12,6 +12,48 @@
 $underlay-size: 2962px;
 $underlay-opacity: 0.92;
 
+// The menu open: the overlay shown and the toggle turned into a close button.
+@mixin menu-open {
+
+	.site-header__logo {
+		color: $color-white;
+	}
+
+	.site-header__toggle {
+		color: $color-black;
+		background: $color-white;
+		border-color: $color-black;
+	}
+
+	.site-header__icon--menu {
+		opacity: 0;
+		transform: rotate(90deg);
+	}
+
+	.site-header__icon--close {
+		opacity: 1;
+		transform: none;
+	}
+
+	.site-header__menu {
+		pointer-events: auto;
+		visibility: visible;
+		transition-delay: 0s;
+	}
+
+	.site-header__underlay {
+		opacity: $underlay-opacity;
+		transform: scale(1);
+		transition-timing-function: $ease-out-back;
+	}
+
+	.site-header__menu-inner {
+		opacity: 1;
+		transform: none;
+		transition-delay: 150ms;
+	}
+}
+
 // The header, or the editor canvas while the Header part is edited on its own
 // in the Site Editor (body class from src/ts/template-part-canvas.tsx).
 $header: ".site-header, .measured-editing-header .is-root-container";
@@ -178,42 +220,38 @@ $header: ".site-header, .measured-editing-header .is-root-container";
 	// -- Open state -----------------------------------------------------------
 	&.is-menu-open {
 
-		.site-header__logo {
-			color: $color-white;
+		@include menu-open;
+	}
+
+	// -- Without JavaScript ---------------------------------------------------
+	// The toggle button needs src/ts/header.ts, so links stand in for it: one
+	// targets the menu (#site-menu), which opens it with :target, and the
+	// other targets nothing, which closes it.
+	.site-header__no-js {
+		display: none;
+	}
+
+	@media (scripting: none) {
+
+		.site-header__toggle[data-menu-toggle] {
+			display: none;
 		}
 
-		.site-header__toggle {
-			color: $color-black;
-			background: $color-white;
-			border-color: $color-black;
+		.site-header__no-js--open {
+			display: grid;
 		}
 
-		.site-header__icon--menu {
-			opacity: 0;
-			transform: rotate(90deg);
-		}
+		&:has(#site-menu:target) {
 
-		.site-header__icon--close {
-			opacity: 1;
-			transform: none;
-		}
+			@include menu-open;
 
-		.site-header__menu {
-			pointer-events: auto;
-			visibility: visible;
-			transition-delay: 0s;
-		}
+			.site-header__no-js--open {
+				display: none;
+			}
 
-		.site-header__underlay {
-			opacity: $underlay-opacity;
-			transform: scale(1);
-			transition-timing-function: $ease-out-back;
-		}
-
-		.site-header__menu-inner {
-			opacity: 1;
-			transform: none;
-			transition-delay: 150ms;
+			.site-header__no-js--close {
+				display: grid;
+			}
 		}
 	}
 

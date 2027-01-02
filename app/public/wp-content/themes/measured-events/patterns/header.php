@@ -8,6 +8,8 @@
  * Description: Logo, menu toggle and full-screen menu (Event types + Sitemap).
  *
  * Menu behaviour: src/ts/header.ts. Styles: src/scss/layout/_header.scss.
+ * Without JavaScript, two links stand in for the toggle button and open the
+ * menu with CSS :target instead.
  * Menu links come from the "Event types" and "Sitemap" Navigation menus
  * (see inc/navigation.php).
  *
@@ -28,6 +30,15 @@ defined( 'ABSPATH' ) || exit;
 		<?php echo measured_events_svg( 'icon-menu', 'site-header__icon site-header__icon--menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme SVG. ?>
 		<?php echo measured_events_svg( 'icon-close', 'site-header__icon site-header__icon--close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme SVG. ?>
 	</button>
+	<?php /* Without JavaScript the button can't work: these links open and close the menu instead (CSS :target). */ ?>
+	<a class="site-header__toggle site-header__no-js site-header__no-js--open" href="#site-menu">
+		<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'measured-events' ); ?></span>
+		<?php echo measured_events_svg( 'icon-menu', 'site-header__icon site-header__icon--menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme SVG. ?>
+	</a>
+	<a class="site-header__toggle site-header__no-js site-header__no-js--close" href="#menu-closed">
+		<span class="screen-reader-text"><?php esc_html_e( 'Close menu', 'measured-events' ); ?></span>
+		<?php echo measured_events_svg( 'icon-close', 'site-header__icon site-header__icon--close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme SVG. ?>
+	</a>
 </div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
