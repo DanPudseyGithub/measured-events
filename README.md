@@ -75,7 +75,7 @@ The name filter only knows the domain endings in its list (`.com`, `.co.uk`, `.x
 
 `tests/e2e/specs/` has Playwright tests for the interactive parts of the theme. Each runs at desktop (1440 × 900) and mobile (Pixel 7) sizes:
 
-- **Header menu:** opening and closing, Esc returning focus to the toggle, Tab staying inside the open menu, and the page scroll lock.
+- **Header menu:** opening and closing, Esc returning focus to the toggle, Tab staying inside the open menu, the page scroll lock, and the menu still opening and closing without JavaScript (links stand in for the toggle button and open it with CSS `:target`).
 - **Hero image:** fading in once loaded, the Weddings 70% opacity, and still showing if the script never runs or JavaScript is off.
 - **Tabs:** the ARIA states (`aria-selected`, roving `tabindex`, one visible panel labelled by its tab), click, arrow keys with wrapping, Home/End, Tab into the panel, links to a panel (on load and on the page), the address updating, unique ids when two Tabs blocks share a label, and every panel showing without JavaScript.
 - **Contact form:** fields named by their labels, floating labels, errors from the server (announced with the field), old errors held while sending then cleared, the form emptying after a successful send and keeping its values after a failed one, and nothing moving with reduced motion. The spec creates its own CF7 form, and fakes every submission in the browser, so nothing reaches the server and no email is sent.
