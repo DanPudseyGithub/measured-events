@@ -144,6 +144,11 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 		transform $duration ease,
 		color $duration ease;
 
+	// Reduced motion: the label jumps to its place rather than sliding.
+	@include reduced-motion {
+		transition: color $duration ease;
+	}
+
 	// The notch: matches the form background above the field's top edge and
 	// the field below it, so it only shows where it cuts the border.
 	&::before {
@@ -270,10 +275,11 @@ $send-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 		color-mix(in srgb, var(--measured-form-text) 30%, transparent);
 	border-top-color: var(--measured-form-text);
 	border-radius: 50%;
-	animation: measured-form-spin 0.8s linear infinite;
 
+	// Only spins while on show (a hidden animation still runs).
 	.submitting & {
 		visibility: visible;
+		animation: measured-form-spin 0.8s linear infinite;
 	}
 
 	@include reduced-motion {

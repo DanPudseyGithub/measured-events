@@ -2,7 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
 	"core": null,
 	"phpVersion": "8.3",
-	"themes": [ "./app/public/wp-content/themes/measured-events" ],
+	"themes": [
+		"./app/public/wp-content/themes/measured-events"
+	],
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/contact-form-7.6.2.7.zip"
+	],
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": false
