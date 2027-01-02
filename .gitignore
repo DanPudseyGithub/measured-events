@@ -72,3 +72,9 @@ Thumbs.db
 
 # PHP_CodeSniffer cache
 .phpcs-cache
+
+# Playwright: login state, traces and screenshots of failed tests
+/artifacts/
+
+# wp-env
+.wp-env.override.json

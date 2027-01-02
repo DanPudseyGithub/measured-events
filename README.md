@@ -36,6 +36,7 @@ src/ts/              global scripts: header menu, contact form, editor settings
 src/ts/lib/          shared helpers (see "Shared code" below)
 src/graphics/        brand graphics (inlined by measured_events_graphic())
 src/icons/           UI icons (inlined by measured_events_icon())
+tests/e2e/specs/     Playwright browser tests (see "Tests" below)
 ```
 
 ## Commands
@@ -50,8 +51,30 @@ src/icons/           UI icons (inlined by measured_events_icon())
 | `yarn lint:style`   | Stylelint (WordPress config). |
 | `yarn lint:php`     | PHP_CodeSniffer: WordPress coding standards and PHP 8.0+ / WordPress 6.6+ compatibility (`phpcs.xml.dist`). |
 | `yarn lint:php:fix` | Fix what PHP_CodeSniffer can fix automatically. |
-| `yarn typecheck`    | `tsc --noEmit`. |
+| `yarn typecheck`    | `tsc --noEmit`, for the theme code and the tests. |
 | `yarn format`       | Prettier (WordPress config) over `src/`. |
+| `yarn test:e2e`     | Playwright browser tests (see "Tests" below). `yarn test:e2e:ui` opens Playwright's UI mode. |
+| `yarn env`          | wp-env (`yarn env start`, `yarn env stop`): a throwaway WordPress site for the tests. Needs Docker. |
+
+## Tests
+
+`tests/e2e/specs/` has Playwright tests for the interactive parts of the theme. Each runs at desktop (1440 × 900) and mobile (Pixel 7) sizes:
+
+- **Header menu:** opening and closing, Esc returning focus to the toggle, Tab staying inside the open menu, and the page scroll lock.
+- **Hero image:** fading in once loaded, the Weddings 70% opacity, and still showing if the script never runs or JavaScript is off.
+
+Each spec creates the pages and media it needs through the REST API and deletes exactly those afterwards. Pages are viewed logged out, as a visitor sees them.
+
+**In CI** the `e2e` job starts a fresh site with wp-env (`.wp-env.json`: latest WordPress, PHP 8.3, this theme active) and runs the tests. When a test fails, the job attaches screenshots and traces as `e2e-results`. Open a trace with `npx playwright show-trace <file>`.
+
+**Locally** the tests can run against Local instead of wp-env:
+
+1. Build the theme: `yarn build`, or keep `yarn start` running.
+2. Copy `.env.example` to `.env`, and fill in your Local URL and an administrator's username and password. `.env` is never committed.
+3. Run `npx playwright install chromium`, the first time only.
+4. Run `yarn test:e2e`.
+
+wp-env is run through `npx` at a pinned version, not installed as a dependency. Its current release needs Node 24.18 or newer to install.
 
 ## Deploying
 

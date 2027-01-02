@@ -9,6 +9,7 @@
 
 .measured-hero {
 	--measured-hero-background: #{$color-black};
+	--measured-hero-image-opacity: 1;
 
 	position: relative;
 	display: flex;
@@ -20,6 +21,8 @@
 
 	&--weddings {
 		--measured-hero-background: #{$color-terracotta};
+		// Figma: the photograph at 70% over the terracotta.
+		--measured-hero-image-opacity: 0.7;
 	}
 
 	// WordPress adds block gap / margins to direct children; reset them.
@@ -44,14 +47,19 @@
 		object-fit: cover;
 		opacity: 0;
 		transition: opacity 150ms ease;
+		// Safety net: if view.ts never runs (blocked, failed, or held back by
+		// an optimisation plugin's "delay JS"), fade the image in anyway.
+		animation: measured-hero-image-failsafe 150ms ease 3s forwards;
 
 		&.is-loaded {
-			opacity: 1;
+			opacity: var(--measured-hero-image-opacity);
+			animation: none;
 		}
 
 		// No JavaScript: show the image straight away.
 		@media (scripting: none) {
-			opacity: 1;
+			opacity: var(--measured-hero-image-opacity);
+			animation: none;
 		}
 	}
 
@@ -290,18 +298,6 @@
 		}
 	}
 
-	// Figma: the photograph at 70% over the terracotta.
-	.measured-hero__image.is-loaded {
-		opacity: 0.7;
-	}
-
-	@media (scripting: none) {
-
-		.measured-hero__image {
-			opacity: 0.7;
-		}
-	}
-
 	.measured-hero__title {
 		align-self: center;
 		font-family: $font-serif;
@@ -363,6 +359,13 @@
 
 	to {
 		translate: -50% 0;
+	}
+}
+
+@keyframes measured-hero-image-failsafe {
+
+	to {
+		opacity: var(--measured-hero-image-opacity);
 	}
 }
 

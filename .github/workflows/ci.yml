@@ -38,3 +38,33 @@ jobs:
         with:
           name: measured-events-theme
           path: dist/measured-events.zip
+
+  # Browser tests of the interactive blocks (tests/e2e), against a throwaway
+  # WordPress site from wp-env (.wp-env.json) with the theme active.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+
+      - run: npx playwright install --with-deps chromium
+
+      # Activates the theme and sets pretty permalinks (.wp-env.json).
+      - run: yarn env start
+
+      - run: yarn test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-results
+          path: artifacts/test-results
+          retention-days: 7

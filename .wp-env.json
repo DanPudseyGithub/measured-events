@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"themes": [ "./app/public/wp-content/themes/measured-events" ],
+	"config": {
+		"WP_DEBUG": true,
+		"SCRIPT_DEBUG": false
+	},
+	"lifecycleScripts": {
+		"afterStart": "yarn -s env run cli wp theme activate measured-events && yarn -s env run cli wp rewrite structure /%postname%/ --hard"
+	}
+}
