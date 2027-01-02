@@ -41,8 +41,8 @@ jobs:
           name: measured-events-theme
           path: dist/measured-events.zip
 
-  # Browser tests of the interactive blocks (tests/e2e), against a throwaway
-  # WordPress site from wp-env (.wp-env.json) with the theme active.
+  # Browser tests (tests/e2e) and Lighthouse CI (lighthouserc.cjs), against a
+  # throwaway WordPress site from wp-env (.wp-env.json) with the theme active.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -64,9 +64,21 @@ jobs:
 
       - run: yarn test:e2e
 
+      # Lighthouse CI on the same site: budgets in lighthouserc.cjs. Runs
+      # even if a browser test failed, so both results are reported.
+      - run: yarn lighthouse
+        if: success() || failure()
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: e2e-results
           path: artifacts/test-results
           retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: lighthouse-reports
+          path: artifacts/lighthouse
+          retention-days: 14

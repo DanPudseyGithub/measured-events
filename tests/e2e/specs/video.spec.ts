@@ -7,7 +7,8 @@
  * jumps there. Without JavaScript the native player shows.
  *
  * Mask reveal: the background video is revealed and starts once the block
- * scrolls into view, and its pause button works. With reduced motion it is
+ * scrolls into view, and isn't downloaded before then; its pause button
+ * works. With reduced motion it is
  * shown at once, paused.
  *
  * The clips in ../fixtures are tiny generated WebMs (Playwright's Chromium
@@ -285,6 +286,26 @@ test.describe( 'Video: Mask reveal', () => {
 
 		await expect( section( page ) ).toHaveClass( /\bis-revealed\b/ );
 		await expect.poll( () => isPlaying( video( page ) ) ).toBe( true );
+	} );
+
+	test( 'downloads nothing until it starts', async ( { page } ) => {
+		// Every video on the page waits: the players until Play, the mask
+		// reveal until it's on screen.
+		const videoRequests: string[] = [];
+		page.on( 'request', ( request ) => {
+			if ( /\.webm(\?|$)/.test( request.url() ) ) {
+				videoRequests.push( request.url() );
+			}
+		} );
+
+		await page.goto( fixture!.path );
+		// Not 'networkidle': third-party scripts (Turnstile) never go quiet.
+		await page.waitForTimeout( 1500 );
+		expect( videoRequests ).toEqual( [] );
+
+		await section( page ).scrollIntoViewIfNeeded();
+		await expect.poll( () => isPlaying( video( page ) ) ).toBe( true );
+		expect( videoRequests.length ).toBeGreaterThan( 0 );
 	} );
 
 	test( 'the pause button stops and restarts the video', async ( {

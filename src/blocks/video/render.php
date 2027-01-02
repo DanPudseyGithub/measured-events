@@ -12,7 +12,10 @@
  *
  * Mask reveal: muted looping background video revealed from the centre
  * when the block scrolls into view (view.ts adds .is-revealed), with
- * a pause button for the moving image.
+ * a pause button for the moving image. The video isn't downloaded until it
+ * starts (no autoplay, preload="none"): background videos are often large,
+ * and most visitors never scroll that far. Without JavaScript it doesn't
+ * play; the heading and text still show.
  *
  * @package MeasuredEvents
  *
@@ -48,7 +51,7 @@ if ( 'mask-reveal' === $measured_variant ) {
 <section <?php echo get_block_wrapper_attributes( array( 'class' => implode( ' ', $measured_classes ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<?php if ( '' !== $measured_video ) : ?>
 		<div class="measured-video__mask" aria-hidden="true">
-			<video class="measured-video__background" src="<?php echo esc_url( $measured_video ); ?>" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1"></video>
+			<video class="measured-video__background" src="<?php echo esc_url( $measured_video ); ?>" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1"></video>
 		</div>
 	<?php endif; ?>
 

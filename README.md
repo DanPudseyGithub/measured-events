@@ -56,6 +56,7 @@ tests/php/           PHPUnit unit tests for the theme's PHP functions
 | `yarn format`       | Prettier (WordPress config) over `src/`. |
 | `yarn test:php`     | PHPUnit unit tests for the theme's PHP functions (`tests/php`). Needs PHP and `composer install`. |
 | `yarn test:e2e`     | Playwright browser tests (see "Tests" below). `yarn test:e2e:ui` opens Playwright's UI mode. |
+| `yarn lighthouse`   | Lighthouse CI: measure pages against the budgets in `lighthouserc.cjs` (see "Tests" below). |
 | `yarn env`          | wp-env (`yarn env start`, `yarn env stop`): a throwaway WordPress site for the tests. Needs Docker. |
 
 ## Tests
@@ -84,6 +85,28 @@ The name filter only knows the domain endings in its list (`.com`, `.co.uk`, `.x
 **Accepted accessibility exceptions.** Camel and terracotta together measure 3.53:1, under the 4.5:1 WCAG AA minimum for small text. The pair is kept as designed in two places: the Weddings case study band, and the Weddings site theme's footer contact panel. The accessibility spec skips only the contrast rule there (`CONTRAST_EXCEPTIONS`); every other rule, and contrast everywhere else, is still checked.
 
 Each spec creates the pages and media it needs through the REST API and deletes exactly those afterwards. Pages are viewed logged out, as a visitor sees them.
+
+### Lighthouse CI
+
+`yarn lighthouse` (`tests/lighthouse/run.ts`) measures pages with Lighthouse, at its mobile settings (a mid-range phone on slow 4G), taking the median of 3 runs. It checks them against the budgets in `lighthouserc.cjs`:
+
+- **These fail the build:**
+  - Accessibility and best practices below 95.
+  - SEO below 90.
+  - Layout shift over 0.1.
+  - Blocking time over 300 ms.
+  - Page weight over 3 MB.
+  - JavaScript over 250 KB, CSS over 60 KB, or fonts over 150 KB.
+- **These only warn:** performance score below 85, the main image (LCP) taking over 4 s, and images over 1.5 MB. Speed varies with the machine running the test, so as errors they would be noisy in CI.
+
+By default it publishes the every-block test pages, measures them and deletes them. That's what CI does, after the browser tests, on the same wp-env site. Set `LHCI_URLS` in `.env` to measure real pages instead (e.g. your pages on Local). It needs Google Chrome, or set `CHROME_PATH`. Reports are saved in `artifacts/lighthouse` (CI attaches them as `lighthouse-reports`); open the `.html` files in a browser.
+
+On the real pages, what fails or warns comes down to content, not code:
+
+- **Weddings & parties:** 20.8 MB. The Mask reveal background is a 4K (3840 × 2160) MP4 of 17.5 MB, and on phones it's on screen at load, so it plays, and downloads, straight away. A 1080p or 720p version, compressed (HandBrake's "Web" presets), would be around 2–4 MB. Its photos include PNGs of up to 980 KB; JPEG or WebP would be a fraction of that.
+- **Stadiums:** the main image arrives after 5.6 s because the hero photo is a PNG. Save photos as JPEG or WebP.
+- **Home:** the main image arrives after 4.1 s, mostly because of the designed intro animation, which holds the tiles back.
+- **Home, Send us a message:** no meta description. Add one in All in One SEO.
 
 **In CI** the `e2e` job starts a fresh site with wp-env (`.wp-env.json`: latest WordPress, PHP 8.3, Contact Form 7, this theme active) and runs the tests. When a test fails, the job attaches screenshots and traces as `e2e-results`. Open a trace with `npx playwright show-trace <file>`.
 

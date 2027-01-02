@@ -74,8 +74,9 @@ Thumbs.db
 .phpcs-cache
 .phpunit.cache/
 
-# Playwright: login state, traces and screenshots of failed tests
+# Playwright and Lighthouse: login state, reports, traces and screenshots
 /artifacts/
+.lighthouseci/
 
 # wp-env
 .wp-env.override.json

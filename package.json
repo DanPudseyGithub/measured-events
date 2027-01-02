@@ -9,7 +9,7 @@
 		"start": "wp-scripts start --webpack-src-dir=src/blocks",
 		"package": "yarn build && rm -rf dist && mkdir dist && cd app/public/wp-content/themes && zip -qr ../../../../dist/measured-events.zip measured-events -x '*.DS_Store' '*.map'",
 		"lint": "yarn lint:js && yarn lint:style && yarn lint:php",
-		"lint:js": "wp-scripts lint-js src tests playwright.config.ts",
+		"lint:js": "wp-scripts lint-js src tests playwright.config.ts lighthouserc.cjs",
 		"lint:style": "wp-scripts lint-style \"src/**/*.scss\"",
 		"lint:php": "vendor/bin/phpcs",
 		"lint:php:fix": "vendor/bin/phpcbf",
@@ -18,10 +18,12 @@
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
 		"env": "npx --yes @wordpress/env@12.4.1",
-		"test:php": "vendor/bin/phpunit"
+		"test:php": "vendor/bin/phpunit",
+		"lighthouse": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/lighthouse/run.ts"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
+		"@lhci/cli": "^0.18.0",
 		"@playwright/test": "^1.66.1",
 		"@types/react": "^18.3.33",
 		"@wordpress/block-editor": "^20.3.1",
