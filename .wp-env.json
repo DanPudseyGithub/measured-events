@@ -13,6 +13,6 @@
 		"SCRIPT_DEBUG": false
 	},
 	"lifecycleScripts": {
-		"afterStart": "yarn -s env run cli wp theme activate measured-events && yarn -s env run cli wp rewrite structure /%postname%/ --hard"
+		"afterStart": "yarn -s env run cli wp theme activate measured-events && yarn -s env run cli wp rewrite structure /%postname%/ --hard && yarn -s env run cli wp eval 'WPCF7::update_option(\"turnstile\", [\"1x00000000000000000000AA\" => \"1x0000000000000000000000000000000AA\"]);'"
 	}
 }
